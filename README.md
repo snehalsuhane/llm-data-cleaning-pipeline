@@ -9,8 +9,8 @@ Members (Gitea users; each pushes from their own account and uses only their own
 - M3: `harshitap`
 - M4: `snehan`
 
-- Your project's full handout and all rules: the capstone page, https://claude.ai/artifact/TUiBnf6VWajUemXPkP4PD1
-  (open "Full project handout" under **P17**).
+- Your project's full handout and all rules: the capstone page, https://lab.aisd-lab.iitbhilai.ac.in/capstone/ (the lab homepage, section Capstone Project)
+  (direct link: https://lab.aisd-lab.iitbhilai.ac.in/capstone/#P17).
 - Freeze: **Sunday 15 November 2026, 11:59 PM IST.** The last push before
   the freeze, read from the Gitea push log, is your submission.
 - Checkpoint 1 (Thu 5 Nov): CAPSTONE.md sections 1-3 and 6+ eval cases in
