@@ -30,6 +30,8 @@
     {"row": 4, "column": "isbn", "issue": "Duplicate value"},
     {"row": 5, "column": "genre", "issue": "Extra leading whitespace"},
     {"row": 8, "column": "isbn", "issue": "Duplicate value"},
+    {"row": 10, "column": "isbn", "issue": "Duplicate value"},
+    {"row": 11, "column": "isbn", "issue": "Duplicate value"},
     {"row": 10, "column": "genre", "issue": "Inconsistent capitalization"},
     {"row": 11, "column": "genre", "issue": "Inconsistent capitalization"},
     {"row": 7, "column": "*", "issue": "Empty row"}
@@ -37,9 +39,9 @@
   "reference_cleaning_plan": [
     {"operation": "drop_empty_rows"},
     {"operation": "trim", "columns": ["genre"]},
-    {"operation": "fill_missing", "columns": ["author"], "value": "Unknown Author"},
     {"operation": "map_values", "columns": ["genre"], "mapping": {"fiction": "Fiction", "young adult": "Young Adult", "fantasy": "Fantasy", "romance": "Romance"}},
-    {"operation": "dedupe", "keys": ["isbn"]}
+    {"operation": "dedupe", "keys": ["isbn"]},
+    {"operation": "fill_missing", "columns": ["author"], "value": "Unknown Author"}
   ],
   "expected_gold_output": {
     "columns": [
