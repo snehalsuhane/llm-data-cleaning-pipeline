@@ -48,7 +48,13 @@ The CSV Cleaning Planner will use a fixed library of eight deterministic operati
 8. Dedupe (dedupe) – Identifies and removes duplicate records based on specified key columns.
 
 ## Scope
-Minimum-scope items, each marked done or not done. Stretch goals attempted.
+### Minimum scope
+| Item                                                                 | Done when                                                                                                             | Status                          |
+|----------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|-----------------------------------|
+| 12 messy CSVs from a seeded generator with gold clean versions       | Running data/generate.py twice gives byte-identical files                                                             | not done, 6 of 12 cases written by hand so far |
+| 8 operations                                                         | Harness/ops.py exposes exactly 8 with a unit test each                                                                | not done                        |
+| Plan validation before execution                                     | A test feeds an invalid plan and shows the executor is never called                                                   | not done                        |
+| One replan when a post-execution check fails                         | A test with a stub planner leaving duplicate keys shows exactly one replan call with the failures and a replan record in the trace | not done                        |
 
 ## Architecture
 Harness loop, tools, models used and why.
