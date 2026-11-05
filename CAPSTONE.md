@@ -82,6 +82,14 @@ Cases, checks, metrics, how the expected answers were written.
 - **Calls per file**: planner calls from the trace, retries and replans counted separately.
 - **Post-check failures**: files whose output still fails a post-check at the end of the run.
 
+### Case format check
+- `eval/check_cases.py` checks every case in `eval/cases/` for the required keys.
+- Every plan step uses one of the 8 operations with the right arguments (columns list for trim and lowercase, a single column for normalise_dates, map_values, fill_missing and cast_number, keys list for dedupe, nothing for drop_empty_rows).
+- Every row matches its column count.
+- Input cells are strings.
+- It is run with `python3 eval/check_cases.py`.
+- At Checkpoint 1, f02 and f03 pass; f01, f04, f05 and f06 have argument-format or cell-type issues that will be fixed before any results are produced.
+
 ## Results
 Baseline vs improved, case-by-case table, regressions.
 
