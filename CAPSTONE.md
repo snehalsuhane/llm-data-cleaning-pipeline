@@ -11,7 +11,41 @@ G09-P17 CSV cleaning planner
 - M3: Harshita Patidar  | 12340920 |`harshitap`
 - M4: Sneha Nagmoti     | 12342090 | `snehan`
 
+
 ## Problem
+
+### 1. What We Are Building
+
+We are building a **CSV Cleaning Planner**, an AI-assisted tool that helps users identify issues in CSV files and plan the steps required to clean them.
+
+CSV files are commonly used to store and exchange data, but they often contain problems such as missing values, duplicate records, inconsistent formatting and incorrect data types. Cleaning these files manually can take time, especially when working with large datasets.
+
+Our project aims to make this process easier by allowing an AI agent to inspect a CSV file, understand the problems in it and create a suitable sequence of cleaning operations.
+
+The system will use a controlled set of tools to examine the data and carry out supported cleaning tasks. The goal is to make the cleaning process more organised, reliable and easier to understand.
+
+### 2. Problem Statement and Motivation
+
+Raw CSV data is rarely perfect. It may contain empty cells, repeated rows, inconsistent column names, extra spaces and values stored in the wrong format. These issues can affect data analysis and lead to incorrect results if they are not handled properly.
+
+Currently, users often need to inspect datasets manually and write separate scripts to fix different problems. This can become repetitive and time-consuming, particularly for users who are not familiar with data-cleaning libraries or programming.
+
+We want to address this problem by developing an AI-based planner that can analyse a dataset, identify common data-quality issues and decide which cleaning operations are appropriate.
+
+Our motivation is to explore how AI agents can be used for practical data-processing tasks while keeping their actions controlled and verifiable. Instead of allowing the agent to make unrestricted changes, we plan to use predefined operations and a structured execution process. This will help us make the system more predictable and reduce the chances of unwanted changes to the original data.
+
+### Operations
+
+The CSV Cleaning Planner will use a fixed library of eight deterministic operations:
+
+1. Trim (trim) – Removes leading and trailing whitespace from selected CSV columns.
+2. Lowercase (lowercase) – Converts text values in selected columns to lowercase to maintain consistency.
+3. Normalise Dates (normalise_dates) – Converts dates written in different formats into one standard date format.
+4. Map Values (map_values) – Replaces inconsistent values or different spellings with their corresponding standard values. For example, M, Male and male can be mapped to male.
+5. Fill Missing (fill_missing) – Fills missing or empty values in a selected column with a specified value.
+6. Cast Number (cast_number) – Converts numeric values written in inconsistent formats into a standard numeric representation.
+7. Drop Empty Rows (drop_empty_rows) – Removes rows that contain no data in any column.
+8. Dedupe (dedupe) – Identifies and removes duplicate records based on specified key columns.
 
 ## Scope
 Minimum-scope items, each marked done or not done. Stretch goals attempted.
