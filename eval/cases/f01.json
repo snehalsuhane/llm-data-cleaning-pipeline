@@ -45,11 +45,11 @@
     {"row": 16, "column": "*", "issue": "duplicate row"}
   ],
   "reference_cleaning_plan": [
-    {"operation": "trim_whitespace", "columns": ["name", "department"]},
-    {"operation": "standardize_case", "columns": ["gender"], "mapping": {"M": "Male", "F": "Female", "m": "Male", "male": "Male", "female": "Female"}},
-    {"operation": "standardize_case", "columns": ["department"]},
-    {"operation": "remove_empty_rows"},
-    {"operation": "remove_duplicate_rows"}
+    {"operation": "trim", "columns": ["name", "department"]},
+    {"operation": "map_values", "columns": ["gender"], "mapping": {"M": "Male", "F": "Female", "m": "Male", "male": "Male", "female": "Female"}},
+    {"operation": "map_values", "columns": ["department"], "mapping": {"Computer Science": "Computer Science", "Mathematics": "Mathematics", "Physics": "Physics", "Biology": "Biology", "computer science": "Computer Science", "mathematics": "Mathematics", "physics": "Physics", "biology": "Biology"}},
+    {"operation": "drop_empty_rows"},
+    {"operation": "dedupe"}
   ],
   "expected_gold_output": {
     "columns": ["student_id", "name", "gender", "department", "email"],
