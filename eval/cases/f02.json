@@ -2,7 +2,13 @@
   "case_id": "f02",
   "description": "Online orders dataset with various cleaning problems.",
   "input_data": {
-    "columns": ["order_id", "customer_name", "order_date", "amount", "payment_status"],
+    "columns": [
+      "order_id",
+      "customer_name",
+      "order_date",
+      "amount",
+      "payment_status"
+    ],
     "rows": [
       ["1", " Alice", "12/05/2025", "1,200", "PAID"],
       ["2", "Bob ", "2025-05-13", "2,500", "paid"],
@@ -12,41 +18,99 @@
       ["6", "Frank", "17-05-2025", "6,000", "pending"],
       ["7", " Grace ", "18/05/2025", "7,000", "PAID"],
       ["8", "Hannah", "2025-05-19", "8,000", "PENDING"],
-      ["9", " Ian", "20/05-2025", "9,000", "paid"],
+      ["9", " Ian", "20/05/2025", "9,000", "paid"],
       ["10", "Judy", "21/05/2025", "10,000", "PAID"],
       ["11", " Karl", "22-05-2025", "11,000", "pending"],
       ["12", "Liam", "23/05/2025", "12,000", "PENDING"],
-      ["", "", "", "", ""],  // Empty row
-      ["1", " Alice", "12/05/2025", "1,200", "PAID"]  // Duplicate row
+      ["", "", "", "", ""],
+      ["1", " Alice", "12/05/2025", "1,200", "PAID"]
     ]
   },
   "expected_faults": [
     {"row": 0, "column": "customer_name", "issue": "leading space"},
     {"row": 1, "column": "customer_name", "issue": "trailing space"},
-    {"row": 2, "column": "customer_name", "issue": "extra spaces"},
-    {"row": 3, "column": "order_date", "issue": "date format"},
+    {"row": 2, "column": "customer_name", "issue": "leading and trailing spaces"},
     {"row": 4, "column": "customer_name", "issue": "leading space"},
-    {"row": 5, "column": "payment_status", "issue": "case inconsistency"},
-    {"row": 6, "column": "customer_name", "issue": "extra spaces"},
-    {"row": 7, "column": "payment_status", "issue": "case inconsistency"},
+    {"row": 6, "column": "customer_name", "issue": "leading and trailing spaces"},
     {"row": 8, "column": "customer_name", "issue": "leading space"},
-    {"row": 8, "column": "order_date", "issue": "date format"},
-    {"row": 9, "column": "payment_status", "issue": "case inconsistency"},
     {"row": 10, "column": "customer_name", "issue": "leading space"},
-    {"row": 11, "column": "payment_status", "issue": "case inconsistency"},
+    {"row": 0, "column": "order_date", "issue": "non-standard date format"},
+    {"row": 2, "column": "order_date", "issue": "non-standard date format"},
+    {"row": 3, "column": "order_date", "issue": "non-standard date format"},
+    {"row": 4, "column": "order_date", "issue": "non-standard date format"},
+    {"row": 5, "column": "order_date", "issue": "non-standard date format"},
+    {"row": 6, "column": "order_date", "issue": "non-standard date format"},
+    {"row": 8, "column": "order_date", "issue": "non-standard date format"},
+    {"row": 9, "column": "order_date", "issue": "non-standard date format"},
+    {"row": 10, "column": "order_date", "issue": "non-standard date format"},
+    {"row": 11, "column": "order_date", "issue": "non-standard date format"},
+    {"row": 0, "column": "amount", "issue": "comma-separated numeric value"},
+    {"row": 1, "column": "amount", "issue": "comma-separated numeric value"},
+    {"row": 2, "column": "amount", "issue": "comma-separated numeric value"},
+    {"row": 3, "column": "amount", "issue": "comma-separated numeric value"},
+    {"row": 4, "column": "amount", "issue": "comma-separated numeric value"},
+    {"row": 5, "column": "amount", "issue": "comma-separated numeric value"},
+    {"row": 6, "column": "amount", "issue": "comma-separated numeric value"},
+    {"row": 7, "column": "amount", "issue": "comma-separated numeric value"},
+    {"row": 8, "column": "amount", "issue": "comma-separated numeric value"},
+    {"row": 9, "column": "amount", "issue": "comma-separated numeric value"},
+    {"row": 10, "column": "amount", "issue": "comma-separated numeric value"},
+    {"row": 11, "column": "amount", "issue": "comma-separated numeric value"},
+    {"row": 0, "column": "payment_status", "issue": "uppercase inconsistency"},
+    {"row": 1, "column": "payment_status", "issue": "lowercase inconsistency"},
+    {"row": 3, "column": "payment_status", "issue": "uppercase inconsistency"},
+    {"row": 4, "column": "payment_status", "issue": "uppercase inconsistency"},
+    {"row": 5, "column": "payment_status", "issue": "lowercase inconsistency"},
+    {"row": 6, "column": "payment_status", "issue": "uppercase inconsistency"},
+    {"row": 7, "column": "payment_status", "issue": "uppercase inconsistency"},
+    {"row": 8, "column": "payment_status", "issue": "lowercase inconsistency"},
+    {"row": 9, "column": "payment_status", "issue": "uppercase inconsistency"},
+    {"row": 10, "column": "payment_status", "issue": "lowercase inconsistency"},
+    {"row": 11, "column": "payment_status", "issue": "uppercase inconsistency"},
     {"row": 12, "column": "*", "issue": "empty row"},
     {"row": 13, "column": "*", "issue": "duplicate row"}
   ],
   "reference_cleaning_plan": [
-    {"operation": "trim", "columns": ["customer_name"]},
-    {"operation": "normalise_dates", "columns": ["order_date"]},
-    {"operation": "map_values", "columns": ["payment_status"], "mapping": {"PAID": "Paid", "paid": "Paid", "Pending": "Pending", "PENDING": "Pending"}},
-    {"operation": "cast_number", "columns": ["amount"]},
-    {"operation": "drop_empty_rows"},
-    {"operation": "dedupe"}
+    {
+      "operation": "trim",
+      "columns": ["customer_name"]
+    },
+    {
+      "operation": "normalise_dates",
+      "column": "order_date",
+      "output_format": "%Y-%m-%d"
+    },
+    {
+      "operation": "map_values",
+      "column": "payment_status",
+      "mapping": {
+        "PAID": "Paid",
+        "paid": "Paid",
+        "Pending": "Pending",
+        "PENDING": "Pending",
+        "pending": "Pending"
+      }
+    },
+    {
+      "operation": "cast_number",
+      "column": "amount"
+    },
+    {
+      "operation": "drop_empty_rows"
+    },
+    {
+      "operation": "dedupe",
+      "keys": ["order_id"]
+    }
   ],
   "expected_gold_output": {
-    "columns": ["order_id", "customer_name", "order_date", "amount", "payment_status"],
+    "columns": [
+      "order_id",
+      "customer_name",
+      "order_date",
+      "amount",
+      "payment_status"
+    ],
     "rows": [
       ["1", "Alice", "2025-05-12", 1200, "Paid"],
       ["2", "Bob", "2025-05-13", 2500, "Paid"],

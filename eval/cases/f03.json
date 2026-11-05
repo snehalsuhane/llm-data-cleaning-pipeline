@@ -2,7 +2,13 @@
   "case_id": "f03",
   "description": "Employee attendance dataset with various cleaning problems.",
   "input_data": {
-    "columns": ["employee_id", "employee_name", "department", "attendance_date", "hours_worked"],
+    "columns": [
+      "employee_id",
+      "employee_name",
+      "department",
+      "attendance_date",
+      "hours_worked"
+    ],
     "rows": [
       ["1", " Alice", "HR", "2023-01-01", "8"],
       ["2", "Bob ", "hr", "01/02/2023", "7.5"],
@@ -15,55 +21,90 @@
       ["9", " Ian", "HR", "08/09/2023", "7.5"],
       ["10", "Judy", "human resources", "09/10/2023", "8"],
       ["11", " Karl", "HR", "10/11/2023", "9"],
-      ["12", "", "hr", "11/12/2023", "8.5"],  // Missing employee name
-      ["", "", "", "", ""],  // Empty row
-      ["1", "Alice", "HR", "2023-01-01", "8"]  // Duplicate attendance record
+      ["12", "", "hr", "11/12/2023", "8.5"],
+      ["", "", "", "", ""],
+      ["1", "Alice", "HR", "2023-01-01", "8"]
     ]
   },
   "expected_faults": [
     {"row": 0, "column": "employee_name", "issue": "leading space"},
     {"row": 1, "column": "employee_name", "issue": "trailing space"},
-    {"row": 2, "column": "employee_name", "issue": "extra spaces"},
-    {"row": 3, "column": "department", "issue": "case inconsistency"},
+    {"row": 2, "column": "employee_name", "issue": "leading and trailing spaces"},
+    {"row": 3, "column": "department", "issue": "inconsistent department value"},
     {"row": 4, "column": "employee_name", "issue": "leading space"},
     {"row": 4, "column": "department", "issue": "case inconsistency"},
-    {"row": 5, "column": "department", "issue": "case inconsistency"},
-    {"row": 6, "column": "employee_name", "issue": "extra spaces"},
+    {"row": 5, "column": "department", "issue": "inconsistent department value"},
+    {"row": 6, "column": "employee_name", "issue": "leading and trailing spaces"},
     {"row": 6, "column": "department", "issue": "case inconsistency"},
-    {"row": 7, "column": "department", "issue": "case inconsistency"},
+    {"row": 7, "column": "department", "issue": "inconsistent department value"},
     {"row": 8, "column": "employee_name", "issue": "leading space"},
-    {"row": 8, "column": "department", "issue": "case inconsistency"},
     {"row": 9, "column": "department", "issue": "case inconsistency"},
     {"row": 10, "column": "employee_name", "issue": "leading space"},
-    {"row": 10, "column": "department", "issue": "case inconsistency"},
     {"row": 11, "column": "employee_name", "issue": "missing value"},
     {"row": 11, "column": "department", "issue": "case inconsistency"},
     {"row": 12, "column": "*", "issue": "empty row"},
     {"row": 13, "column": "*", "issue": "duplicate row"}
   ],
   "reference_cleaning_plan": [
-    {"operation": "trim", "columns": ["employee_name"]},
-    {"operation": "lowercase", "columns": ["department"]},
-    {"operation": "map_values", "columns": ["department"], "mapping": {"hr": "Human Resources", "human resources": "Human Resources"}},
-    {"operation": "normalise_dates", "columns": ["attendance_date"]},
-    {"operation": "cast_number", "columns": ["hours_worked"]},
-    {"operation": "drop_empty_rows"},
-    {"operation": "dedupe"}
+    {
+      "operation": "trim",
+      "columns": ["employee_name"]
+    },
+    {
+      "operation": "lowercase",
+      "columns": ["department"]
+    },
+    {
+      "operation": "map_values",
+      "column": "department",
+      "mapping": {
+        "hr": "Human Resources",
+        "human resources": "Human Resources"
+      }
+    },
+    {
+      "operation": "fill_missing",
+      "column": "employee_name",
+      "value": "Unknown"
+    },
+    {
+      "operation": "normalise_dates",
+      "column": "attendance_date",
+      "output_format": "%Y-%m-%d"
+    },
+    {
+      "operation": "cast_number",
+      "column": "hours_worked"
+    },
+    {
+      "operation": "drop_empty_rows"
+    },
+    {
+      "operation": "dedupe",
+      "keys": ["employee_id", "attendance_date"]
+    }
   ],
   "expected_gold_output": {
-    "columns": ["employee_id", "employee_name", "department", "attendance_date", "hours_worked"],
+    "columns": [
+      "employee_id",
+      "employee_name",
+      "department",
+      "attendance_date",
+      "hours_worked"
+    ],
     "rows": [
       ["1", "Alice", "Human Resources", "2023-01-01", 8],
-      ["2", "Bob", "Human Resources", "2023-01-02", 7.5],
-      ["3", "Charlie", "Human Resources", "2023-02-03", 9],
-      ["4", "David", "Human Resources", "2023-03-04", 8.5],
-      ["5", "Eve", "Human Resources", "2023-04-05", 7],
-      ["6", "Frank", "Human Resources", "2023-05-06", 8],
-      ["7", "Grace", "Human Resources", "2023-06-07", 9.5],
-      ["8", "Hannah", "Human Resources", "2023-07-08", 8],
-      ["9", "Ian", "Human Resources", "2023-08-09", 7.5],
-      ["10", "Judy", "Human Resources", "2023-09-10", 8],
-      ["11", "Karl", "Human Resources", "2023-10-11", 9]
+      ["2", "Bob", "Human Resources", "2023-02-01", 7.5],
+      ["3", "Charlie", "Human Resources", "2023-03-02", 9],
+      ["4", "David", "Human Resources", "2023-04-03", 8.5],
+      ["5", "Eve", "Human Resources", "2023-05-04", 7],
+      ["6", "Frank", "Human Resources", "2023-06-05", 8],
+      ["7", "Grace", "Human Resources", "2023-07-06", 9.5],
+      ["8", "Hannah", "Human Resources", "2023-08-07", 8],
+      ["9", "Ian", "Human Resources", "2023-09-08", 7.5],
+      ["10", "Judy", "Human Resources", "2023-10-09", 8],
+      ["11", "Karl", "Human Resources", "2023-11-10", 9],
+      ["12", "Unknown", "Human Resources", "2023-12-11", 8.5]
     ]
   }
 }
