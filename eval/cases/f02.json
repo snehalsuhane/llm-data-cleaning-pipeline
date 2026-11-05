@@ -1,0 +1,65 @@
+{
+  "case_id": "f02",
+  "description": "Online orders dataset with various cleaning problems.",
+  "input_data": {
+    "columns": ["order_id", "customer_name", "order_date", "amount", "payment_status"],
+    "rows": [
+      ["1", " Alice", "12/05/2025", "1,200", "PAID"],
+      ["2", "Bob ", "2025-05-13", "2,500", "paid"],
+      ["3", " Charlie ", "14-05-2025", "3,000", "Pending"],
+      ["4", "David", "15/05/2025", "4,000", "PENDING"],
+      ["5", " Eve", "2025-05-16", "5,000", "PAID"],
+      ["6", "Frank", "17-05-2025", "6,000", "pending"],
+      ["7", " Grace ", "18/05/2025", "7,000", "PAID"],
+      ["8", "Hannah", "2025-05-19", "8,000", "PENDING"],
+      ["9", " Ian", "20/05-2025", "9,000", "paid"],
+      ["10", "Judy", "21/05/2025", "10,000", "PAID"],
+      ["11", " Karl", "22-05-2025", "11,000", "pending"],
+      ["12", "Liam", "23/05/2025", "12,000", "PENDING"],
+      ["", "", "", "", ""],  // Empty row
+      ["1", " Alice", "12/05/2025", "1,200", "PAID"]  // Duplicate row
+    ]
+  },
+  "expected_faults": [
+    {"row": 0, "column": "customer_name", "issue": "leading space"},
+    {"row": 1, "column": "customer_name", "issue": "trailing space"},
+    {"row": 2, "column": "customer_name", "issue": "extra spaces"},
+    {"row": 3, "column": "order_date", "issue": "date format"},
+    {"row": 4, "column": "customer_name", "issue": "leading space"},
+    {"row": 5, "column": "payment_status", "issue": "case inconsistency"},
+    {"row": 6, "column": "customer_name", "issue": "extra spaces"},
+    {"row": 7, "column": "payment_status", "issue": "case inconsistency"},
+    {"row": 8, "column": "customer_name", "issue": "leading space"},
+    {"row": 8, "column": "order_date", "issue": "date format"},
+    {"row": 9, "column": "payment_status", "issue": "case inconsistency"},
+    {"row": 10, "column": "customer_name", "issue": "leading space"},
+    {"row": 11, "column": "payment_status", "issue": "case inconsistency"},
+    {"row": 12, "column": "*", "issue": "empty row"},
+    {"row": 13, "column": "*", "issue": "duplicate row"}
+  ],
+  "reference_cleaning_plan": [
+    {"operation": "trim", "columns": ["customer_name"]},
+    {"operation": "normalise_dates", "columns": ["order_date"]},
+    {"operation": "map_values", "columns": ["payment_status"], "mapping": {"PAID": "Paid", "paid": "Paid", "Pending": "Pending", "PENDING": "Pending"}},
+    {"operation": "cast_number", "columns": ["amount"]},
+    {"operation": "drop_empty_rows"},
+    {"operation": "dedupe"}
+  ],
+  "expected_gold_output": {
+    "columns": ["order_id", "customer_name", "order_date", "amount", "payment_status"],
+    "rows": [
+      ["1", "Alice", "2025-05-12", 1200, "Paid"],
+      ["2", "Bob", "2025-05-13", 2500, "Paid"],
+      ["3", "Charlie", "2025-05-14", 3000, "Pending"],
+      ["4", "David", "2025-05-15", 4000, "Pending"],
+      ["5", "Eve", "2025-05-16", 5000, "Paid"],
+      ["6", "Frank", "2025-05-17", 6000, "Pending"],
+      ["7", "Grace", "2025-05-18", 7000, "Paid"],
+      ["8", "Hannah", "2025-05-19", 8000, "Pending"],
+      ["9", "Ian", "2025-05-20", 9000, "Paid"],
+      ["10", "Judy", "2025-05-21", 10000, "Paid"],
+      ["11", "Karl", "2025-05-22", 11000, "Pending"],
+      ["12", "Liam", "2025-05-23", 12000, "Pending"]
+    ]
+  }
+}
