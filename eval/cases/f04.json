@@ -2,48 +2,62 @@
   "case_id": "f04",
   "description": "Product inventory dataset with faults like missing stock values, inconsistent categories, extra whitespace, and incorrectly formatted numbers.",
   "input_data": {
-    "dataset": [
-      {"product_id": "P001", "product_name": "Laptop", "category": "Electronics", "stock": 10, "price": 999.99},
-      {"product_id": "P002", "product_name": "Smartphone", "category": " Electronics", "stock": null, "price": 499.99},
-      {"product_id": "P003", "product_name": "Headphones", "category": "electronics", "stock": 25, "price": "199.99"},
-      {"product_id": "P004", "product_name": "Monitor", "category": "Electronics", "stock": 15, "price": 299.99},
-      {"product_id": "P005", "product_name": "Keyboard", "category": "Electronics", "stock": 30, "price": 79.99},
-      {"product_id": "P006", "product_name": "Mouse", "category": "Electronics ", "stock": 40, "price": 29.99},
-      {"product_id": "P007", "product_name": "Tablet", "category": "Electronics", "stock": 5, "price": 299.99},
-      {"product_id": "P008", "product_name": "USB Cable", "category": "Electronics", "stock": 50, "price": 9.99},
-      {"product_id": "P009", "product_name": "External Hard Drive", "category": "Electronics", "stock": 20, "price": 129.99},
-      {"product_id": "P010", "product_name": "Webcam", "category": "Electronics", "stock": 18, "price": 49.99},
-      {"product_id": "P011", "product_name": "Microphone", "category": "Electronics", "stock": 22, "price": 89.99},
-      {"product_id": "P012", "product_name": "Speakers", "category": "Electronics", "stock": 12, "price": 149.99}
+    "columns": [
+      "product_id",
+      "product_name",
+      "category",
+      "stock",
+      "price"
     ],
-    "expected_faults": [
-      {"row": 1, "column": "category", "issue": "Extra leading whitespace"},
-      {"row": 1, "column": "stock", "issue": "Missing value"},
-      {"row": 2, "column": "category", "issue": "Inconsistent capitalization"},
-      {"row": 2, "column": "price", "issue": "Incorrectly formatted number (string instead of float)"},
-      {"row": 5, "column": "category", "issue": "Extra trailing whitespace"}
+    "rows": [
+      ["P001", "Laptop", "Electronics", 10, 999.99],
+      ["P002", "Smartphone", " Electronics", null, 499.99],
+      ["P003", "Headphones", "electronics", 25, "199.99"],
+      ["P004", "Monitor", "Electronics", 15, 299.99],
+      ["P005", "Keyboard", "Electronics", 30, 79.99],
+      ["P006", "Mouse", "Electronics ", 40, 29.99],
+      ["P007", "Tablet", "Electronics", 5, 299.99],
+      ["P008", "USB Cable", "Electronics", 50, 9.99],
+      ["P009", "External Hard Drive", "Electronics", 20, 129.99],
+      ["P010", "Webcam", "Electronics", 18, 49.99],
+      ["P011", "Microphone", "Electronics", 22, 89.99],
+      ["P012", "Speakers", "Electronics", 12, 149.99]
+    ]
+  },
+  "expected_faults": [
+    {"row": 1, "column": "category", "issue": "Extra leading whitespace"},
+    {"row": 1, "column": "stock", "issue": "Missing value"},
+    {"row": 2, "column": "category", "issue": "Inconsistent capitalization"},
+    {"row": 2, "column": "price", "issue": "Incorrectly formatted number (string instead of float)"},
+    {"row": 5, "column": "category", "issue": "Extra trailing whitespace"}
+  ],
+  "reference_cleaning_plan": [
+    {"operation": "trim", "columns": ["category"]},
+    {"operation": "fill_missing", "columns": ["stock"], "value": 0},
+    {"operation": "cast_number", "columns": ["price"]},
+    {"operation": "map_values", "columns": ["category"], "mapping": {"electronics": "Electronics"}}
+  ],
+  "expected_gold_output": {
+    "columns": [
+      "product_id",
+      "product_name",
+      "category",
+      "stock",
+      "price"
     ],
-    "reference_cleaning_plan": [
-      {"operation": "trim", "columns": ["category"]},
-      {"operation": "fill_missing", "columns": ["stock"], "value": 0},
-      {"operation": "cast_number", "columns": ["price"]},
-      {"operation": "map_values", "columns": ["category"], "mapping": {"electronics": "Electronics"}}
-    ],
-    "expected_gold_output": {
-      "dataset": [
-        {"product_id": "P001", "product_name": "Laptop", "category": "Electronics", "stock": 10, "price": 999.99},
-        {"product_id": "P002", "product_name": "Smartphone", "category": "Electronics", "stock": 0, "price": 499.99},
-        {"product_id": "P003", "product_name": "Headphones", "category": "Electronics", "stock": 25, "price": 199.99},
-        {"product_id": "P004", "product_name": "Monitor", "category": "Electronics", "stock": 15, "price": 299.99},
-        {"product_id": "P005", "product_name": "Keyboard", "category": "Electronics", "stock": 30, "price": 79.99},
-        {"product_id": "P006", "product_name": "Mouse", "category": "Electronics", "stock": 40, "price": 29.99},
-        {"product_id": "P007", "product_name": "Tablet", "category": "Electronics", "stock": 5, "price": 299.99},
-        {"product_id": "P008", "product_name": "USB Cable", "category": "Electronics", "stock": 50, "price": 9.99},
-        {"product_id": "P009", "product_name": "External Hard Drive", "category": "Electronics", "stock": 20, "price": 129.99},
-        {"product_id": "P010", "product_name": "Webcam", "category": "Electronics", "stock": 18, "price": 49.99},
-        {"product_id": "P011", "product_name": "Microphone", "category": "Electronics", "stock": 22, "price": 89.99},
-        {"product_id": "P012", "product_name": "Speakers", "category": "Electronics", "stock": 12, "price": 149.99}
-      ]
-    }
+    "rows": [
+      ["P001", "Laptop", "Electronics", 10, 999.99],
+      ["P002", "Smartphone", "Electronics", 0, 499.99],
+      ["P003", "Headphones", "Electronics", 25, 199.99],
+      ["P004", "Monitor", "Electronics", 15, 299.99],
+      ["P005", "Keyboard", "Electronics", 30, 79.99],
+      ["P006", "Mouse", "Electronics", 40, 29.99],
+      ["P007", "Tablet", "Electronics", 5, 299.99],
+      ["P008", "USB Cable", "Electronics", 50, 9.99],
+      ["P009", "External Hard Drive", "Electronics", 20, 129.99],
+      ["P010", "Webcam", "Electronics", 18, 49.99],
+      ["P011", "Microphone", "Electronics", 22, 89.99],
+      ["P012", "Speakers", "Electronics", 12, 149.99]
+    ]
   }
 }
