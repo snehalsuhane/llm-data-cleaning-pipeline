@@ -1,0 +1,74 @@
+{
+  "case_id": "f01",
+  "description": "Student records dataset with various cleaning problems.",
+  "input_data": {
+    "columns": ["student_id", "name", "gender", "department", "email"],
+    "rows": [
+      ["1", " Alice", "F", "Computer Science", "alice@example.com"],
+      ["2", "Bob", "Male", "Mathematics", "bob@example.com"],
+      ["3", "Charlie ", "m", "Physics", "charlie@example.com"],
+      ["4", "David", "male", "Biology", "david@example.com"],
+      ["5", "Eve", "F", "computer science", "eve@example.com"],
+      ["6", "Frank", "M", "mathematics", "frank@example.com"],
+      ["7", "Grace", "female", "physics", "grace@example.com"],
+      ["8", "Hannah", "F", "Biology", "hannah@example.com"],
+      ["9", "Ian", "M", "Computer Science", "ian@example.com"],
+      ["10", "Judy", "Female", "Mathematics", "judy@example.com"],
+      ["11", "Karl", "m", "Physics", "karl@example.com"],
+      ["12", "Liam", "Male", "Biology", "liam@example.com"],
+      ["13", "Mia", "F", "computer science", "mia@example.com"],
+      ["14", "Noah", "M", "mathematics", "noah@example.com"],
+      ["15", "Olivia", "female", "physics", "olivia@example.com"],
+      ["", "", "", "", ""],  // Empty row
+      ["1", "Alice", "F", "Computer Science", "alice@example.com"]  // Duplicate row
+    ]
+  },
+  "expected_faults": [
+    {"row": 0, "column": "name", "issue": "leading space"},
+    {"row": 0, "column": "department", "issue": "case inconsistency"},
+    {"row": 1, "column": "gender", "issue": "case inconsistency"},
+    {"row": 2, "column": "name", "issue": "trailing space"},
+    {"row": 2, "column": "gender", "issue": "case inconsistency"},
+    {"row": 3, "column": "gender", "issue": "case inconsistency"},
+    {"row": 4, "column": "department", "issue": "case inconsistency"},
+    {"row": 5, "column": "gender", "issue": "case inconsistency"},
+    {"row": 6, "column": "gender", "issue": "case inconsistency"},
+    {"row": 7, "column": "department", "issue": "case inconsistency"},
+    {"row": 8, "column": "department", "issue": "case inconsistency"},
+    {"row": 9, "column": "gender", "issue": "case inconsistency"},
+    {"row": 10, "column": "gender", "issue": "case inconsistency"},
+    {"row": 11, "column": "department", "issue": "case inconsistency"},
+    {"row": 12, "column": "department", "issue": "case inconsistency"},
+    {"row": 13, "column": "gender", "issue": "case inconsistency"},
+    {"row": 14, "column": "gender", "issue": "case inconsistency"},
+    {"row": 15, "column": "*", "issue": "empty row"},
+    {"row": 16, "column": "*", "issue": "duplicate row"}
+  ],
+  "reference_cleaning_plan": [
+    {"operation": "trim_whitespace", "columns": ["name", "department"]},
+    {"operation": "standardize_case", "columns": ["gender"], "mapping": {"M": "Male", "F": "Female", "m": "Male", "male": "Male", "female": "Female"}},
+    {"operation": "standardize_case", "columns": ["department"]},
+    {"operation": "remove_empty_rows"},
+    {"operation": "remove_duplicate_rows"}
+  ],
+  "expected_gold_output": {
+    "columns": ["student_id", "name", "gender", "department", "email"],
+    "rows": [
+      ["1", "Alice", "Female", "Computer Science", "alice@example.com"],
+      ["2", "Bob", "Male", "Mathematics", "bob@example.com"],
+      ["3", "Charlie", "Male", "Physics", "charlie@example.com"],
+      ["4", "David", "Male", "Biology", "david@example.com"],
+      ["5", "Eve", "Female", "Computer Science", "eve@example.com"],
+      ["6", "Frank", "Male", "Mathematics", "frank@example.com"],
+      ["7", "Grace", "Female", "Physics", "grace@example.com"],
+      ["8", "Hannah", "Female", "Biology", "hannah@example.com"],
+      ["9", "Ian", "Male", "Computer Science", "ian@example.com"],
+      ["10", "Judy", "Female", "Mathematics", "judy@example.com"],
+      ["11", "Karl", "Male", "Physics", "karl@example.com"],
+      ["12", "Liam", "Male", "Biology", "liam@example.com"],
+      ["13", "Mia", "Female", "Computer Science", "mia@example.com"],
+      ["14", "Noah", "Male", "Mathematics", "noah@example.com"],
+      ["15", "Olivia", "Female", "Physics", "olivia@example.com"]
+    ]
+  }
+}
