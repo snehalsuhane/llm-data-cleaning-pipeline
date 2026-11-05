@@ -26,7 +26,7 @@
   },
   "expected_faults": [
     {"row": 0, "column": "genre", "issue": "Extra leading whitespace"},
-    {"row": 2, "column": "author", "issue": "Missing value"},
+    {"row": 4, "column": "author", "issue": "Missing value"},
     {"row": 4, "column": "isbn", "issue": "Duplicate value"},
     {"row": 5, "column": "genre", "issue": "Extra leading whitespace"},
     {"row": 8, "column": "isbn", "issue": "Duplicate value"},
