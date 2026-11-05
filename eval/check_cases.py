@@ -36,34 +36,45 @@ def check_case(case_data, filename):
                 if step["operation"] == "drop_empty_rows":
                     if "keys" in step:
                         problems.append(f"Step with operation 'drop_empty_rows' should not have 'keys': {step}")
+                elif step["operation"] == "dedupe":
+                    if "keys" not in step:
+                        problems.append(f"Step with operation 'dedupe' must have 'keys': {step}")
+                    elif not isinstance(step["keys"], list):
+                        problems.append(f"'keys' in step with operation 'dedupe' must be a list: {step}")
                 else:
                     if "columns" not in step:
                         problems.append(f"Step with operation '{step['operation']}' must have 'columns': {step}")
                     elif not isinstance(step["columns"], list):
                         problems.append(f"'columns' in step with operation '{step['operation']}' must be a list: {step}")
-                if step["operation"] == "dedupe":
-                    if "keys" not in step:
-                        problems.append(f"Step with operation 'dedupe' must have 'keys': {step}")
-                    elif not isinstance(step["keys"], list):
-                        problems.append(f"'keys' in step with operation 'dedupe' must be a list: {step}")
+
+    # Check expected_gold_output
+    if "expected_gold_output" in case_data:
+        expected_gold_output = case_data["expected_gold_output"]
+        if "columns" not in expected_gold_output or "rows" not in expected_gold_output:
+            problems.append("expected_gold_output must contain 'columns' and 'rows'")
+        else:
+            columns = expected_gold_output["columns"]
+            for i, row in enumerate(expected_gold_output["rows"]):
+                if len(row) != len(columns):
+                    problems.append(f"Row {i} in expected_gold_output has {len(row)} values but {len(columns)} columns are defined")
 
     if problems:
         return f"{filename}: {'; '.join(problems)}"
     else:
-        return "OK"
+        return f"{filename}: OK"
 
 def main():
     cases_dir = "eval/cases/"
     all_ok = True
 
-    for filename in os.listdir(cases_dir):
+    for filename in sorted(os.listdir(cases_dir)):
         if filename.endswith(".json"):
             filepath = os.path.join(cases_dir, filename)
             with open(filepath, 'r') as file:
                 try:
                     case_data = json.load(file)
                     result = check_case(case_data, filename)
-                    if result != "OK":
+                    if result != f"{filename}: OK":
                         all_ok = False
                     print(result)
                 except json.JSONDecodeError as e:
