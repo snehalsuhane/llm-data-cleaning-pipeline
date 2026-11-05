@@ -1,0 +1,62 @@
+{
+  "case_id": "f05",
+  "description": "Library book records dataset with faults like inconsistent genres, missing author names, duplicate ISBNs, and completely empty rows.",
+  "input_data": {
+    "columns": [
+      "isbn",
+      "title",
+      "author",
+      "genre",
+      "year_published"
+    ],
+    "rows": [
+      ["978-3-16-148410-0", "The Great Gatsby", "F. Scott Fitzgerald", " Fiction", 1925],
+      ["978-1-4028-9462-6", "1984", "George Orwell", "Science Fiction", 1949],
+      ["978-0-451-52493-5", "To Kill a Mockingbird", "", "Fiction", 1960],
+      ["978-0-14-143951-8", "Pride and Prejudice", "Jane Austen", "Romance", 1813],
+      ["978-0-451-52493-5", "To Kill a Mockingbird", "Harper Lee", "Fiction", 1960],
+      ["978-0-7432-7356-5", "The Catcher in the Rye", "J.D. Salinger", " Young Adult", 1951],
+      ["978-0-395-19395-8", "The Hobbit", "J.R.R. Tolkien", "Fantasy", 1937],
+      ["", "", "", "", ""],
+      ["978-0-7432-7356-5", "The Catcher in the Rye", "J.D. Salinger", "Young Adult", 1951],
+      ["978-0-262-13472-9", "The Structure of Scientific Revolutions", "Thomas S. Kuhn", "Science", 1962],
+      ["978-0-395-19395-8", "The Hobbit", "J.R.R. Tolkien", "fantasy", 1937],
+      ["978-0-14-143951-8", "Pride and Prejudice", "Jane Austen", "romance", 1813]
+    ]
+  },
+  "expected_faults": [
+    {"row": 0, "column": "genre", "issue": "Extra leading whitespace"},
+    {"row": 2, "column": "author", "issue": "Missing value"},
+    {"row": 4, "column": "isbn", "issue": "Duplicate value"},
+    {"row": 5, "column": "genre", "issue": "Extra leading whitespace"},
+    {"row": 8, "column": "isbn", "issue": "Duplicate value"},
+    {"row": 10, "column": "genre", "issue": "Inconsistent capitalization"},
+    {"row": 11, "column": "genre", "issue": "Inconsistent capitalization"},
+    {"row": 7, "column": "*", "issue": "Empty row"}
+  ],
+  "reference_cleaning_plan": [
+    {"operation": "trim", "columns": ["genre"]},
+    {"operation": "fill_missing", "columns": ["author"], "value": "Unknown Author"},
+    {"operation": "dedupe", "keys": ["isbn"]},
+    {"operation": "map_values", "columns": ["genre"], "mapping": {"fiction": "Fiction", "young adult": "Young Adult", "fantasy": "Fantasy", "romance": "Romance"}},
+    {"operation": "drop_empty_rows"}
+  ],
+  "expected_gold_output": {
+    "columns": [
+      "isbn",
+      "title",
+      "author",
+      "genre",
+      "year_published"
+    ],
+    "rows": [
+      ["978-3-16-148410-0", "The Great Gatsby", "F. Scott Fitzgerald", "Fiction", 1925],
+      ["978-1-4028-9462-6", "1984", "George Orwell", "Science Fiction", 1949],
+      ["978-0-451-52493-5", "To Kill a Mockingbird", "Harper Lee", "Fiction", 1960],
+      ["978-0-14-143951-8", "Pride and Prejudice", "Jane Austen", "Romance", 1813],
+      ["978-0-7432-7356-5", "The Catcher in the Rye", "J.D. Salinger", "Young Adult", 1951],
+      ["978-0-395-19395-8", "The Hobbit", "J.R.R. Tolkien", "Fantasy", 1937],
+      ["978-0-262-13472-9", "The Structure of Scientific Revolutions", "Thomas S. Kuhn", "Science", 1962]
+    ]
+  }
+}
