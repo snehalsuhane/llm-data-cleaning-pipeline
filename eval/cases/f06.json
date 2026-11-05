@@ -22,7 +22,8 @@
       ["R010", "Art Expo", "Judy", "18/09/2023", "REGISTERED"],
       ["R011", "Music Festival", " Karl", "2023-09-19", "REGISTERED"],
       ["R012", "Food Fair", "Liam", "19/09/2023", "REGISTERED"],
-      ["R001", "Tech Conference", "Alice", "2023-09-15", "REGISTERED"]
+      ["R001", "Tech Conference", "Alice", "2023-09-15", "REGISTERED"],
+      ["R013", "Art Expo", "Mallory", "", "REGISTERED"]  // Added missing value in registration_date
     ]
   },
   "expected_faults": [
@@ -45,6 +46,7 @@
     {"row": 10, "column": "registration_date", "issue": "standard date format"},
     {"row": 11, "column": "registration_date", "issue": "mixed date format"},
     {"row": 12, "column": "registration_date", "issue": "standard date format"},
+    {"row": 13, "column": "registration_date", "issue": "missing value"},  // Added missing value fault
     {"row": 0, "column": "status", "issue": "uppercase inconsistency"},
     {"row": 1, "column": "status", "issue": "lowercase inconsistency"},
     {"row": 2, "column": "status", "issue": "lowercase inconsistency"},
@@ -62,6 +64,7 @@
   "reference_cleaning_plan": [
     {"operation": "trim", "columns": ["attendee_name"]},
     {"operation": "normalise_dates", "column": "registration_date", "output_format": "%Y-%m-%d"},
+    {"operation": "fill_missing", "columns": ["registration_date"], "value": "2023-01-01"},  // Added fill_missing for registration_date
     {"operation": "map_values", "column": "status", "mapping": {"REGISTERED": "Registered", "registered": "Registered"}},
     {"operation": "dedupe", "keys": ["registration_id", "event_name", "attendee_name", "registration_date", "status"]}
   ],
@@ -85,7 +88,8 @@
       ["R009", "Tech Conference", "Ian", "2023-09-18", "Registered"],
       ["R010", "Art Expo", "Judy", "2023-09-18", "Registered"],
       ["R011", "Music Festival", "Karl", "2023-09-19", "Registered"],
-      ["R012", "Food Fair", "Liam", "2023-09-19", "Registered"]
+      ["R012", "Food Fair", "Liam", "2023-09-19", "Registered"],
+      ["R013", "Art Expo", "Mallory", "2023-01-01", "Registered"]  // Filled missing value with default date
     ]
   }
 }
