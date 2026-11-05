@@ -72,7 +72,15 @@ What it blocks, where it sits in code, the cases that test it.
 Cases, checks, metrics, how the expected answers were written.
 
 ### Baseline vs improved
-Baseline: one plan call to main per file from the profile; invalid steps are dropped by the validator and the rest are executed; no retries and no replan. Improved: validation errors go back to main for up to 2 retries; after execution, if a post-check fails (duplicate keys, dates that don't parse, blank cells in required columns), the failures go back for one revised plan, which is validated and executed the same way. Both variants record the SHA-256 of each output file in the result. Expected cost: about 12 calls for baseline and about 48 for improved over 12 files, so 3 repeats of each variant are affordable.
+- **Baseline**: one plan call to main per file from the profile; invalid steps are dropped by the validator and the rest are executed; no retries and no replan.
+- **Improved**: validation errors go back to main for up to 2 retries; after execution, if a post-check fails (duplicate keys, dates that don't parse, blank cells in required columns), the failures go back for one revised plan, which is validated and executed the same way. Both variants record the SHA-256 of each output file in the result. Expected cost: about 12 calls for baseline and about 48 for improved over 12 files, so 3 repeats of each variant are affordable.
+
+### Metrics
+- **Cell-level accuracy**: cells equal to gold divided by gold cells, rows aligned by the gold key; a missing row counts all its cells wrong; extra rows are reported separately.
+- **Invalid operations proposed**: steps rejected by the plan validator, summed over all attempts on a file.
+- **Plan length**: steps in the executed plan, compared with the reference plan.
+- **Calls per file**: planner calls from the trace, retries and replans counted separately.
+- **Post-check failures**: files whose output still fails a post-check at the end of the run.
 
 ## Results
 Baseline vs improved, case-by-case table, regressions.
