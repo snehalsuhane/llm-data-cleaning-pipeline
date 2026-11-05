@@ -21,7 +21,7 @@
       ["R009", "Tech Conference", " Ian", "2023-09-18", "REGISTERED"],
       ["R010", "Art Expo", "Judy", "18/09/2023", "REGISTERED"],
       ["R011", "Music Festival", " Karl", "2023-09-19", "REGISTERED"],
-      ["R012", "Food Fair", "Liam", "19/09-2023", "REGISTERED"],
+      ["R012", "Food Fair", "Liam", "19/09/2023", "REGISTERED"],
       ["R001", "Tech Conference", "Alice", "2023-09-15", "REGISTERED"],
       ["R013", "Art Expo", "Mallory", "", "REGISTERED"]
     ]
@@ -36,10 +36,7 @@
     {"row": 10, "column": "attendee_name", "issue": "leading space"},
     {"row": 1, "column": "registration_date", "issue": "mixed date format"},
     {"row": 2, "column": "registration_date", "issue": "mixed date format"},
-    {"row": 3, "column": "registration_date", "issue": "standard date format"},
-    {"row": 4, "column": "registration_date", "issue": "mixed date format"},
     {"row": 5, "column": "registration_date", "issue": "mixed date format"},
-    {"row": 6, "column": "registration_date", "issue": "standard date format"},
     {"row": 7, "column": "registration_date", "issue": "mixed date format"},
     {"row": 8, "column": "registration_date", "issue": "standard date format"},
     {"row": 9, "column": "registration_date", "issue": "mixed date format"},
@@ -48,18 +45,12 @@
     {"row": 12, "column": "registration_date", "issue": "standard date format"},
     {"row": 13, "column": "registration_date", "issue": "missing value"},
     {"row": 0, "column": "status", "issue": "uppercase inconsistency"},
-    {"row": 1, "column": "status", "issue": "lowercase inconsistency"},
-    {"row": 2, "column": "status", "issue": "lowercase inconsistency"},
-    {"row": 3, "column": "status", "issue": "uppercase inconsistency"},
     {"row": 4, "column": "status", "issue": "lowercase inconsistency"},
-    {"row": 5, "column": "status", "issue": "uppercase inconsistency"},
-    {"row": 6, "column": "status", "issue": "lowercase inconsistency"},
-    {"row": 7, "column": "status", "issue": "uppercase inconsistency"},
-    {"row": 8, "column": "status", "issue": "lowercase inconsistency"},
-    {"row": 9, "column": "status", "issue": "uppercase inconsistency"},
-    {"row": 10, "column": "status", "issue": "lowercase inconsistency"},
-    {"row": 11, "column": "status", "issue": "uppercase inconsistency"},
-    {"row": 12, "column": "registration_id", "issue": "duplicate value"}
+    {"row": 6, "column": "status", "issue": "uppercase inconsistency"},
+    {"row": 8, "column": "status", "issue": "uppercase inconsistency"},
+    {"row": 10, "column": "status", "issue": "uppercase inconsistency"},
+    {"row": 12, "column": "registration_id", "issue": "duplicate value"},
+    {"row": 13, "column": "status", "issue": "uppercase inconsistency"}
   ],
   "reference_cleaning_plan": [
     {"operation": "fill_missing", "columns": ["registration_date"], "value": "2023-01-01"},
@@ -88,7 +79,7 @@
       ["R009", "Tech Conference", "Ian", "2023-09-18", "Registered"],
       ["R010", "Art Expo", "Judy", "2023-09-18", "Registered"],
       ["R011", "Music Festival", "Karl", "2023-09-19", "Registered"],
-      ["R012", "Food Fair", "Liam", "2023-01-01", "Registered"],
+      ["R012", "Food Fair", "Liam", "2023-09-19", "Registered"],
       ["R013", "Art Expo", "Mallory", "2023-01-01", "Registered"]
     ]
   }
