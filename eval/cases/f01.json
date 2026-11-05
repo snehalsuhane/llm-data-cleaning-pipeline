@@ -19,8 +19,8 @@
       ["13", "Mia", "F", "computer science", "mia@example.com"],
       ["14", "Noah", "M", "mathematics", "noah@example.com"],
       ["15", "Olivia", "female", "physics", "olivia@example.com"],
-      ["", "", "", "", ""],  // Empty row
-      ["1", "Alice", "F", "Computer Science", "alice@example.com"]  // Duplicate row
+      ["", "", "", "", ""],
+      ["1", "Alice", "F", "Computer Science", "alice@example.com"]
     ]
   },
   "expected_faults": [
