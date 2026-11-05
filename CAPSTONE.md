@@ -71,6 +71,9 @@ What it blocks, where it sits in code, the cases that test it.
 ## Evaluation design
 Cases, checks, metrics, how the expected answers were written.
 
+### Baseline vs improved
+Baseline: one plan call to main per file from the profile; invalid steps are dropped by the validator and the rest are executed; no retries and no replan. Improved: validation errors go back to main for up to 2 retries; after execution, if a post-check fails (duplicate keys, dates that don't parse, blank cells in required columns), the failures go back for one revised plan, which is validated and executed the same way. Both variants record the SHA-256 of each output file in the result. Expected cost: about 12 calls for baseline and about 48 for improved over 12 files, so 3 repeats of each variant are affordable.
+
 ## Results
 Baseline vs improved, case-by-case table, regressions.
 
