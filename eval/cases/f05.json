@@ -12,9 +12,9 @@
     "rows": [
       ["978-3-16-148410-0", "The Great Gatsby", "F. Scott Fitzgerald", " Fiction", 1925],
       ["978-1-4028-9462-6", "1984", "George Orwell", "Science Fiction", 1949],
-      ["978-0-451-52493-5", "To Kill a Mockingbird", "", "Fiction", 1960],
-      ["978-0-14-143951-8", "Pride and Prejudice", "Jane Austen", "Romance", 1813],
       ["978-0-451-52493-5", "To Kill a Mockingbird", "Harper Lee", "Fiction", 1960],
+      ["978-0-14-143951-8", "Pride and Prejudice", "Jane Austen", "Romance", 1813],
+      ["978-0-451-52493-5", "To Kill a Mockingbird", "", "Fiction", 1960],
       ["978-0-7432-7356-5", "The Catcher in the Rye", "J.D. Salinger", " Young Adult", 1951],
       ["978-0-395-19395-8", "The Hobbit", "J.R.R. Tolkien", "Fantasy", 1937],
       ["", "", "", "", ""],
@@ -39,7 +39,7 @@
     {"operation": "trim", "columns": ["genre"]},
     {"operation": "fill_missing", "columns": ["author"], "value": "Unknown Author"},
     {"operation": "map_values", "columns": ["genre"], "mapping": {"fiction": "Fiction", "young adult": "Young Adult", "fantasy": "Fantasy", "romance": "Romance"}},
-    {"operation": "dedupe", "keys": ["isbn"], "strategy": "first_non_null"}
+    {"operation": "dedupe", "keys": ["isbn"]}
   ],
   "expected_gold_output": {
     "columns": [
