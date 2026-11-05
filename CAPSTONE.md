@@ -52,9 +52,12 @@ The CSV Cleaning Planner will use a fixed library of eight deterministic operati
 | Item                                                                 | Done when                                                                                                             | Status                          |
 |----------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|-----------------------------------|
 | 12 messy CSVs from a seeded generator with gold clean versions       | Running data/generate.py twice gives byte-identical files                                                             | not done, 6 of 12 cases written by hand so far |
-| 8 operations                                                         | Harness/ops.py exposes exactly 8 with a unit test each                                                                | not done                        |
+| 8 operations                                                         | harness/ops.py exposes exactly 8 with a unit test each                                                                | not done                        |
 | Plan validation before execution                                     | A test feeds an invalid plan and shows the executor is never called                                                   | not done                        |
 | One replan when a post-execution check fails                         | A test with a stub planner leaving duplicate keys shows exactly one replan call with the failures and a replan record in the trace | not done                        |
+
+### Stretch goals attempted
+- aux drafts the first plan and main handles the validation retries and the replan; we compare cost (calls and tokens) and cell accuracy against main alone. Status: planned, not started.
 
 ## Architecture
 Harness loop, tools, models used and why.
