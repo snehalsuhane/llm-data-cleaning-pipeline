@@ -35,11 +35,11 @@
     {"row": 7, "column": "*", "issue": "Empty row"}
   ],
   "reference_cleaning_plan": [
+    {"operation": "drop_empty_rows"},
     {"operation": "trim", "columns": ["genre"]},
     {"operation": "fill_missing", "columns": ["author"], "value": "Unknown Author"},
-    {"operation": "dedupe", "keys": ["isbn"]},
     {"operation": "map_values", "columns": ["genre"], "mapping": {"fiction": "Fiction", "young adult": "Young Adult", "fantasy": "Fantasy", "romance": "Romance"}},
-    {"operation": "drop_empty_rows"}
+    {"operation": "dedupe", "keys": ["isbn"], "strategy": "first_non_null"}
   ],
   "expected_gold_output": {
     "columns": [
