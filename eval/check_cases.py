@@ -33,7 +33,17 @@ def check_case(case_data, filename):
             elif step["operation"] not in valid_operations:
                 problems.append(f"Invalid operation '{step['operation']}' in reference_cleaning_plan")
             else:
-                if step["operation"] == "drop_empty_rows":
+                if step["operation"] in {"trim", "lowercase"}:
+                    if "columns" not in step:
+                        problems.append(f"Step with operation '{step['operation']}' must have 'columns': {step}")
+                    elif not isinstance(step["columns"], list):
+                        problems.append(f"'columns' in step with operation '{step['operation']}' must be a list: {step}")
+                elif step["operation"] in {"normalise_dates", "map_values", "fill_missing", "cast_number"}:
+                    if "column" not in step:
+                        problems.append(f"Step with operation '{step['operation']}' must have 'column': {step}")
+                    elif not isinstance(step["column"], str):
+                        problems.append(f"'column' in step with operation '{step['operation']}' must be a string: {step}")
+                elif step["operation"] == "drop_empty_rows":
                     if "keys" in step:
                         problems.append(f"Step with operation 'drop_empty_rows' should not have 'keys': {step}")
                 elif step["operation"] == "dedupe":
@@ -41,11 +51,6 @@ def check_case(case_data, filename):
                         problems.append(f"Step with operation 'dedupe' must have 'keys': {step}")
                     elif not isinstance(step["keys"], list):
                         problems.append(f"'keys' in step with operation 'dedupe' must be a list: {step}")
-                else:
-                    if "columns" not in step:
-                        problems.append(f"Step with operation '{step['operation']}' must have 'columns': {step}")
-                    elif not isinstance(step["columns"], list):
-                        problems.append(f"'columns' in step with operation '{step['operation']}' must be a list: {step}")
 
     # Check expected_gold_output
     if "expected_gold_output" in case_data:
