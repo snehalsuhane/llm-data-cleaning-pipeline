@@ -1,91 +1,796 @@
 {
   "case_id": "f06",
-  "description": "Event registration dataset with mixed date formats, inconsistent statuses, missing values, whitespace, and duplicates that become identical only after normalization.",
+  "description": "Events dataset with deterministic whitespace, casing, date, number, missing-value and duplicate faults.",
   "input_data": {
     "columns": [
-      "registration_id",
-      "event_name",
-      "attendee_name",
-      "registration_date",
+      "record_id",
+      "name",
+      "category",
+      "event_date",
+      "amount",
       "status"
     ],
     "rows": [
-      ["R001", "Tech Conference", " Alice", "2023-09-15", "REGISTERED"],
-      ["R002", "Art Expo", "Bob ", "15/09/2023", "registered"],
-      ["R003", "Music Festival", " Charlie ", "09-15-2023", "Registered"],
-      ["R004", "Food Fair", "David", "2023-09-16", "REGISTERED"],
-      ["R005", "Tech Conference", " Eve", "16/09/2023", "registered"],
-      ["R006", "Art Expo", "Frank", "09-16-2023", "REGISTERED"],
-      ["R007", "Music Festival", " Grace ", "2023-09-17", "registered"],
-      ["R008", "Food Fair", "Hannah", "17/09/2023", "REGISTERED"],
-      ["R009", "Tech Conference", " Ian", "2023-09-18", "REGISTERED"],
-      ["R010", "Art Expo", "Judy", "18/09/2023", "REGISTERED"],
-      ["R011", "Music Festival", " Karl", "2023-09-19", "REGISTERED"],
-      ["R012", "Food Fair", "Liam", "19/09/2023", "REGISTERED"],
-      ["R001", "Tech Conference", "Alice", "2023-09-15", "REGISTERED"],
-      ["R013", "Art Expo", "Mallory", "", "REGISTERED"]
+      [
+        "EVE001",
+        " Attendee 01",
+        "Technology",
+        "13/01/2025",
+        "1200.5",
+        "Registered"
+      ],
+      [
+        "EVE002",
+        "Attendee 02",
+        "arts",
+        "14/01/2025",
+        "1217.75",
+        "Waitlisted"
+      ],
+      [
+        "EVE003",
+        "Attendee 03",
+        "Music",
+        "15-01-2025",
+        "1235",
+        "Registered"
+      ],
+      [
+        "EVE004",
+        "Attendee 04",
+        "Sports",
+        "16/01/2025",
+        "1,252.25",
+        "Waitlisted"
+      ],
+      [
+        "EVE005",
+        " Attendee 05",
+        "Technology",
+        "17/01/2025",
+        "1269.5",
+        "Registered"
+      ],
+      [
+        "EVE006",
+        "Attendee 06",
+        "arts",
+        "18/01/2025",
+        "1286.75",
+        "Waitlisted"
+      ],
+      [
+        "EVE007",
+        "Attendee 07",
+        "Music",
+        "19/01/2025",
+        "1304",
+        "REGISTERED"
+      ],
+      [
+        "EVE008",
+        "Attendee 08",
+        "Sports",
+        "20-01-2025",
+        "1321.25",
+        "Waitlisted"
+      ],
+      [
+        "EVE009",
+        "Attendee 09",
+        "Technology",
+        "21/01/2025",
+        "1,338.50",
+        "Registered"
+      ],
+      [
+        "EVE010",
+        " Attendee 10 ",
+        "Arts",
+        "22/01/2025",
+        "1355.75",
+        "Waitlisted"
+      ],
+      [
+        "EVE011",
+        "Attendee 11",
+        "Music",
+        "23/01/2025",
+        "",
+        "Registered"
+      ],
+      [
+        "EVE012",
+        "Attendee 12",
+        "Sports",
+        "24/01/2025",
+        "1390.25",
+        "Waitlisted"
+      ],
+      [
+        "EVE013",
+        "Attendee 13",
+        "technology",
+        "25/01/2025",
+        "1407.5",
+        "Registered"
+      ],
+      [
+        "EVE014",
+        "Attendee 14",
+        "Arts",
+        "26/01/2025",
+        "1424.75",
+        "Waitlisted"
+      ],
+      [
+        "EVE015",
+        "Attendee 15",
+        "Music",
+        "27-01-2025",
+        "1442",
+        "Registered"
+      ],
+      [
+        "EVE016",
+        "Attendee 16",
+        "Sports",
+        "28/01/2025",
+        "1459.25",
+        "WAITLISTED"
+      ],
+      [
+        "EVE017",
+        "Attendee 17",
+        "Technology",
+        "13/02/2025",
+        "1,476.50",
+        "Registered"
+      ],
+      [
+        "EVE018",
+        " Attendee 18",
+        "Arts",
+        "14/02/2025",
+        "1493.75",
+        "Waitlisted"
+      ],
+      [
+        "EVE019",
+        "Attendee 19",
+        "Music",
+        "15/02/2025",
+        "1511",
+        "Registered"
+      ],
+      [
+        "EVE020",
+        "Attendee 20",
+        "Sports",
+        "16/02/2025",
+        "1528.25",
+        "Waitlisted"
+      ],
+      [
+        "EVE021",
+        "Attendee 21",
+        "technology",
+        "17/02/2025",
+        "1545.5",
+        "Registered"
+      ],
+      [
+        "EVE022",
+        "Attendee 22",
+        "Arts",
+        "18/02/2025",
+        "1562.75",
+        "Waitlisted"
+      ],
+      [
+        "EVE023",
+        "Attendee 23",
+        "Music",
+        "19/02/2025",
+        "1580",
+        "Registered"
+      ],
+      [
+        "EVE024",
+        "Attendee 24",
+        "Sports",
+        "20/02/2025",
+        "1597.25",
+        "Waitlisted"
+      ],
+      [
+        "EVE025",
+        "Attendee 25",
+        "Technology",
+        "21/02/2025",
+        "1614.5",
+        "Registered"
+      ],
+      [
+        "EVE026",
+        "Attendee 26",
+        "Arts",
+        "22-02-2025",
+        "1631.75",
+        "Waitlisted"
+      ],
+      [
+        "EVE027",
+        "Attendee 27",
+        "Music",
+        "23/02/2025",
+        "1649",
+        "Registered"
+      ],
+      [
+        "EVE028",
+        "Attendee 28",
+        "Sports",
+        "24/02/2025",
+        "1,666.25",
+        "Waitlisted"
+      ],
+      [
+        "EVE029",
+        "Attendee 29",
+        "Technology",
+        "25/02/2025",
+        "1683.5",
+        "Registered"
+      ],
+      [
+        "EVE030",
+        "Attendee 30",
+        "Arts",
+        "26/02/2025",
+        "1700.75",
+        "Waitlisted"
+      ],
+      [
+        "EVE031",
+        "Attendee 31",
+        "Music",
+        "27/02/2025",
+        "1718",
+        "Registered"
+      ],
+      [
+        "EVE032",
+        "Attendee 32",
+        "Sports",
+        "28/02/2025",
+        "1735.25",
+        "Waitlisted"
+      ],
+      [
+        "EVE033",
+        "Attendee 33",
+        "Technology",
+        "13/03/2025",
+        "1752.5",
+        "Registered"
+      ],
+      [
+        "EVE034",
+        "Attendee 34",
+        "Arts",
+        "14/03/2025",
+        "1769.75",
+        "Waitlisted"
+      ],
+      [
+        "EVE035",
+        "Attendee 35",
+        "Music",
+        "15/03/2025",
+        "1787",
+        "Registered"
+      ],
+      [
+        "EVE036",
+        "Attendee 36",
+        "Sports",
+        "16/03/2025",
+        "1804.25",
+        "Waitlisted"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "EVE001",
+        " Attendee 01",
+        "Technology",
+        "13/01/2025",
+        "1200.5",
+        "Registered"
+      ]
     ]
   },
   "expected_faults": [
-    {"row": 0, "column": "attendee_name", "issue": "leading space"},
-    {"row": 1, "column": "attendee_name", "issue": "trailing space"},
-    {"row": 2, "column": "attendee_name", "issue": "leading and trailing spaces"},
-    {"row": 4, "column": "attendee_name", "issue": "leading space"},
-    {"row": 6, "column": "attendee_name", "issue": "leading and trailing spaces"},
-    {"row": 8, "column": "attendee_name", "issue": "leading space"},
-    {"row": 10, "column": "attendee_name", "issue": "leading space"},
-    {"row": 1, "column": "registration_date", "issue": "inconsistent date format (DD/MM/YYYY)"},
-    {"row": 2, "column": "registration_date", "issue": "inconsistent date format (MM-DD-YYYY)"},
-    {"row": 4, "column": "registration_date", "issue": "inconsistent date format (DD/MM/YYYY)"},
-    {"row": 5, "column": "registration_date", "issue": "inconsistent date format (MM-DD-YYYY)"},
-    {"row": 7, "column": "registration_date", "issue": "inconsistent date format (DD/MM/YYYY)"},
-    {"row": 9, "column": "registration_date", "issue": "inconsistent date format (DD/MM/YYYY)"},
-    {"row": 11, "column": "registration_date", "issue": "inconsistent date format (DD/MM/YYYY)"},
-    {"row": 13, "column": "registration_date", "issue": "missing value"},
-    {"row": 0, "column": "status", "issue": "uppercase inconsistency"},
-    {"row": 1, "column": "status", "issue": "lowercase inconsistency"},
-    {"row": 3, "column": "status", "issue": "uppercase inconsistency"},
-    {"row": 4, "column": "status", "issue": "lowercase inconsistency"},
-    {"row": 5, "column": "status", "issue": "uppercase inconsistency"},
-    {"row": 6, "column": "status", "issue": "lowercase inconsistency"},
-    {"row": 7, "column": "status", "issue": "uppercase inconsistency"},
-    {"row": 8, "column": "status", "issue": "uppercase inconsistency"},
-    {"row": 9, "column": "status", "issue": "uppercase inconsistency"},
-    {"row": 10, "column": "status", "issue": "uppercase inconsistency"},
-    {"row": 11, "column": "status", "issue": "uppercase inconsistency"},
-    {"row": 12, "column": "status", "issue": "uppercase inconsistency"},
-    {"row": 13, "column": "status", "issue": "uppercase inconsistency"},
-    {"row": 12, "column": "registration_id", "issue": "duplicate registration after normalization"}
+    {
+      "row": 0,
+      "column": "name",
+      "issue": "leading/trailing whitespace"
+    },
+    {
+      "row": 4,
+      "column": "name",
+      "issue": "leading/trailing whitespace"
+    },
+    {
+      "row": 9,
+      "column": "name",
+      "issue": "leading/trailing whitespace"
+    },
+    {
+      "row": 17,
+      "column": "name",
+      "issue": "leading/trailing whitespace"
+    },
+    {
+      "row": 1,
+      "column": "category",
+      "issue": "inconsistent capitalization"
+    },
+    {
+      "row": 5,
+      "column": "category",
+      "issue": "inconsistent capitalization"
+    },
+    {
+      "row": 12,
+      "column": "category",
+      "issue": "inconsistent capitalization"
+    },
+    {
+      "row": 20,
+      "column": "category",
+      "issue": "inconsistent capitalization"
+    },
+    {
+      "row": 2,
+      "column": "event_date",
+      "issue": "mixed date format (DD-MM-YYYY)"
+    },
+    {
+      "row": 7,
+      "column": "event_date",
+      "issue": "mixed date format (DD-MM-YYYY)"
+    },
+    {
+      "row": 14,
+      "column": "event_date",
+      "issue": "mixed date format (DD-MM-YYYY)"
+    },
+    {
+      "row": 25,
+      "column": "event_date",
+      "issue": "mixed date format (DD-MM-YYYY)"
+    },
+    {
+      "row": 3,
+      "column": "amount",
+      "issue": "thousands separator in numeric value"
+    },
+    {
+      "row": 8,
+      "column": "amount",
+      "issue": "thousands separator in numeric value"
+    },
+    {
+      "row": 16,
+      "column": "amount",
+      "issue": "thousands separator in numeric value"
+    },
+    {
+      "row": 27,
+      "column": "amount",
+      "issue": "thousands separator in numeric value"
+    },
+    {
+      "row": 6,
+      "column": "status",
+      "issue": "inconsistent capitalization"
+    },
+    {
+      "row": 15,
+      "column": "status",
+      "issue": "inconsistent capitalization"
+    },
+    {
+      "row": 10,
+      "column": "amount",
+      "issue": "missing value"
+    },
+    {
+      "row": 36,
+      "column": "*",
+      "issue": "empty row"
+    },
+    {
+      "row": 37,
+      "column": "*",
+      "issue": "duplicate record"
+    }
   ],
   "reference_cleaning_plan": [
-    {"operation": "fill_missing", "columns": ["registration_date"], "value": "2023-01-01"},
-    {"operation": "trim", "columns": ["attendee_name"]},
-    {"operation": "normalise_dates", "column": "registration_date", "output_format": "%Y-%m-%d"},
-    {"operation": "map_values", "column": "status", "mapping": {"REGISTERED": "Registered", "registered": "Registered"}},
-    {"operation": "dedupe", "keys": ["registration_id", "event_name", "attendee_name", "registration_date", "status"]}
+    {
+      "operation": "trim",
+      "columns": [
+        "name",
+        "category",
+        "status"
+      ]
+    },
+    {
+      "operation": "map_values",
+      "column": "category",
+      "mapping": {
+        "technology": "Technology",
+        "arts": "Arts",
+        "music": "Music",
+        "sports": "Sports"
+      }
+    },
+    {
+      "operation": "map_values",
+      "column": "status",
+      "mapping": {
+        "REGISTERED": "Registered",
+        "WAITLISTED": "Waitlisted",
+        "registered": "Registered",
+        "waitlisted": "Waitlisted"
+      }
+    },
+    {
+      "operation": "drop_empty_rows"
+    },
+    {
+      "operation": "normalise_dates",
+      "column": "event_date",
+      "output_format": "%Y-%m-%d"
+    },
+    {
+      "operation": "fill_missing",
+      "column": "amount",
+      "value": "0"
+    },
+    {
+      "operation": "cast_number",
+      "column": "amount"
+    },
+    {
+      "operation": "dedupe",
+      "keys": [
+        "record_id"
+      ]
+    }
   ],
   "expected_gold_output": {
     "columns": [
-      "registration_id",
-      "event_name",
-      "attendee_name",
-      "registration_date",
+      "record_id",
+      "name",
+      "category",
+      "event_date",
+      "amount",
       "status"
     ],
     "rows": [
-      ["R001", "Tech Conference", "Alice", "2023-09-15", "Registered"],
-      ["R002", "Art Expo", "Bob", "2023-09-15", "Registered"],
-      ["R003", "Music Festival", "Charlie", "2023-09-15", "Registered"],
-      ["R004", "Food Fair", "David", "2023-09-16", "Registered"],
-      ["R005", "Tech Conference", "Eve", "2023-09-16", "Registered"],
-      ["R006", "Art Expo", "Frank", "2023-09-16", "Registered"],
-      ["R007", "Music Festival", "Grace", "2023-09-17", "Registered"],
-      ["R008", "Food Fair", "Hannah", "2023-09-17", "Registered"],
-      ["R009", "Tech Conference", "Ian", "2023-09-18", "Registered"],
-      ["R010", "Art Expo", "Judy", "2023-09-18", "Registered"],
-      ["R011", "Music Festival", "Karl", "2023-09-19", "Registered"],
-      ["R012", "Food Fair", "Liam", "2023-09-19", "Registered"],
-      ["R013", "Art Expo", "Mallory", "2023-01-01", "Registered"]
+      [
+        "EVE001",
+        "Attendee 01",
+        "Technology",
+        "2025-01-13",
+        "1200.5",
+        "Registered"
+      ],
+      [
+        "EVE002",
+        "Attendee 02",
+        "Arts",
+        "2025-01-14",
+        "1217.75",
+        "Waitlisted"
+      ],
+      [
+        "EVE003",
+        "Attendee 03",
+        "Music",
+        "2025-01-15",
+        "1235",
+        "Registered"
+      ],
+      [
+        "EVE004",
+        "Attendee 04",
+        "Sports",
+        "2025-01-16",
+        "1252.25",
+        "Waitlisted"
+      ],
+      [
+        "EVE005",
+        "Attendee 05",
+        "Technology",
+        "2025-01-17",
+        "1269.5",
+        "Registered"
+      ],
+      [
+        "EVE006",
+        "Attendee 06",
+        "Arts",
+        "2025-01-18",
+        "1286.75",
+        "Waitlisted"
+      ],
+      [
+        "EVE007",
+        "Attendee 07",
+        "Music",
+        "2025-01-19",
+        "1304",
+        "Registered"
+      ],
+      [
+        "EVE008",
+        "Attendee 08",
+        "Sports",
+        "2025-01-20",
+        "1321.25",
+        "Waitlisted"
+      ],
+      [
+        "EVE009",
+        "Attendee 09",
+        "Technology",
+        "2025-01-21",
+        "1338.5",
+        "Registered"
+      ],
+      [
+        "EVE010",
+        "Attendee 10",
+        "Arts",
+        "2025-01-22",
+        "1355.75",
+        "Waitlisted"
+      ],
+      [
+        "EVE011",
+        "Attendee 11",
+        "Music",
+        "2025-01-23",
+        "0",
+        "Registered"
+      ],
+      [
+        "EVE012",
+        "Attendee 12",
+        "Sports",
+        "2025-01-24",
+        "1390.25",
+        "Waitlisted"
+      ],
+      [
+        "EVE013",
+        "Attendee 13",
+        "Technology",
+        "2025-01-25",
+        "1407.5",
+        "Registered"
+      ],
+      [
+        "EVE014",
+        "Attendee 14",
+        "Arts",
+        "2025-01-26",
+        "1424.75",
+        "Waitlisted"
+      ],
+      [
+        "EVE015",
+        "Attendee 15",
+        "Music",
+        "2025-01-27",
+        "1442",
+        "Registered"
+      ],
+      [
+        "EVE016",
+        "Attendee 16",
+        "Sports",
+        "2025-01-28",
+        "1459.25",
+        "Waitlisted"
+      ],
+      [
+        "EVE017",
+        "Attendee 17",
+        "Technology",
+        "2025-02-13",
+        "1476.5",
+        "Registered"
+      ],
+      [
+        "EVE018",
+        "Attendee 18",
+        "Arts",
+        "2025-02-14",
+        "1493.75",
+        "Waitlisted"
+      ],
+      [
+        "EVE019",
+        "Attendee 19",
+        "Music",
+        "2025-02-15",
+        "1511",
+        "Registered"
+      ],
+      [
+        "EVE020",
+        "Attendee 20",
+        "Sports",
+        "2025-02-16",
+        "1528.25",
+        "Waitlisted"
+      ],
+      [
+        "EVE021",
+        "Attendee 21",
+        "Technology",
+        "2025-02-17",
+        "1545.5",
+        "Registered"
+      ],
+      [
+        "EVE022",
+        "Attendee 22",
+        "Arts",
+        "2025-02-18",
+        "1562.75",
+        "Waitlisted"
+      ],
+      [
+        "EVE023",
+        "Attendee 23",
+        "Music",
+        "2025-02-19",
+        "1580",
+        "Registered"
+      ],
+      [
+        "EVE024",
+        "Attendee 24",
+        "Sports",
+        "2025-02-20",
+        "1597.25",
+        "Waitlisted"
+      ],
+      [
+        "EVE025",
+        "Attendee 25",
+        "Technology",
+        "2025-02-21",
+        "1614.5",
+        "Registered"
+      ],
+      [
+        "EVE026",
+        "Attendee 26",
+        "Arts",
+        "2025-02-22",
+        "1631.75",
+        "Waitlisted"
+      ],
+      [
+        "EVE027",
+        "Attendee 27",
+        "Music",
+        "2025-02-23",
+        "1649",
+        "Registered"
+      ],
+      [
+        "EVE028",
+        "Attendee 28",
+        "Sports",
+        "2025-02-24",
+        "1666.25",
+        "Waitlisted"
+      ],
+      [
+        "EVE029",
+        "Attendee 29",
+        "Technology",
+        "2025-02-25",
+        "1683.5",
+        "Registered"
+      ],
+      [
+        "EVE030",
+        "Attendee 30",
+        "Arts",
+        "2025-02-26",
+        "1700.75",
+        "Waitlisted"
+      ],
+      [
+        "EVE031",
+        "Attendee 31",
+        "Music",
+        "2025-02-27",
+        "1718",
+        "Registered"
+      ],
+      [
+        "EVE032",
+        "Attendee 32",
+        "Sports",
+        "2025-02-28",
+        "1735.25",
+        "Waitlisted"
+      ],
+      [
+        "EVE033",
+        "Attendee 33",
+        "Technology",
+        "2025-03-13",
+        "1752.5",
+        "Registered"
+      ],
+      [
+        "EVE034",
+        "Attendee 34",
+        "Arts",
+        "2025-03-14",
+        "1769.75",
+        "Waitlisted"
+      ],
+      [
+        "EVE035",
+        "Attendee 35",
+        "Music",
+        "2025-03-15",
+        "1787",
+        "Registered"
+      ],
+      [
+        "EVE036",
+        "Attendee 36",
+        "Sports",
+        "2025-03-16",
+        "1804.25",
+        "Waitlisted"
+      ]
+    ]
+  },
+  "post_checks": {
+    "key_columns": [
+      "record_id"
+    ],
+    "date_columns": [
+      "event_date"
+    ],
+    "required_columns": [
+      "record_id",
+      "name",
+      "category",
+      "event_date",
+      "amount",
+      "status"
     ]
   }
 }
