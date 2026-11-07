@@ -1,1 +1,0 @@
-def plan(profile: dict, feedback: list[str] | None) -> {"steps": [{"op": str, "args": dict}], "response_id": str}
