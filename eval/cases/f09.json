@@ -1,0 +1,86 @@
+{
+    "id": "f09",
+    "description": "Vehicles dataset with various faults.",
+    "files": {
+        "messy": "../data/messy/f09.csv",
+        "gold": "../data/gold/f09.csv"
+    },
+    "faults": [
+        {
+            "type": "duplicate_rows",
+            "description": "Duplicate rows were introduced."
+        },
+        {
+            "type": "mixed_date_formats",
+            "description": "Date formats in 'service_date' column are mixed (ISO and DD/MM/YYYY)."
+        },
+        {
+            "type": "extra_spaces",
+            "description": "Extra spaces were added to 'model' column."
+        },
+        {
+            "type": "inconsistent_categorical_values",
+            "description": "Inconsistent values in 'fuel_type' column."
+        },
+        {
+            "type": "number_formatting_inconsistencies",
+            "description": "Number formatting inconsistencies in 'mileage' column."
+        },
+        {
+            "type": "missing_values",
+            "description": "Missing values in 'mileage' column."
+        },
+        {
+            "type": "completely_empty_rows",
+            "description": "Completely empty rows were inserted."
+        }
+    ],
+    "cleaning_plan": {
+        "steps": [
+            {
+                "type": "remove_duplicate_rows",
+                "description": "Remove duplicate rows."
+            },
+            {
+                "type": "standardize_date_format",
+                "column": "service_date",
+                "format": "%d/%m/%Y",
+                "description": "Standardize date format in 'service_date' column to DD/MM/YYYY."
+            },
+            {
+                "type": "strip_extra_spaces",
+                "columns": ["model"],
+                "description": "Strip extra spaces from 'model' column."
+            },
+            {
+                "type": "map_inconsistent_values",
+                "column": "fuel_type",
+                "mapping": {
+                    "Petrol": "Petrol",
+                    "Diesel": "Diesel",
+                    "Electric": "Electric"
+                },
+                "description": "Map inconsistent values in 'fuel_type' column to consistent values."
+            },
+            {
+                "type": "normalize_number_format",
+                "column": "mileage",
+                "description": "Normalize number format in 'mileage' column."
+            },
+            {
+                "type": "fill_missing_values",
+                "column": "mileage",
+                "strategy": "mean",
+                "description": "Fill missing values in 'mileage' column with the mean mileage."
+            },
+            {
+                "type": "remove_empty_rows",
+                "description": "Remove completely empty rows."
+            }
+        ]
+    },
+    "post_check": {
+        "expected_rows": 50,
+        "expected_columns": ["vehicle_id", "model", "fuel_type", "service_date", "mileage"]
+    }
+}

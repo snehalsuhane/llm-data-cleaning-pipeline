@@ -1,0 +1,76 @@
+{
+    "id": "f10",
+    "description": "Attendance dataset with various faults.",
+    "files": {
+        "messy": "../data/messy/f10.csv",
+        "gold": "../data/gold/f10.csv"
+    },
+    "faults": [
+        {
+            "type": "duplicate_rows",
+            "description": "Duplicate rows were introduced."
+        },
+        {
+            "type": "mixed_date_formats",
+            "description": "Date formats in 'attendance_date' column are mixed (ISO and DD/MM/YYYY)."
+        },
+        {
+            "type": "extra_spaces",
+            "description": "Extra spaces were added to 'student_name' column."
+        },
+        {
+            "type": "inconsistent_categorical_values",
+            "description": "Inconsistent values in 'status' column."
+        },
+        {
+            "type": "missing_values",
+            "description": "Missing values in 'status' column."
+        },
+        {
+            "type": "completely_empty_rows",
+            "description": "Completely empty rows were inserted."
+        }
+    ],
+    "cleaning_plan": {
+        "steps": [
+            {
+                "type": "remove_duplicate_rows",
+                "description": "Remove duplicate rows."
+            },
+            {
+                "type": "standardize_date_format",
+                "column": "attendance_date",
+                "format": "%d/%m/%Y",
+                "description": "Standardize date format in 'attendance_date' column to DD/MM/YYYY."
+            },
+            {
+                "type": "strip_extra_spaces",
+                "columns": ["student_name"],
+                "description": "Strip extra spaces from 'student_name' column."
+            },
+            {
+                "type": "map_inconsistent_values",
+                "column": "status",
+                "mapping": {
+                    "Present": "Present",
+                    "Absent": "Absent"
+                },
+                "description": "Map inconsistent values in 'status' column to consistent values."
+            },
+            {
+                "type": "fill_missing_values",
+                "column": "status",
+                "strategy": "most_frequent",
+                "description": "Fill missing values in 'status' column with the most frequent status."
+            },
+            {
+                "type": "remove_empty_rows",
+                "description": "Remove completely empty rows."
+            }
+        ]
+    },
+    "post_check": {
+        "expected_rows": 50,
+        "expected_columns": ["record_id", "student_name", "attendance_date", "status", "class"]
+    }
+}
