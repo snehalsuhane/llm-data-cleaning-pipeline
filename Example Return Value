@@ -1,0 +1,13 @@
+{
+    "steps": [
+        {"op": "trim", "args": {"columns": ["column1", "column2"]}},
+        {"op": "lowercase", "args": {"columns": ["column1"]}},
+        {"op": "normalise_dates", "args": {"column": "date_column"}},
+        {"op": "map_values", "args": {"column": "status", "mapping": {"active": "A", "inactive": "I"}}},
+        {"op": "fill_missing", "args": {"column": "age", "value": "0"}},
+        {"op": "cast_number", "args": {"column": "age"}},
+        {"op": "drop_empty_rows", "args": {}},
+        {"op": "dedupe", "args": {"keys": ["id"]}}
+    ],
+    "response_id": "response_12345"
+}
