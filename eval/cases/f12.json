@@ -1,0 +1,82 @@
+{
+    "id": "f12",
+    "description": "Sensor batches dataset with an edge case where deduplication based on 'batch' column triggers the ROWS-1 guard.",
+    "files": {
+        "messy": "../data/messy/f12.csv",
+        "gold": "../data/gold/f12.csv"
+    },
+    "faults": [
+        {
+            "type": "duplicate_rows",
+            "description": "Duplicate rows were introduced based on 'batch' column."
+        },
+        {
+            "type": "mixed_date_formats",
+            "description": "Date formats in 'reading_date' column are mixed (ISO and DD/MM/YYYY)."
+        },
+        {
+            "type": "extra_spaces",
+            "description": "Extra spaces were added to 'sample_id' column."
+        },
+        {
+            "type": "inconsistent_categorical_values",
+            "description": "Inconsistent values in 'unit' column."
+        },
+        {
+            "type": "number_formatting_inconsistencies",
+            "description": "Number formatting inconsistencies in 'value' column."
+        },
+        {
+            "type": "missing_values",
+            "description": "Missing values in 'value' column."
+        },
+        {
+            "type": "completely_empty_rows",
+            "description": "Completely empty rows were inserted."
+        }
+    ],
+    "cleaning_plan": {
+        "steps": [
+            {
+                "type": "standardize_date_format",
+                "column": "reading_date",
+                "format": "%d/%m/%Y",
+                "description": "Standardize date format in 'reading_date' column to DD/MM/YYYY."
+            },
+            {
+                "type": "strip_extra_spaces",
+                "columns": ["sample_id"],
+                "description": "Strip extra spaces from 'sample_id' column."
+            },
+            {
+                "type": "map_inconsistent_values",
+                "column": "unit",
+                "mapping": {
+                    "Celsius": "Celsius",
+                    "Fahrenheit": "Fahrenheit",
+                    "Kelvin": "Kelvin"
+                },
+                "description": "Map inconsistent values in 'unit' column to consistent values."
+            },
+            {
+                "type": "normalize_number_format",
+                "column": "value",
+                "description": "Normalize number format in 'value' column."
+            },
+            {
+                "type": "fill_missing_values",
+                "column": "value",
+                "strategy": "mean",
+                "description": "Fill missing values in 'value' column with the mean value."
+            },
+            {
+                "type": "remove_empty_rows",
+                "description": "Remove completely empty rows."
+            }
+        ]
+    },
+    "post_check": {
+        "expected_rows": 50,
+        "expected_columns": ["sample_id", "batch", "reading_date", "value", "unit"]
+    }
+}
