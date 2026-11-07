@@ -1,89 +1,189 @@
-import os
+
 import csv
 import json
-import logging
-from unittest.mock import patch, MagicMock
+import os
+import tempfile
+import unittest
+
+from unittest.mock import patch
+
 from harness.runner import run_harness
 
-# Configure logging
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
-def test_run_harness():
-    # Create a temporary CSV file for testing
-    input_csv_path = "temp_input.csv"
-    with open(input_csv_path, mode="w", newline="", encoding="utf-8-sig") as csvfile:
-        writer = csv.DictWriter(csvfile, fieldnames=["name", "age"])
-        writer.writeheader()
-        writer.writerow({"name": " Alice ", "age": " 30 "})
-        writer.writerow({"name": "Bob", "age": "40"})
+class TestRunner(unittest.TestCase):
 
-    # Mock the plan function to return a predefined plan
-    mock_plan = {
-        "steps": [
-            {"op": "trim", "args": {"columns": ["name", "age"]}},
-            {"op": "cast_number", "args": {"column": "age"}}
-        ],
-        "response_id": "mock_response_id"
-    }
+    def setUp(self):
+        self.temp_dir = tempfile.TemporaryDirectory()
+        self.old_directory = os.getcwd()
+        os.chdir(self.temp_dir.name)
 
-    # Mock the validate_plan function to accept all steps
-    def mock_validate_plan(plan, header, rows):
-        return {"ok": True, "errors": [], "rule": None}
+        os.makedirs("harness", exist_ok=True)
 
-    # Run the harness with the mock data
-    with patch("harness.runner.plan", return_value=mock_plan):
-        with patch("harness.runner.validate_plan", side_effect=mock_validate_plan):
-            run_harness(input_csv_path, "test_run_001")
+        self.input_csv = "input.csv"
 
-    # Check the output CSV file
-    output_csv_path = "eval/results/out/test_run_001/output.csv"
-    with open(output_csv_path, mode="r", newline="", encoding="utf-8-sig") as csvfile:
-        reader = csv.DictReader(csvfile)
-        rows = list(reader)
+        with open(
+            self.input_csv,
+            "w",
+            newline="",
+            encoding="utf-8"
+        ) as csvfile:
+            writer = csv.DictWriter(
+                csvfile,
+                fieldnames=["name", "age"]
+            )
+            writer.writeheader()
+            writer.writerow({"name": " Alice ", "age": " 30 "})
+            writer.writerow({"name": "Bob", "age": "40"})
 
-    assert rows == [
-        {"name": "Alice", "age": "30.0"},
-        {"name": "Bob", "age": "40.0"}
-    ]
+        self.mock_plan = {
+            "steps": [
+                {
+                    "op": "trim",
+                    "args": {"columns": ["name", "age"]}
+                },
+                {
+                    "op": "cast_number",
+                    "args": {"column": "age"}
+                }
+            ],
+            "response_id": "mock_response_id"
+        }
 
-    # Clean up the temporary CSV file
-    os.remove(input_csv_path)
+    def tearDown(self):
+        os.chdir(self.old_directory)
+        self.temp_dir.cleanup()
 
-def test_run_harness_with_rejected_plan():
-    # Create a temporary CSV file for testing
-    input_csv_path = "temp_input.csv"
-    with open(input_csv_path, mode="w", newline="", encoding="utf-8-sig") as csvfile:
-        writer = csv.DictWriter(csvfile, fieldnames=["name", "age"])
-        writer.writeheader()
-        writer.writerow({"name": " Alice ", "age": " 30 "})
-        writer.writerow({"name": "Bob", "age": "40"})
+    def read_output(self, path):
+        with open(path, "r", newline="", encoding="utf-8") as csvfile:
+            return list(csv.DictReader(csvfile))
 
-    # Mock the plan function to return a predefined plan
-    mock_plan = {
-        "steps": [
-            {"op": "trim", "args": {"columns": ["name", "age"]}},
-            {"op": "invalid_op", "args": {"column": "age"}}
-        ],
-        "response_id": "mock_response_id"
-    }
+    def read_trace(self, run_id):
+        trace_path = os.path.join("traces", f"{run_id}.jsonl")
 
-    # Mock the validate_plan function to reject the plan
-    def mock_validate_plan(plan, header, rows):
-        return {"ok": False, "errors": ["Unknown operation 'invalid_op'."], "rule": "Unknown operation"}
+        with open(trace_path, "r", encoding="utf-8") as trace_file:
+            return [
+                json.loads(line)
+                for line in trace_file
+                if line.strip()
+            ]
 
-    # Run the harness with the mock data
-    with patch("harness.runner.plan", return_value=mock_plan):
-        with patch("harness.runner.validate_plan", side_effect=mock_validate_plan):
-            run_harness(input_csv_path, "test_run_002")
+    def test_successful_run(self):
+        def mock_trim(columns, rows):
+            for row in rows:
+                for column in columns:
+                    row[column] = row[column].strip()
+            return rows
 
-    # Check that no output CSV file was created
-    output_csv_path = "eval/results/out/test_run_002/output.csv"
-    assert not os.path.exists(output_csv_path)
+        def mock_cast_number(column, rows):
+            for row in rows:
+                row[column] = float(row[column].replace(",", ""))
+            return rows
 
-    # Clean up the temporary CSV file
-    os.remove(input_csv_path)
+        def mock_validator(steps, headers, rows):
+            self.assertEqual(len(steps), 2)
+            self.assertEqual(headers, ["name", "age"])
+            self.assertEqual(len(rows), 2)
 
-# Run the tests
+            return {
+                "ok": True,
+                "errors": [],
+                "rule": None
+            }
+
+        with patch(
+            "harness.runner.plan",
+            return_value=self.mock_plan
+        ), patch(
+            "harness.runner._load_validator",
+            return_value=mock_validator
+        ), patch(
+            "harness.runner.trim",
+            side_effect=mock_trim
+        ), patch(
+            "harness.runner.cast_number",
+            side_effect=mock_cast_number
+        ):
+            output_path = run_harness(
+                self.input_csv,
+                "successful_test"
+            )
+
+        self.assertTrue(os.path.exists(output_path))
+
+        rows = self.read_output(output_path)
+
+        self.assertEqual(
+            rows,
+            [
+                {"name": "Alice", "age": "30.0"},
+                {"name": "Bob", "age": "40.0"}
+            ]
+        )
+
+        trace = self.read_trace("successful_test")
+        events = [record["event"] for record in trace]
+
+        self.assertIn("planning", events)
+        self.assertIn("validation", events)
+        self.assertIn("execution", events)
+        self.assertIn("completed", events)
+
+    def test_rejected_plan(self):
+        def mock_validator(steps, headers, rows):
+            return {
+                "ok": False,
+                "errors": ["Unknown operation 'invalid_op'."],
+                "rule": "OP-1"
+            }
+
+        rejected_plan = {
+            "steps": [
+                {
+                    "op": "trim",
+                    "args": {"columns": ["name"]}
+                },
+                {
+                    "op": "invalid_op",
+                    "args": {}
+                }
+            ],
+            "response_id": "rejected_response_id"
+        }
+
+        with patch(
+            "harness.runner.plan",
+            return_value=rejected_plan
+        ), patch(
+            "harness.runner._load_validator",
+            return_value=mock_validator
+        ):
+            output_path = run_harness(
+                self.input_csv,
+                "rejected_test"
+            )
+
+        self.assertIsNone(output_path)
+
+        expected_output = os.path.join(
+            "eval",
+            "results",
+            "out",
+            "rejected_test",
+            "output.csv"
+        )
+
+        self.assertFalse(os.path.exists(expected_output))
+
+        trace = self.read_trace("rejected_test")
+        gate_records = [
+            record for record in trace
+            if record["event"] == "gate"
+        ]
+
+        self.assertEqual(len(gate_records), 1)
+        self.assertFalse(gate_records[0]["accepted"])
+        self.assertEqual(gate_records[0]["rule"], "OP-1")
+
+
 if __name__ == "__main__":
-    test_run_harness()
-    test_run_harness_with_rejected_plan()
+    unittest.main()
