@@ -1,8 +1,17 @@
 import os
 import json
 import requests
+from typing import TypedDict, List, Dict, Optional
 
-def plan(profile: dict, feedback: list[str] | None) -> {"steps": [{"op": str, "args": dict}], "response_id": str}:
+class Step(TypedDict):
+    op: str
+    args: Dict[str, object]
+
+class PlanResult(TypedDict):
+    steps: List[Step]
+    response_id: str
+
+def plan(profile: dict, feedback: Optional[List[str]]) -> PlanResult:
     # Define the model prompt
     prompt = f"""
 You are a CSV cleaning planner. Given the CSV profile below, generate a cleaning plan using only the specified operations. Do not return explanations or additional text outside the JSON.
