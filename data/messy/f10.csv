@@ -1,0 +1,53 @@
+record_id,student_name,attendance_date,status,class
+1, Alice ,20/09/2023,Absent,B
+2, Grace ,18/01/2023,Present,A
+3, Grace ,04/04/2023,Absent,B
+4, Alice ,18/01/2023,Absent,B
+5, Alice ,02/05/2023,Present,A
+6, Charlie ,04/09/2023,Present,C
+7, Eve ,08/09/2023,Absent,B
+8, Bob ,18/01/2023,Absent,A
+9, Judy ,22/07/2023,Absent,C
+10,Charlie,2023-03-14,Absent,C
+11,Ivan,2023-12-27,Present,B
+12,Bob,2023-06-14,Present,C
+13,Grace,2023-10-16,Absent,C
+14,Alice,2023-04-14,Present,A
+15,Ivan,2023-09-04,Absent,A
+16,Charlie,2023-03-05,Present,A
+17,,2023-11-19,Present,B
+18,David,2023-10-12,Absent,A
+19,Ivan,2023-03-28,Present,A
+20,Ivan,2023-04-29,Absent,C
+21,Charlie,2023-05-03,Absent,C
+22,David,2023-02-08,Present,A
+23,Judy,2023-01-03,Absent,B
+24,Bob,2023-07-27,Present,A
+25,Ivan,2023-03-21,Present,C
+,,,,
+26,Judy,2023-07-12,Present,A
+27,Eve,2023-08-23,Present,A
+28,Ivan,2023-03-20,Present,A
+29,Bob,2023-12-19,Present,B
+30,David,2023-07-07,Absent,A
+31,Charlie,2023-02-11,Absent,A
+32,Bob,2023-12-17,Present,A
+33,Ivan,2023-06-16,Absent,B
+34,Frank,,Present,A
+35,Grace,2023-05-13,Present,B
+36,David,2023-12-26,Present,B
+37,Charlie,2023-06-03,Absent,B
+38,Grace,2023-12-17,Absent,C
+39,Alice,2023-10-25,Absent,B
+40,Bob,2023-09-17,Present,C
+41,Bob,2023-09-05,Absent,A
+42,Bob,2023-12-30,Absent,C
+43,Alice,2023-05-28,Absent,C
+44,Charlie,2023-01-09,Absent,
+45,David,2023-04-18,Present,C
+46,Frank,2023-08-23,,A
+47,Frank,2023-03-13,Present,A
+34,Frank,2023-06-01,Present,A
+9,Judy,2023-07-22,Absent,C
+33,Ivan,2023-06-16,Absent,B
+13,Grace,2023-10-16,Absent,C

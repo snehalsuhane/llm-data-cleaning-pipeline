@@ -1,0 +1,37 @@
+student_id,name,gender,department,joined
+1, Eve ,M, Biology ,09/07/2023
+2,,F, Biology ,08/11/2023
+3, Alice ,F, Physics ,16/11/2023
+4, Ivan ,F, Biology ,01/04/2023
+5, Alice ,M, Computer Science ,12/07/2023
+6, Charlie ,M, Mathematics ,20/09/2023
+7,Heidi,Male,Biology,2023-11-02
+8,Ivan,,Mathematics,2023-07-12
+9,Bob,Male,Computer Science,2023-04-06
+10,Alice,Male,Physics,2023-05-21
+11,Bob,Male,Computer Science,2023-02-18
+12,Judy,Female,Physics,2023-06-19
+13,Ivan,Female,Mathematics,2023-03-06
+14,Bob,Female,Computer Science,2023-10-30
+15,Eve,Female,Mathematics,2023-12-11
+16,Judy,Male,Computer Science,2023-06-02
+17,Heidi,Female,Biology,
+,,,,
+18,Heidi,Female,Computer Science,2023-07-03
+19,Charlie,Male,Mathematics,2023-10-21
+20,Eve,Male,Biology,2023-08-15
+21,Judy,Male,Mathematics,2023-01-02
+22,Bob,Male,Mathematics,2023-01-09
+23,Frank,Male,,2023-05-13
+24,Heidi,Female,Biology,2023-02-14
+25,Alice,Male,Mathematics,2023-12-11
+26,Grace,Male,Biology,2023-05-14
+27,Judy,Female,Physics,2023-07-23
+28,Frank,Male,Mathematics,2023-10-03
+29,Charlie,Male,Computer Science,2023-12-09
+30,David,Female,Mathematics,2023-06-26
+31,David,Male,Biology,2023-07-19
+32,David,Male,Biology,2023-09-14
+4,Ivan,Female,Biology,2023-04-01
+7,Heidi,Male,Biology,2023-11-02
+2,Bob,Female,Biology,2023-11-08
