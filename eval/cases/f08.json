@@ -1,0 +1,86 @@
+{
+    "id": "f08",
+    "description": "Payments dataset with various faults.",
+    "files": {
+        "messy": "../data/messy/f08.csv",
+        "gold": "../data/gold/f08.csv"
+    },
+    "faults": [
+        {
+            "type": "duplicate_rows",
+            "description": "Duplicate rows were introduced."
+        },
+        {
+            "type": "mixed_date_formats",
+            "description": "Date formats in 'payment_date' column are mixed (ISO and DD/MM/YYYY)."
+        },
+        {
+            "type": "extra_spaces",
+            "description": "Extra spaces were added to 'customer' column."
+        },
+        {
+            "type": "inconsistent_categorical_values",
+            "description": "Inconsistent values in 'method' column."
+        },
+        {
+            "type": "number_formatting_inconsistencies",
+            "description": "Number formatting inconsistencies in 'amount' column."
+        },
+        {
+            "type": "missing_values",
+            "description": "Missing values in 'amount' column."
+        },
+        {
+            "type": "completely_empty_rows",
+            "description": "Completely empty rows were inserted."
+        }
+    ],
+    "cleaning_plan": {
+        "steps": [
+            {
+                "type": "remove_duplicate_rows",
+                "description": "Remove duplicate rows."
+            },
+            {
+                "type": "standardize_date_format",
+                "column": "payment_date",
+                "format": "%d/%m/%Y",
+                "description": "Standardize date format in 'payment_date' column to DD/MM/YYYY."
+            },
+            {
+                "type": "strip_extra_spaces",
+                "columns": ["customer"],
+                "description": "Strip extra spaces from 'customer' column."
+            },
+            {
+                "type": "map_inconsistent_values",
+                "column": "method",
+                "mapping": {
+                    "Cash": "Cash",
+                    "Card": "Card",
+                    "UPI": "UPI"
+                },
+                "description": "Map inconsistent values in 'method' column to consistent values."
+            },
+            {
+                "type": "normalize_number_format",
+                "column": "amount",
+                "description": "Normalize number format in 'amount' column."
+            },
+            {
+                "type": "fill_missing_values",
+                "column": "amount",
+                "strategy": "mean",
+                "description": "Fill missing values in 'amount' column with the mean amount."
+            },
+            {
+                "type": "remove_empty_rows",
+                "description": "Remove completely empty rows."
+            }
+        ]
+    },
+    "post_check": {
+        "expected_rows": 50,
+        "expected_columns": ["payment_id", "customer", "payment_date", "amount", "method"]
+    }
+}

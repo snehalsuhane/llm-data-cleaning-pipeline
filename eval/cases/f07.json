@@ -1,0 +1,78 @@
+{
+    "id": "f07",
+    "description": "Visitors dataset with various faults.",
+    "files": {
+        "messy": "../data/messy/f07.csv",
+        "gold": "../data/gold/f07.csv"
+    },
+    "faults": [
+        {
+            "type": "duplicate_rows",
+            "description": "Duplicate rows were introduced."
+        },
+        {
+            "type": "mixed_date_formats",
+            "description": "Date formats in 'visit_date' column are mixed (ISO and DD/MM/YYYY)."
+        },
+        {
+            "type": "extra_spaces",
+            "description": "Extra spaces were added to 'name' and 'location' columns."
+        },
+        {
+            "type": "inconsistent_categorical_values",
+            "description": "Inconsistent values in 'location' column."
+        },
+        {
+            "type": "missing_values",
+            "description": "Missing values in 'age' column."
+        },
+        {
+            "type": "completely_empty_rows",
+            "description": "Completely empty rows were inserted."
+        }
+    ],
+    "cleaning_plan": {
+        "steps": [
+            {
+                "type": "remove_duplicate_rows",
+                "description": "Remove duplicate rows."
+            },
+            {
+                "type": "standardize_date_format",
+                "column": "visit_date",
+                "format": "%d/%m/%Y",
+                "description": "Standardize date format in 'visit_date' column to DD/MM/YYYY."
+            },
+            {
+                "type": "strip_extra_spaces",
+                "columns": ["name", "location"],
+                "description": "Strip extra spaces from 'name' and 'location' columns."
+            },
+            {
+                "type": "map_inconsistent_values",
+                "column": "location",
+                "mapping": {
+                    "Delhi": "Delhi",
+                    "Mumbai": "Mumbai",
+                    "Bhilai": "Bhilai",
+                    "Raipur": "Raipur"
+                },
+                "description": "Map inconsistent values in 'location' column to consistent values."
+            },
+            {
+                "type": "fill_missing_values",
+                "column": "age",
+                "strategy": "mean",
+                "description": "Fill missing values in 'age' column with the mean age."
+            },
+            {
+                "type": "remove_empty_rows",
+                "description": "Remove completely empty rows."
+            }
+        ]
+    },
+    "post_check": {
+        "expected_rows": 50,
+        "expected_columns": ["visitor_id", "name", "visit_date", "location", "age"]
+    }
+}
