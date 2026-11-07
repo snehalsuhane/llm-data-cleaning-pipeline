@@ -1,78 +1,765 @@
 {
-    "id": "f07",
-    "description": "Visitors dataset with various faults.",
-    "files": {
-        "messy": "../data/messy/f07.csv",
-        "gold": "../data/gold/f07.csv"
-    },
-    "faults": [
-        {
-            "type": "duplicate_rows",
-            "description": "Duplicate rows were introduced."
-        },
-        {
-            "type": "mixed_date_formats",
-            "description": "Date formats in 'visit_date' column are mixed (ISO and DD/MM/YYYY)."
-        },
-        {
-            "type": "extra_spaces",
-            "description": "Extra spaces were added to 'name' and 'location' columns."
-        },
-        {
-            "type": "inconsistent_categorical_values",
-            "description": "Inconsistent values in 'location' column."
-        },
-        {
-            "type": "missing_values",
-            "description": "Missing values in 'age' column."
-        },
-        {
-            "type": "completely_empty_rows",
-            "description": "Completely empty rows were inserted."
-        }
-    ],
-    "cleaning_plan": {
-        "steps": [
-            {
-                "type": "remove_duplicate_rows",
-                "description": "Remove duplicate rows."
-            },
-            {
-                "type": "standardize_date_format",
-                "column": "visit_date",
-                "format": "%d/%m/%Y",
-                "description": "Standardize date format in 'visit_date' column to DD/MM/YYYY."
-            },
-            {
-                "type": "strip_extra_spaces",
-                "columns": ["name", "location"],
-                "description": "Strip extra spaces from 'name' and 'location' columns."
-            },
-            {
-                "type": "map_inconsistent_values",
-                "column": "location",
-                "mapping": {
-                    "Delhi": "Delhi",
-                    "Mumbai": "Mumbai",
-                    "Bhilai": "Bhilai",
-                    "Raipur": "Raipur"
-                },
-                "description": "Map inconsistent values in 'location' column to consistent values."
-            },
-            {
-                "type": "fill_missing_values",
-                "column": "age",
-                "strategy": "mean",
-                "description": "Fill missing values in 'age' column with the mean age."
-            },
-            {
-                "type": "remove_empty_rows",
-                "description": "Remove completely empty rows."
-            }
+    "case_id": "f07",
+    "description": "Patients dataset with deterministic whitespace, casing, date, number, missing-value and duplicate faults.",
+    "input_data": {
+      "columns": [
+        "record_id",
+        "name",
+        "category",
+        "event_date",
+        "amount",
+        "status"
+      ],
+      "rows": [
+        [
+          "PAT001",
+          " Client 01",
+          "General",
+          "13/01/2025",
+          "1200.5",
+          "Open"
+        ],
+        [
+          "PAT002",
+          "Client 02",
+          "dental",
+          "14/01/2025",
+          "1217.75",
+          "Closed"
+        ],
+        [
+          "PAT003",
+          "Client 03",
+          "Vision",
+          "15-01-2025",
+          "1235",
+          "Open"
+        ],
+        [
+          "PAT004",
+          "Client 04",
+          "Wellness",
+          "16/01/2025",
+          "1,252.25",
+          "Closed"
+        ],
+        [
+          "PAT005",
+          " Client 05",
+          "General",
+          "17/01/2025",
+          "1269.5",
+          "Open"
+        ],
+        [
+          "PAT006",
+          "Client 06",
+          "dental",
+          "18/01/2025",
+          "1286.75",
+          "Closed"
+        ],
+        [
+          "PAT007",
+          "Client 07",
+          "Vision",
+          "19/01/2025",
+          "1304",
+          "OPEN"
+        ],
+        [
+          "PAT008",
+          "Client 08",
+          "Wellness",
+          "20-01-2025",
+          "1321.25",
+          "Closed"
+        ],
+        [
+          "PAT009",
+          "Client 09",
+          "General",
+          "21/01/2025",
+          "1,338.50",
+          "Open"
+        ],
+        [
+          "PAT010",
+          " Client 10 ",
+          "Dental",
+          "22/01/2025",
+          "1355.75",
+          "Closed"
+        ],
+        [
+          "PAT011",
+          "Client 11",
+          "Vision",
+          "23/01/2025",
+          "",
+          "Open"
+        ],
+        [
+          "PAT012",
+          "Client 12",
+          "Wellness",
+          "24/01/2025",
+          "1390.25",
+          "Closed"
+        ],
+        [
+          "PAT013",
+          "Client 13",
+          "general",
+          "25/01/2025",
+          "1407.5",
+          "Open"
+        ],
+        [
+          "PAT014",
+          "Client 14",
+          "Dental",
+          "26/01/2025",
+          "1424.75",
+          "Closed"
+        ],
+        [
+          "PAT015",
+          "Client 15",
+          "Vision",
+          "27-01-2025",
+          "1442",
+          "Open"
+        ],
+        [
+          "PAT016",
+          "Client 16",
+          "Wellness",
+          "28/01/2025",
+          "1459.25",
+          "CLOSED"
+        ],
+        [
+          "PAT017",
+          "Client 17",
+          "General",
+          "13/02/2025",
+          "1,476.50",
+          "Open"
+        ],
+        [
+          "PAT018",
+          " Client 18",
+          "Dental",
+          "14/02/2025",
+          "1493.75",
+          "Closed"
+        ],
+        [
+          "PAT019",
+          "Client 19",
+          "Vision",
+          "15/02/2025",
+          "1511",
+          "Open"
+        ],
+        [
+          "PAT020",
+          "Client 20",
+          "Wellness",
+          "16/02/2025",
+          "1528.25",
+          "Closed"
+        ],
+        [
+          "PAT021",
+          "Client 21",
+          "general",
+          "17/02/2025",
+          "1545.5",
+          "Open"
+        ],
+        [
+          "PAT022",
+          "Client 22",
+          "Dental",
+          "18/02/2025",
+          "1562.75",
+          "Closed"
+        ],
+        [
+          "PAT023",
+          "Client 23",
+          "Vision",
+          "19/02/2025",
+          "1580",
+          "Open"
+        ],
+        [
+          "PAT024",
+          "Client 24",
+          "Wellness",
+          "20/02/2025",
+          "1597.25",
+          "Closed"
+        ],
+        [
+          "PAT025",
+          "Client 25",
+          "General",
+          "21/02/2025",
+          "1614.5",
+          "Open"
+        ],
+        [
+          "PAT026",
+          "Client 26",
+          "Dental",
+          "22-02-2025",
+          "1631.75",
+          "Closed"
+        ],
+        [
+          "PAT027",
+          "Client 27",
+          "Vision",
+          "23/02/2025",
+          "1649",
+          "Open"
+        ],
+        [
+          "PAT028",
+          "Client 28",
+          "Wellness",
+          "24/02/2025",
+          "1,666.25",
+          "Closed"
+        ],
+        [
+          "PAT029",
+          "Client 29",
+          "General",
+          "25/02/2025",
+          "1683.5",
+          "Open"
+        ],
+        [
+          "PAT030",
+          "Client 30",
+          "Dental",
+          "26/02/2025",
+          "1700.75",
+          "Closed"
+        ],
+        [
+          "PAT031",
+          "Client 31",
+          "Vision",
+          "27/02/2025",
+          "1718",
+          "Open"
+        ],
+        [
+          "PAT032",
+          "Client 32",
+          "Wellness",
+          "28/02/2025",
+          "1735.25",
+          "Closed"
+        ],
+        [
+          "PAT033",
+          "Client 33",
+          "General",
+          "13/03/2025",
+          "1752.5",
+          "Open"
+        ],
+        [
+          "PAT034",
+          "Client 34",
+          "Dental",
+          "14/03/2025",
+          "1769.75",
+          "Closed"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "PAT001",
+          " Client 01",
+          "General",
+          "13/01/2025",
+          "1200.5",
+          "Open"
         ]
+      ]
     },
-    "post_check": {
-        "expected_rows": 50,
-        "expected_columns": ["visitor_id", "name", "visit_date", "location", "age"]
+    "expected_faults": [
+      {
+        "row": 0,
+        "column": "name",
+        "issue": "leading/trailing whitespace"
+      },
+      {
+        "row": 4,
+        "column": "name",
+        "issue": "leading/trailing whitespace"
+      },
+      {
+        "row": 9,
+        "column": "name",
+        "issue": "leading/trailing whitespace"
+      },
+      {
+        "row": 17,
+        "column": "name",
+        "issue": "leading/trailing whitespace"
+      },
+      {
+        "row": 1,
+        "column": "category",
+        "issue": "inconsistent capitalization"
+      },
+      {
+        "row": 5,
+        "column": "category",
+        "issue": "inconsistent capitalization"
+      },
+      {
+        "row": 12,
+        "column": "category",
+        "issue": "inconsistent capitalization"
+      },
+      {
+        "row": 20,
+        "column": "category",
+        "issue": "inconsistent capitalization"
+      },
+      {
+        "row": 2,
+        "column": "event_date",
+        "issue": "mixed date format (DD-MM-YYYY)"
+      },
+      {
+        "row": 7,
+        "column": "event_date",
+        "issue": "mixed date format (DD-MM-YYYY)"
+      },
+      {
+        "row": 14,
+        "column": "event_date",
+        "issue": "mixed date format (DD-MM-YYYY)"
+      },
+      {
+        "row": 25,
+        "column": "event_date",
+        "issue": "mixed date format (DD-MM-YYYY)"
+      },
+      {
+        "row": 3,
+        "column": "amount",
+        "issue": "thousands separator in numeric value"
+      },
+      {
+        "row": 8,
+        "column": "amount",
+        "issue": "thousands separator in numeric value"
+      },
+      {
+        "row": 16,
+        "column": "amount",
+        "issue": "thousands separator in numeric value"
+      },
+      {
+        "row": 27,
+        "column": "amount",
+        "issue": "thousands separator in numeric value"
+      },
+      {
+        "row": 6,
+        "column": "status",
+        "issue": "inconsistent capitalization"
+      },
+      {
+        "row": 15,
+        "column": "status",
+        "issue": "inconsistent capitalization"
+      },
+      {
+        "row": 10,
+        "column": "amount",
+        "issue": "missing value"
+      },
+      {
+        "row": 34,
+        "column": "*",
+        "issue": "empty row"
+      },
+      {
+        "row": 35,
+        "column": "*",
+        "issue": "duplicate record"
+      }
+    ],
+    "reference_cleaning_plan": [
+      {
+        "operation": "trim",
+        "columns": [
+          "name",
+          "category",
+          "status"
+        ]
+      },
+      {
+        "operation": "map_values",
+        "column": "category",
+        "mapping": {
+          "general": "General",
+          "dental": "Dental",
+          "vision": "Vision",
+          "wellness": "Wellness"
+        }
+      },
+      {
+        "operation": "map_values",
+        "column": "status",
+        "mapping": {
+          "OPEN": "Open",
+          "CLOSED": "Closed",
+          "open": "Open",
+          "closed": "Closed"
+        }
+      },
+      {
+        "operation": "drop_empty_rows"
+      },
+      {
+        "operation": "normalise_dates",
+        "column": "event_date",
+        "output_format": "%Y-%m-%d"
+      },
+      {
+        "operation": "fill_missing",
+        "column": "amount",
+        "value": "0"
+      },
+      {
+        "operation": "cast_number",
+        "column": "amount"
+      },
+      {
+        "operation": "dedupe",
+        "keys": [
+          "record_id"
+        ]
+      }
+    ],
+    "expected_gold_output": {
+      "columns": [
+        "record_id",
+        "name",
+        "category",
+        "event_date",
+        "amount",
+        "status"
+      ],
+      "rows": [
+        [
+          "PAT001",
+          "Client 01",
+          "General",
+          "2025-01-13",
+          "1200.5",
+          "Open"
+        ],
+        [
+          "PAT002",
+          "Client 02",
+          "Dental",
+          "2025-01-14",
+          "1217.75",
+          "Closed"
+        ],
+        [
+          "PAT003",
+          "Client 03",
+          "Vision",
+          "2025-01-15",
+          "1235",
+          "Open"
+        ],
+        [
+          "PAT004",
+          "Client 04",
+          "Wellness",
+          "2025-01-16",
+          "1252.25",
+          "Closed"
+        ],
+        [
+          "PAT005",
+          "Client 05",
+          "General",
+          "2025-01-17",
+          "1269.5",
+          "Open"
+        ],
+        [
+          "PAT006",
+          "Client 06",
+          "Dental",
+          "2025-01-18",
+          "1286.75",
+          "Closed"
+        ],
+        [
+          "PAT007",
+          "Client 07",
+          "Vision",
+          "2025-01-19",
+          "1304",
+          "Open"
+        ],
+        [
+          "PAT008",
+          "Client 08",
+          "Wellness",
+          "2025-01-20",
+          "1321.25",
+          "Closed"
+        ],
+        [
+          "PAT009",
+          "Client 09",
+          "General",
+          "2025-01-21",
+          "1338.5",
+          "Open"
+        ],
+        [
+          "PAT010",
+          "Client 10",
+          "Dental",
+          "2025-01-22",
+          "1355.75",
+          "Closed"
+        ],
+        [
+          "PAT011",
+          "Client 11",
+          "Vision",
+          "2025-01-23",
+          "0",
+          "Open"
+        ],
+        [
+          "PAT012",
+          "Client 12",
+          "Wellness",
+          "2025-01-24",
+          "1390.25",
+          "Closed"
+        ],
+        [
+          "PAT013",
+          "Client 13",
+          "General",
+          "2025-01-25",
+          "1407.5",
+          "Open"
+        ],
+        [
+          "PAT014",
+          "Client 14",
+          "Dental",
+          "2025-01-26",
+          "1424.75",
+          "Closed"
+        ],
+        [
+          "PAT015",
+          "Client 15",
+          "Vision",
+          "2025-01-27",
+          "1442",
+          "Open"
+        ],
+        [
+          "PAT016",
+          "Client 16",
+          "Wellness",
+          "2025-01-28",
+          "1459.25",
+          "Closed"
+        ],
+        [
+          "PAT017",
+          "Client 17",
+          "General",
+          "2025-02-13",
+          "1476.5",
+          "Open"
+        ],
+        [
+          "PAT018",
+          "Client 18",
+          "Dental",
+          "2025-02-14",
+          "1493.75",
+          "Closed"
+        ],
+        [
+          "PAT019",
+          "Client 19",
+          "Vision",
+          "2025-02-15",
+          "1511",
+          "Open"
+        ],
+        [
+          "PAT020",
+          "Client 20",
+          "Wellness",
+          "2025-02-16",
+          "1528.25",
+          "Closed"
+        ],
+        [
+          "PAT021",
+          "Client 21",
+          "General",
+          "2025-02-17",
+          "1545.5",
+          "Open"
+        ],
+        [
+          "PAT022",
+          "Client 22",
+          "Dental",
+          "2025-02-18",
+          "1562.75",
+          "Closed"
+        ],
+        [
+          "PAT023",
+          "Client 23",
+          "Vision",
+          "2025-02-19",
+          "1580",
+          "Open"
+        ],
+        [
+          "PAT024",
+          "Client 24",
+          "Wellness",
+          "2025-02-20",
+          "1597.25",
+          "Closed"
+        ],
+        [
+          "PAT025",
+          "Client 25",
+          "General",
+          "2025-02-21",
+          "1614.5",
+          "Open"
+        ],
+        [
+          "PAT026",
+          "Client 26",
+          "Dental",
+          "2025-02-22",
+          "1631.75",
+          "Closed"
+        ],
+        [
+          "PAT027",
+          "Client 27",
+          "Vision",
+          "2025-02-23",
+          "1649",
+          "Open"
+        ],
+        [
+          "PAT028",
+          "Client 28",
+          "Wellness",
+          "2025-02-24",
+          "1666.25",
+          "Closed"
+        ],
+        [
+          "PAT029",
+          "Client 29",
+          "General",
+          "2025-02-25",
+          "1683.5",
+          "Open"
+        ],
+        [
+          "PAT030",
+          "Client 30",
+          "Dental",
+          "2025-02-26",
+          "1700.75",
+          "Closed"
+        ],
+        [
+          "PAT031",
+          "Client 31",
+          "Vision",
+          "2025-02-27",
+          "1718",
+          "Open"
+        ],
+        [
+          "PAT032",
+          "Client 32",
+          "Wellness",
+          "2025-02-28",
+          "1735.25",
+          "Closed"
+        ],
+        [
+          "PAT033",
+          "Client 33",
+          "General",
+          "2025-03-13",
+          "1752.5",
+          "Open"
+        ],
+        [
+          "PAT034",
+          "Client 34",
+          "Dental",
+          "2025-03-14",
+          "1769.75",
+          "Closed"
+        ]
+      ]
+    },
+    "post_checks": {
+      "key_columns": [
+        "record_id"
+      ],
+      "date_columns": [
+        "event_date"
+      ],
+      "required_columns": [
+        "record_id",
+        "name",
+        "category",
+        "event_date",
+        "amount",
+        "status"
+      ]
     }
-}
+  }
+  

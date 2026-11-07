@@ -1,76 +1,765 @@
 {
-    "id": "f10",
-    "description": "Attendance dataset with various faults.",
-    "files": {
-        "messy": "../data/messy/f10.csv",
-        "gold": "../data/gold/f10.csv"
-    },
-    "faults": [
-        {
-            "type": "duplicate_rows",
-            "description": "Duplicate rows were introduced."
-        },
-        {
-            "type": "mixed_date_formats",
-            "description": "Date formats in 'attendance_date' column are mixed (ISO and DD/MM/YYYY)."
-        },
-        {
-            "type": "extra_spaces",
-            "description": "Extra spaces were added to 'student_name' column."
-        },
-        {
-            "type": "inconsistent_categorical_values",
-            "description": "Inconsistent values in 'status' column."
-        },
-        {
-            "type": "missing_values",
-            "description": "Missing values in 'status' column."
-        },
-        {
-            "type": "completely_empty_rows",
-            "description": "Completely empty rows were inserted."
-        }
-    ],
-    "cleaning_plan": {
-        "steps": [
-            {
-                "type": "remove_duplicate_rows",
-                "description": "Remove duplicate rows."
-            },
-            {
-                "type": "standardize_date_format",
-                "column": "attendance_date",
-                "format": "%d/%m/%Y",
-                "description": "Standardize date format in 'attendance_date' column to DD/MM/YYYY."
-            },
-            {
-                "type": "strip_extra_spaces",
-                "columns": ["student_name"],
-                "description": "Strip extra spaces from 'student_name' column."
-            },
-            {
-                "type": "map_inconsistent_values",
-                "column": "status",
-                "mapping": {
-                    "Present": "Present",
-                    "Absent": "Absent"
-                },
-                "description": "Map inconsistent values in 'status' column to consistent values."
-            },
-            {
-                "type": "fill_missing_values",
-                "column": "status",
-                "strategy": "most_frequent",
-                "description": "Fill missing values in 'status' column with the most frequent status."
-            },
-            {
-                "type": "remove_empty_rows",
-                "description": "Remove completely empty rows."
-            }
+    "case_id": "f10",
+    "description": "Payments dataset with deterministic whitespace, casing, date, number, missing-value and duplicate faults.",
+    "input_data": {
+      "columns": [
+        "record_id",
+        "name",
+        "category",
+        "event_date",
+        "amount",
+        "status"
+      ],
+      "rows": [
+        [
+          "PAY001",
+          " Payment 01",
+          "Card",
+          "13/01/2025",
+          "1200.5",
+          "Settled"
+        ],
+        [
+          "PAY002",
+          "Payment 02",
+          "cash",
+          "14/01/2025",
+          "1217.75",
+          "Pending"
+        ],
+        [
+          "PAY003",
+          "Payment 03",
+          "Transfer",
+          "15-01-2025",
+          "1235",
+          "Settled"
+        ],
+        [
+          "PAY004",
+          "Payment 04",
+          "Wallet",
+          "16/01/2025",
+          "1,252.25",
+          "Pending"
+        ],
+        [
+          "PAY005",
+          " Payment 05",
+          "Card",
+          "17/01/2025",
+          "1269.5",
+          "Settled"
+        ],
+        [
+          "PAY006",
+          "Payment 06",
+          "cash",
+          "18/01/2025",
+          "1286.75",
+          "Pending"
+        ],
+        [
+          "PAY007",
+          "Payment 07",
+          "Transfer",
+          "19/01/2025",
+          "1304",
+          "SETTLED"
+        ],
+        [
+          "PAY008",
+          "Payment 08",
+          "Wallet",
+          "20-01-2025",
+          "1321.25",
+          "Pending"
+        ],
+        [
+          "PAY009",
+          "Payment 09",
+          "Card",
+          "21/01/2025",
+          "1,338.50",
+          "Settled"
+        ],
+        [
+          "PAY010",
+          " Payment 10 ",
+          "Cash",
+          "22/01/2025",
+          "1355.75",
+          "Pending"
+        ],
+        [
+          "PAY011",
+          "Payment 11",
+          "Transfer",
+          "23/01/2025",
+          "",
+          "Settled"
+        ],
+        [
+          "PAY012",
+          "Payment 12",
+          "Wallet",
+          "24/01/2025",
+          "1390.25",
+          "Pending"
+        ],
+        [
+          "PAY013",
+          "Payment 13",
+          "card",
+          "25/01/2025",
+          "1407.5",
+          "Settled"
+        ],
+        [
+          "PAY014",
+          "Payment 14",
+          "Cash",
+          "26/01/2025",
+          "1424.75",
+          "Pending"
+        ],
+        [
+          "PAY015",
+          "Payment 15",
+          "Transfer",
+          "27-01-2025",
+          "1442",
+          "Settled"
+        ],
+        [
+          "PAY016",
+          "Payment 16",
+          "Wallet",
+          "28/01/2025",
+          "1459.25",
+          "PENDING"
+        ],
+        [
+          "PAY017",
+          "Payment 17",
+          "Card",
+          "13/02/2025",
+          "1,476.50",
+          "Settled"
+        ],
+        [
+          "PAY018",
+          " Payment 18",
+          "Cash",
+          "14/02/2025",
+          "1493.75",
+          "Pending"
+        ],
+        [
+          "PAY019",
+          "Payment 19",
+          "Transfer",
+          "15/02/2025",
+          "1511",
+          "Settled"
+        ],
+        [
+          "PAY020",
+          "Payment 20",
+          "Wallet",
+          "16/02/2025",
+          "1528.25",
+          "Pending"
+        ],
+        [
+          "PAY021",
+          "Payment 21",
+          "card",
+          "17/02/2025",
+          "1545.5",
+          "Settled"
+        ],
+        [
+          "PAY022",
+          "Payment 22",
+          "Cash",
+          "18/02/2025",
+          "1562.75",
+          "Pending"
+        ],
+        [
+          "PAY023",
+          "Payment 23",
+          "Transfer",
+          "19/02/2025",
+          "1580",
+          "Settled"
+        ],
+        [
+          "PAY024",
+          "Payment 24",
+          "Wallet",
+          "20/02/2025",
+          "1597.25",
+          "Pending"
+        ],
+        [
+          "PAY025",
+          "Payment 25",
+          "Card",
+          "21/02/2025",
+          "1614.5",
+          "Settled"
+        ],
+        [
+          "PAY026",
+          "Payment 26",
+          "Cash",
+          "22-02-2025",
+          "1631.75",
+          "Pending"
+        ],
+        [
+          "PAY027",
+          "Payment 27",
+          "Transfer",
+          "23/02/2025",
+          "1649",
+          "Settled"
+        ],
+        [
+          "PAY028",
+          "Payment 28",
+          "Wallet",
+          "24/02/2025",
+          "1,666.25",
+          "Pending"
+        ],
+        [
+          "PAY029",
+          "Payment 29",
+          "Card",
+          "25/02/2025",
+          "1683.5",
+          "Settled"
+        ],
+        [
+          "PAY030",
+          "Payment 30",
+          "Cash",
+          "26/02/2025",
+          "1700.75",
+          "Pending"
+        ],
+        [
+          "PAY031",
+          "Payment 31",
+          "Transfer",
+          "27/02/2025",
+          "1718",
+          "Settled"
+        ],
+        [
+          "PAY032",
+          "Payment 32",
+          "Wallet",
+          "28/02/2025",
+          "1735.25",
+          "Pending"
+        ],
+        [
+          "PAY033",
+          "Payment 33",
+          "Card",
+          "13/03/2025",
+          "1752.5",
+          "Settled"
+        ],
+        [
+          "PAY034",
+          "Payment 34",
+          "Cash",
+          "14/03/2025",
+          "1769.75",
+          "Pending"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "PAY001",
+          " Payment 01",
+          "Card",
+          "13/01/2025",
+          "1200.5",
+          "Settled"
         ]
+      ]
     },
-    "post_check": {
-        "expected_rows": 50,
-        "expected_columns": ["record_id", "student_name", "attendance_date", "status", "class"]
+    "expected_faults": [
+      {
+        "row": 0,
+        "column": "name",
+        "issue": "leading/trailing whitespace"
+      },
+      {
+        "row": 4,
+        "column": "name",
+        "issue": "leading/trailing whitespace"
+      },
+      {
+        "row": 9,
+        "column": "name",
+        "issue": "leading/trailing whitespace"
+      },
+      {
+        "row": 17,
+        "column": "name",
+        "issue": "leading/trailing whitespace"
+      },
+      {
+        "row": 1,
+        "column": "category",
+        "issue": "inconsistent capitalization"
+      },
+      {
+        "row": 5,
+        "column": "category",
+        "issue": "inconsistent capitalization"
+      },
+      {
+        "row": 12,
+        "column": "category",
+        "issue": "inconsistent capitalization"
+      },
+      {
+        "row": 20,
+        "column": "category",
+        "issue": "inconsistent capitalization"
+      },
+      {
+        "row": 2,
+        "column": "event_date",
+        "issue": "mixed date format (DD-MM-YYYY)"
+      },
+      {
+        "row": 7,
+        "column": "event_date",
+        "issue": "mixed date format (DD-MM-YYYY)"
+      },
+      {
+        "row": 14,
+        "column": "event_date",
+        "issue": "mixed date format (DD-MM-YYYY)"
+      },
+      {
+        "row": 25,
+        "column": "event_date",
+        "issue": "mixed date format (DD-MM-YYYY)"
+      },
+      {
+        "row": 3,
+        "column": "amount",
+        "issue": "thousands separator in numeric value"
+      },
+      {
+        "row": 8,
+        "column": "amount",
+        "issue": "thousands separator in numeric value"
+      },
+      {
+        "row": 16,
+        "column": "amount",
+        "issue": "thousands separator in numeric value"
+      },
+      {
+        "row": 27,
+        "column": "amount",
+        "issue": "thousands separator in numeric value"
+      },
+      {
+        "row": 6,
+        "column": "status",
+        "issue": "inconsistent capitalization"
+      },
+      {
+        "row": 15,
+        "column": "status",
+        "issue": "inconsistent capitalization"
+      },
+      {
+        "row": 10,
+        "column": "amount",
+        "issue": "missing value"
+      },
+      {
+        "row": 34,
+        "column": "*",
+        "issue": "empty row"
+      },
+      {
+        "row": 35,
+        "column": "*",
+        "issue": "duplicate record"
+      }
+    ],
+    "reference_cleaning_plan": [
+      {
+        "operation": "trim",
+        "columns": [
+          "name",
+          "category",
+          "status"
+        ]
+      },
+      {
+        "operation": "map_values",
+        "column": "category",
+        "mapping": {
+          "card": "Card",
+          "cash": "Cash",
+          "transfer": "Transfer",
+          "wallet": "Wallet"
+        }
+      },
+      {
+        "operation": "map_values",
+        "column": "status",
+        "mapping": {
+          "SETTLED": "Settled",
+          "PENDING": "Pending",
+          "settled": "Settled",
+          "pending": "Pending"
+        }
+      },
+      {
+        "operation": "drop_empty_rows"
+      },
+      {
+        "operation": "normalise_dates",
+        "column": "event_date",
+        "output_format": "%Y-%m-%d"
+      },
+      {
+        "operation": "fill_missing",
+        "column": "amount",
+        "value": "0"
+      },
+      {
+        "operation": "cast_number",
+        "column": "amount"
+      },
+      {
+        "operation": "dedupe",
+        "keys": [
+          "record_id"
+        ]
+      }
+    ],
+    "expected_gold_output": {
+      "columns": [
+        "record_id",
+        "name",
+        "category",
+        "event_date",
+        "amount",
+        "status"
+      ],
+      "rows": [
+        [
+          "PAY001",
+          "Payment 01",
+          "Card",
+          "2025-01-13",
+          "1200.5",
+          "Settled"
+        ],
+        [
+          "PAY002",
+          "Payment 02",
+          "Cash",
+          "2025-01-14",
+          "1217.75",
+          "Pending"
+        ],
+        [
+          "PAY003",
+          "Payment 03",
+          "Transfer",
+          "2025-01-15",
+          "1235",
+          "Settled"
+        ],
+        [
+          "PAY004",
+          "Payment 04",
+          "Wallet",
+          "2025-01-16",
+          "1252.25",
+          "Pending"
+        ],
+        [
+          "PAY005",
+          "Payment 05",
+          "Card",
+          "2025-01-17",
+          "1269.5",
+          "Settled"
+        ],
+        [
+          "PAY006",
+          "Payment 06",
+          "Cash",
+          "2025-01-18",
+          "1286.75",
+          "Pending"
+        ],
+        [
+          "PAY007",
+          "Payment 07",
+          "Transfer",
+          "2025-01-19",
+          "1304",
+          "Settled"
+        ],
+        [
+          "PAY008",
+          "Payment 08",
+          "Wallet",
+          "2025-01-20",
+          "1321.25",
+          "Pending"
+        ],
+        [
+          "PAY009",
+          "Payment 09",
+          "Card",
+          "2025-01-21",
+          "1338.5",
+          "Settled"
+        ],
+        [
+          "PAY010",
+          "Payment 10",
+          "Cash",
+          "2025-01-22",
+          "1355.75",
+          "Pending"
+        ],
+        [
+          "PAY011",
+          "Payment 11",
+          "Transfer",
+          "2025-01-23",
+          "0",
+          "Settled"
+        ],
+        [
+          "PAY012",
+          "Payment 12",
+          "Wallet",
+          "2025-01-24",
+          "1390.25",
+          "Pending"
+        ],
+        [
+          "PAY013",
+          "Payment 13",
+          "Card",
+          "2025-01-25",
+          "1407.5",
+          "Settled"
+        ],
+        [
+          "PAY014",
+          "Payment 14",
+          "Cash",
+          "2025-01-26",
+          "1424.75",
+          "Pending"
+        ],
+        [
+          "PAY015",
+          "Payment 15",
+          "Transfer",
+          "2025-01-27",
+          "1442",
+          "Settled"
+        ],
+        [
+          "PAY016",
+          "Payment 16",
+          "Wallet",
+          "2025-01-28",
+          "1459.25",
+          "Pending"
+        ],
+        [
+          "PAY017",
+          "Payment 17",
+          "Card",
+          "2025-02-13",
+          "1476.5",
+          "Settled"
+        ],
+        [
+          "PAY018",
+          "Payment 18",
+          "Cash",
+          "2025-02-14",
+          "1493.75",
+          "Pending"
+        ],
+        [
+          "PAY019",
+          "Payment 19",
+          "Transfer",
+          "2025-02-15",
+          "1511",
+          "Settled"
+        ],
+        [
+          "PAY020",
+          "Payment 20",
+          "Wallet",
+          "2025-02-16",
+          "1528.25",
+          "Pending"
+        ],
+        [
+          "PAY021",
+          "Payment 21",
+          "Card",
+          "2025-02-17",
+          "1545.5",
+          "Settled"
+        ],
+        [
+          "PAY022",
+          "Payment 22",
+          "Cash",
+          "2025-02-18",
+          "1562.75",
+          "Pending"
+        ],
+        [
+          "PAY023",
+          "Payment 23",
+          "Transfer",
+          "2025-02-19",
+          "1580",
+          "Settled"
+        ],
+        [
+          "PAY024",
+          "Payment 24",
+          "Wallet",
+          "2025-02-20",
+          "1597.25",
+          "Pending"
+        ],
+        [
+          "PAY025",
+          "Payment 25",
+          "Card",
+          "2025-02-21",
+          "1614.5",
+          "Settled"
+        ],
+        [
+          "PAY026",
+          "Payment 26",
+          "Cash",
+          "2025-02-22",
+          "1631.75",
+          "Pending"
+        ],
+        [
+          "PAY027",
+          "Payment 27",
+          "Transfer",
+          "2025-02-23",
+          "1649",
+          "Settled"
+        ],
+        [
+          "PAY028",
+          "Payment 28",
+          "Wallet",
+          "2025-02-24",
+          "1666.25",
+          "Pending"
+        ],
+        [
+          "PAY029",
+          "Payment 29",
+          "Card",
+          "2025-02-25",
+          "1683.5",
+          "Settled"
+        ],
+        [
+          "PAY030",
+          "Payment 30",
+          "Cash",
+          "2025-02-26",
+          "1700.75",
+          "Pending"
+        ],
+        [
+          "PAY031",
+          "Payment 31",
+          "Transfer",
+          "2025-02-27",
+          "1718",
+          "Settled"
+        ],
+        [
+          "PAY032",
+          "Payment 32",
+          "Wallet",
+          "2025-02-28",
+          "1735.25",
+          "Pending"
+        ],
+        [
+          "PAY033",
+          "Payment 33",
+          "Card",
+          "2025-03-13",
+          "1752.5",
+          "Settled"
+        ],
+        [
+          "PAY034",
+          "Payment 34",
+          "Cash",
+          "2025-03-14",
+          "1769.75",
+          "Pending"
+        ]
+      ]
+    },
+    "post_checks": {
+      "key_columns": [
+        "record_id"
+      ],
+      "date_columns": [
+        "event_date"
+      ],
+      "required_columns": [
+        "record_id",
+        "name",
+        "category",
+        "event_date",
+        "amount",
+        "status"
+      ]
     }
-}
+  }
+  
