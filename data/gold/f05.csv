@@ -1,0 +1,53 @@
+employee_id,name,department,hire_date,salary
+1,Bob,Biology,2023-10-11,56293.67
+2,Frank,Physics,2023-09-20,50924.57
+3,Judy,Computer Science,2023-08-03,72690.14
+4,Bob,Computer Science,2023-05-16,95411.95
+5,Heidi,Computer Science,2023-06-11,65405.46
+6,David,Mathematics,2023-09-25,61116.22
+7,Heidi,Mathematics,2023-01-18,64875.65
+8,Frank,Physics,2023-10-13,66008.25
+9,David,Mathematics,2023-01-19,30039.97
+10,Bob,Physics,2023-10-24,50686.30
+11,Ivan,Physics,2023-02-19,71904.68
+12,David,Physics,2023-04-22,57682.42
+13,Bob,Biology,2023-11-06,48243.92
+14,Eve,Mathematics,2023-10-12,93760.64
+15,Frank,Computer Science,2023-09-05,44976.53
+16,Grace,Physics,2023-09-23,83969.17
+17,Judy,Computer Science,2023-11-18,87314.61
+18,Grace,Biology,2023-05-10,96987.48
+19,Ivan,Mathematics,2023-08-16,21215.22
+20,Charlie,Computer Science,2023-02-08,41259.99
+21,Judy,Biology,2023-08-12,49246.29
+22,Alice,Physics,2023-11-26,68690.75
+23,Heidi,Physics,2023-01-12,66153.66
+24,David,Physics,2023-08-09,99503.77
+25,Charlie,Mathematics,2023-08-29,93677.19
+26,Charlie,Computer Science,2023-03-11,78433.56
+27,Judy,Physics,2023-09-28,51388.85
+28,Eve,Biology,2023-01-01,72210.03
+29,Grace,Computer Science,2023-07-09,21657.73
+30,Alice,Mathematics,2023-04-03,79131.62
+31,Heidi,Mathematics,2023-09-11,62261.99
+32,Judy,Computer Science,2023-12-22,25907.63
+33,Charlie,Physics,2023-11-22,89367.18
+34,Judy,Mathematics,2023-12-31,24898.81
+35,Bob,Computer Science,2023-02-15,44218.26
+36,Ivan,Physics,2023-05-03,69012.13
+37,Ivan,Mathematics,2023-10-09,66380.67
+38,Eve,Computer Science,2023-10-16,59300.32
+39,Ivan,Computer Science,2023-02-28,53078.23
+40,Frank,Physics,2023-10-16,87543.34
+41,Heidi,Mathematics,2023-02-02,97666.46
+42,Bob,Biology,2023-12-01,82948.57
+43,Alice,Biology,2023-10-16,61770.01
+44,Bob,Physics,2023-12-27,59216.18
+45,Bob,Mathematics,2023-06-30,83700.12
+46,Charlie,Biology,2023-01-12,67017.85
+47,Heidi,Biology,2023-05-22,71042.55
+48,Alice,Mathematics,2023-12-14,42964.38
+49,Eve,Biology,2023-07-16,25477.28
+50,Bob,Biology,2023-10-03,79546.61
+51,Frank,Physics,2023-07-30,81599.07
+52,David,Computer Science,2023-02-22,60991.34
