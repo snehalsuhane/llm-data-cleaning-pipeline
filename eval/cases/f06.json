@@ -1,306 +1,247 @@
 {
   "case_id": "f06",
-  "description": "Events dataset with deterministic whitespace, casing, date, number, missing-value and duplicate faults.",
+  "description": "Deterministic inventory dataset with documented injected cleaning faults.",
   "input_data": {
     "columns": [
-      "record_id",
-      "name",
+      "item_id",
+      "item",
       "category",
-      "event_date",
-      "amount",
-      "status"
+      "quantity",
+      "unit_price"
     ],
     "rows": [
       [
-        "EVE001",
-        " Attendee 01",
-        "Technology",
-        "13/01/2025",
-        "1200.5",
-        "Registered"
+        "I001",
+        "  Item 1  ",
+        "Furniture",
+        "286",
+        "3,740.55"
       ],
       [
-        "EVE002",
-        "Attendee 02",
-        "arts",
-        "14/01/2025",
-        "1217.75",
-        "Waitlisted"
+        "I002",
+        "Item 2",
+        "CLOTHING",
+        "407",
+        "4929.52"
       ],
       [
-        "EVE003",
-        "Attendee 03",
-        "Music",
-        "15-01-2025",
-        "1235",
-        "Registered"
+        "I003",
+        "  Item 3  ",
+        "Furniture",
+        "366",
+        "4,004.99"
       ],
       [
-        "EVE004",
-        "Attendee 04",
-        "Sports",
-        "16/01/2025",
-        "1,252.25",
-        "Waitlisted"
+        "I004",
+        "Item 4",
+        "Furniture",
+        "80",
+        "4240.0"
       ],
       [
-        "EVE005",
-        " Attendee 05",
-        "Technology",
-        "17/01/2025",
-        "1269.5",
-        "Registered"
+        "I005",
+        "  Item 5  ",
+        "BOOKS",
+        "333",
+        "1,165.53"
       ],
       [
-        "EVE006",
-        "Attendee 06",
-        "arts",
-        "18/01/2025",
-        "1286.75",
-        "Waitlisted"
+        "I006",
+        "Item 6",
+        "Furniture",
+        "242",
+        "1148.25"
       ],
       [
-        "EVE007",
-        "Attendee 07",
-        "Music",
-        "19/01/2025",
-        "1304",
-        "REGISTERED"
+        "I007",
+        "  Item 7  ",
+        "Electronics",
+        "217",
+        "342.94"
       ],
       [
-        "EVE008",
-        "Attendee 08",
-        "Sports",
-        "20-01-2025",
-        "1321.25",
-        "Waitlisted"
+        "I008",
+        "Item 8",
+        "BOOKS",
+        "345",
+        "864.77"
       ],
       [
-        "EVE009",
-        "Attendee 09",
-        "Technology",
-        "21/01/2025",
-        "1,338.50",
-        "Registered"
+        "I009",
+        "Item 9",
+        "Electronics",
+        "358",
+        "2883.82"
       ],
       [
-        "EVE010",
-        " Attendee 10 ",
-        "Arts",
-        "22/01/2025",
-        "1355.75",
-        "Waitlisted"
+        "I010",
+        "Item 10",
+        "Clothing",
+        "358",
+        "1780.78"
       ],
       [
-        "EVE011",
-        "Attendee 11",
-        "Music",
-        "23/01/2025",
-        "",
-        "Registered"
+        "I011",
+        "Item 11",
+        "Furniture",
+        "140",
+        "1399.43"
       ],
       [
-        "EVE012",
-        "Attendee 12",
-        "Sports",
-        "24/01/2025",
-        "1390.25",
-        "Waitlisted"
+        "I012",
+        "Item 12",
+        "Clothing",
+        "324",
+        "734.48"
       ],
       [
-        "EVE013",
-        "Attendee 13",
-        "technology",
-        "25/01/2025",
-        "1407.5",
-        "Registered"
+        "I013",
+        "Item 13",
+        "Books",
+        "90",
+        "1058.34"
       ],
       [
-        "EVE014",
-        "Attendee 14",
-        "Arts",
-        "26/01/2025",
-        "1424.75",
-        "Waitlisted"
+        "I014",
+        "Item 14",
+        "Clothing",
+        "14",
+        "1930.71"
       ],
       [
-        "EVE015",
-        "Attendee 15",
-        "Music",
-        "27-01-2025",
-        "1442",
-        "Registered"
+        "I015",
+        "Item 15",
+        "Clothing",
+        "294",
+        "1537.65"
       ],
       [
-        "EVE016",
-        "Attendee 16",
-        "Sports",
-        "28/01/2025",
-        "1459.25",
-        "WAITLISTED"
+        "I016",
+        "Item 16",
+        "Electronics",
+        "399",
+        "613.46"
       ],
       [
-        "EVE017",
-        "Attendee 17",
-        "Technology",
-        "13/02/2025",
-        "1,476.50",
-        "Registered"
+        "I017",
+        "Item 17",
+        "Furniture",
+        "169",
+        "2483.12"
       ],
       [
-        "EVE018",
-        " Attendee 18",
-        "Arts",
-        "14/02/2025",
-        "1493.75",
-        "Waitlisted"
+        "I018",
+        "Item 18",
+        "Clothing",
+        "401",
+        "2266.45"
       ],
       [
-        "EVE019",
-        "Attendee 19",
-        "Music",
-        "15/02/2025",
-        "1511",
-        "Registered"
+        "I019",
+        "Item 19",
+        "Electronics",
+        "401",
+        "1936.66"
       ],
       [
-        "EVE020",
-        "Attendee 20",
-        "Sports",
-        "16/02/2025",
-        "1528.25",
-        "Waitlisted"
+        "I020",
+        "Item 20",
+        "Books",
+        "454",
+        "1669.48"
       ],
       [
-        "EVE021",
-        "Attendee 21",
-        "technology",
-        "17/02/2025",
-        "1545.5",
-        "Registered"
+        "I021",
+        "Item 21",
+        "Books",
+        "241",
+        "2253.07"
       ],
       [
-        "EVE022",
-        "Attendee 22",
-        "Arts",
-        "18/02/2025",
-        "1562.75",
-        "Waitlisted"
+        "I022",
+        "Item 22",
+        "Furniture",
+        "393",
+        "1943.32"
       ],
       [
-        "EVE023",
-        "Attendee 23",
-        "Music",
-        "19/02/2025",
-        "1580",
-        "Registered"
+        "I023",
+        "Item 23",
+        "Books",
+        "289",
+        "4863.87"
       ],
       [
-        "EVE024",
-        "Attendee 24",
-        "Sports",
-        "20/02/2025",
-        "1597.25",
-        "Waitlisted"
+        "I024",
+        "Item 24",
+        "Furniture",
+        "115",
+        "823.44"
       ],
       [
-        "EVE025",
-        "Attendee 25",
-        "Technology",
-        "21/02/2025",
-        "1614.5",
-        "Registered"
+        "I025",
+        "Item 25",
+        "Clothing",
+        "480",
+        "4344.48"
       ],
       [
-        "EVE026",
-        "Attendee 26",
-        "Arts",
-        "22-02-2025",
-        "1631.75",
-        "Waitlisted"
+        "I026",
+        "Item 26",
+        "Books",
+        "292",
+        "2777.01"
       ],
       [
-        "EVE027",
-        "Attendee 27",
-        "Music",
-        "23/02/2025",
-        "1649",
-        "Registered"
+        "I027",
+        "Item 27",
+        "Books",
+        "296",
+        "2261.98"
       ],
       [
-        "EVE028",
-        "Attendee 28",
-        "Sports",
-        "24/02/2025",
-        "1,666.25",
-        "Waitlisted"
+        "I028",
+        "Item 28",
+        "Books",
+        "272",
+        "1546.59"
       ],
       [
-        "EVE029",
-        "Attendee 29",
-        "Technology",
-        "25/02/2025",
-        "1683.5",
-        "Registered"
+        "I029",
+        "Item 29",
+        "Electronics",
+        "14",
+        "155.05"
       ],
       [
-        "EVE030",
-        "Attendee 30",
-        "Arts",
-        "26/02/2025",
-        "1700.75",
-        "Waitlisted"
+        "I030",
+        "Item 30",
+        "Clothing",
+        "189",
+        "4714.81"
       ],
       [
-        "EVE031",
-        "Attendee 31",
-        "Music",
-        "27/02/2025",
-        "1718",
-        "Registered"
+        "I031",
+        "Item 31",
+        "Books",
+        "262",
+        "4536.88"
       ],
       [
-        "EVE032",
-        "Attendee 32",
-        "Sports",
-        "28/02/2025",
-        "1735.25",
-        "Waitlisted"
+        "I032",
+        "Item 32",
+        "Electronics",
+        "475",
+        "2371.71"
       ],
       [
-        "EVE033",
-        "Attendee 33",
-        "Technology",
-        "13/03/2025",
-        "1752.5",
-        "Registered"
+        "I033",
+        "Item 33",
+        "Electronics",
+        "248",
+        "847.33"
       ],
       [
-        "EVE034",
-        "Attendee 34",
-        "Arts",
-        "14/03/2025",
-        "1769.75",
-        "Waitlisted"
-      ],
-      [
-        "EVE035",
-        "Attendee 35",
-        "Music",
-        "15/03/2025",
-        "1787",
-        "Registered"
-      ],
-      [
-        "EVE036",
-        "Attendee 36",
-        "Sports",
-        "16/03/2025",
-        "1804.25",
-        "Waitlisted"
-      ],
-      [
-        "",
         "",
         "",
         "",
@@ -308,489 +249,827 @@
         ""
       ],
       [
-        "EVE001",
-        " Attendee 01",
-        "Technology",
-        "13/01/2025",
-        "1200.5",
-        "Registered"
+        "I034",
+        "Item 34",
+        "Electronics",
+        "439",
+        "4658.4"
+      ],
+      [
+        "I035",
+        "Item 35",
+        "Furniture",
+        "181",
+        "177.46"
+      ],
+      [
+        "I036",
+        "Item 36",
+        "Books",
+        "19",
+        "1436.45"
+      ],
+      [
+        "I037",
+        "Item 37",
+        "Clothing",
+        "462",
+        "2092.42"
+      ],
+      [
+        "I038",
+        "Item 38",
+        "Electronics",
+        "355",
+        "1219.59"
+      ],
+      [
+        "I039",
+        "Item 39",
+        "Clothing",
+        "443",
+        "4039.29"
+      ],
+      [
+        "I040",
+        "Item 40",
+        "Electronics",
+        "36",
+        "1017.72"
+      ],
+      [
+        "I041",
+        "Item 41",
+        "Furniture",
+        "476",
+        "3066.81"
+      ],
+      [
+        "I042",
+        "Item 42",
+        "Furniture",
+        "122",
+        "1390.68"
+      ],
+      [
+        "I043",
+        "Item 43",
+        "Furniture",
+        "420",
+        "700.67"
+      ],
+      [
+        "I044",
+        "Item 44",
+        "Books",
+        "398",
+        "243.92"
+      ],
+      [
+        "I045",
+        "Item 45",
+        "Electronics",
+        "200",
+        "4315.35"
+      ],
+      [
+        "I046",
+        "Item 46",
+        "Electronics",
+        "377",
+        "1468.53"
+      ],
+      [
+        "I047",
+        "Item 47",
+        "Electronics",
+        "65",
+        "4337.61"
+      ],
+      [
+        "I048",
+        "Item 48",
+        "Electronics",
+        "390",
+        "1998.54"
+      ],
+      [
+        "I049",
+        "Item 49",
+        "Books",
+        "294",
+        "3562.9"
+      ],
+      [
+        "I050",
+        "Item 50",
+        "Books",
+        "205",
+        "3472.33"
+      ],
+      [
+        "I051",
+        "Item 51",
+        "Clothing",
+        "246",
+        "1000.99"
+      ],
+      [
+        "I052",
+        "Item 52",
+        "Electronics",
+        "337",
+        "2407.04"
+      ],
+      [
+        "I053",
+        "Item 53",
+        "Furniture",
+        "298",
+        "1636.21"
+      ],
+      [
+        "I054",
+        "Item 54",
+        "Furniture",
+        "18",
+        "977.4"
+      ],
+      [
+        "I055",
+        "Item 55",
+        "Electronics",
+        "172",
+        "4435.52"
+      ],
+      [
+        "I056",
+        "Item 56",
+        "Electronics",
+        "184",
+        "2812.44"
+      ],
+      [
+        "I057",
+        "Item 57",
+        "Furniture",
+        "437",
+        "3510.32"
+      ],
+      [
+        "I058",
+        "Item 58",
+        "Furniture",
+        "269",
+        "3997.69"
+      ],
+      [
+        "I059",
+        "Item 59",
+        "Furniture",
+        "351",
+        "4862.39"
+      ],
+      [
+        "I060",
+        "Item 60",
+        "Electronics",
+        "225",
+        "769.83"
+      ],
+      [
+        "I061",
+        "Item 61",
+        "Clothing",
+        "490",
+        "561.63"
+      ],
+      [
+        "I062",
+        "Item 62",
+        "Furniture",
+        "11",
+        "350.93"
+      ],
+      [
+        "I063",
+        "Item 63",
+        "Furniture",
+        "113",
+        "2038.03"
+      ],
+      [
+        "I064",
+        "Item 64",
+        "Electronics",
+        "230",
+        "2616.86"
+      ],
+      [
+        "I065",
+        "Item 65",
+        "Electronics",
+        "495",
+        ""
+      ],
+      [
+        "I003",
+        "  Item 3  ",
+        "Furniture",
+        "366",
+        "4,004.99"
       ]
     ]
   },
   "expected_faults": [
     {
       "row": 0,
-      "column": "name",
+      "column": "item",
+      "issue": "leading/trailing whitespace"
+    },
+    {
+      "row": 2,
+      "column": "item",
       "issue": "leading/trailing whitespace"
     },
     {
       "row": 4,
-      "column": "name",
+      "column": "item",
       "issue": "leading/trailing whitespace"
     },
     {
-      "row": 9,
-      "column": "name",
-      "issue": "leading/trailing whitespace"
-    },
-    {
-      "row": 17,
-      "column": "name",
+      "row": 6,
+      "column": "item",
       "issue": "leading/trailing whitespace"
     },
     {
       "row": 1,
       "column": "category",
-      "issue": "inconsistent capitalization"
+      "issue": "inconsistent categorical casing"
     },
     {
-      "row": 5,
+      "row": 4,
       "column": "category",
-      "issue": "inconsistent capitalization"
-    },
-    {
-      "row": 12,
-      "column": "category",
-      "issue": "inconsistent capitalization"
-    },
-    {
-      "row": 20,
-      "column": "category",
-      "issue": "inconsistent capitalization"
-    },
-    {
-      "row": 2,
-      "column": "event_date",
-      "issue": "mixed date format (DD-MM-YYYY)"
+      "issue": "inconsistent categorical casing"
     },
     {
       "row": 7,
-      "column": "event_date",
-      "issue": "mixed date format (DD-MM-YYYY)"
+      "column": "category",
+      "issue": "inconsistent categorical casing"
     },
     {
-      "row": 14,
-      "column": "event_date",
-      "issue": "mixed date format (DD-MM-YYYY)"
+      "row": 0,
+      "column": "unit_price",
+      "issue": "number contains thousands/decimal formatting"
     },
     {
-      "row": 25,
-      "column": "event_date",
-      "issue": "mixed date format (DD-MM-YYYY)"
+      "row": 2,
+      "column": "unit_price",
+      "issue": "number contains thousands/decimal formatting"
     },
     {
-      "row": 3,
-      "column": "amount",
-      "issue": "thousands separator in numeric value"
+      "row": 4,
+      "column": "unit_price",
+      "issue": "number contains thousands/decimal formatting"
     },
     {
-      "row": 8,
-      "column": "amount",
-      "issue": "thousands separator in numeric value"
+      "row": 65,
+      "column": "unit_price",
+      "issue": "missing numeric value; gold replacement is 0"
     },
     {
-      "row": 16,
-      "column": "amount",
-      "issue": "thousands separator in numeric value"
-    },
-    {
-      "row": 27,
-      "column": "amount",
-      "issue": "thousands separator in numeric value"
-    },
-    {
-      "row": 6,
-      "column": "status",
-      "issue": "inconsistent capitalization"
-    },
-    {
-      "row": 15,
-      "column": "status",
-      "issue": "inconsistent capitalization"
-    },
-    {
-      "row": 10,
-      "column": "amount",
-      "issue": "missing value"
-    },
-    {
-      "row": 36,
+      "row": 66,
       "column": "*",
-      "issue": "empty row"
+      "issue": "duplicate row"
     },
     {
-      "row": 37,
+      "row": 33,
       "column": "*",
-      "issue": "duplicate record"
+      "issue": "completely blank row"
     }
   ],
   "reference_cleaning_plan": [
     {
       "operation": "trim",
       "columns": [
-        "name",
-        "category",
-        "status"
+        "item"
+      ]
+    },
+    {
+      "operation": "lowercase",
+      "columns": [
+        "category"
       ]
     },
     {
       "operation": "map_values",
       "column": "category",
       "mapping": {
-        "technology": "Technology",
-        "arts": "Arts",
-        "music": "Music",
-        "sports": "Sports"
-      }
-    },
-    {
-      "operation": "map_values",
-      "column": "status",
-      "mapping": {
-        "REGISTERED": "Registered",
-        "WAITLISTED": "Waitlisted",
-        "registered": "Registered",
-        "waitlisted": "Waitlisted"
+        "electronics": "Electronics",
+        "furniture": "Furniture",
+        "clothing": "Clothing",
+        "books": "Books",
+        "wildlife": "Wildlife",
+        "forest": "Forest",
+        "illegal logging": "Illegal Logging"
       }
     },
     {
       "operation": "drop_empty_rows"
     },
     {
-      "operation": "normalise_dates",
-      "column": "event_date",
-      "output_format": "%Y-%m-%d"
-    },
-    {
       "operation": "fill_missing",
-      "column": "amount",
+      "column": "unit_price",
       "value": "0"
     },
     {
       "operation": "cast_number",
-      "column": "amount"
+      "column": "unit_price"
     },
     {
       "operation": "dedupe",
       "keys": [
-        "record_id"
+        "item_id"
       ]
     }
   ],
   "expected_gold_output": {
     "columns": [
-      "record_id",
-      "name",
+      "item_id",
+      "item",
       "category",
-      "event_date",
-      "amount",
-      "status"
+      "quantity",
+      "unit_price"
     ],
     "rows": [
       [
-        "EVE001",
-        "Attendee 01",
-        "Technology",
-        "2025-01-13",
-        "1200.5",
-        "Registered"
+        "I001",
+        "Item 1",
+        "Furniture",
+        "286",
+        "3740.55"
       ],
       [
-        "EVE002",
-        "Attendee 02",
-        "Arts",
-        "2025-01-14",
-        "1217.75",
-        "Waitlisted"
+        "I002",
+        "Item 2",
+        "Clothing",
+        "407",
+        "4929.52"
       ],
       [
-        "EVE003",
-        "Attendee 03",
-        "Music",
-        "2025-01-15",
-        "1235",
-        "Registered"
+        "I003",
+        "Item 3",
+        "Furniture",
+        "366",
+        "4004.99"
       ],
       [
-        "EVE004",
-        "Attendee 04",
-        "Sports",
-        "2025-01-16",
-        "1252.25",
-        "Waitlisted"
+        "I004",
+        "Item 4",
+        "Furniture",
+        "80",
+        "4240.0"
       ],
       [
-        "EVE005",
-        "Attendee 05",
-        "Technology",
-        "2025-01-17",
-        "1269.5",
-        "Registered"
+        "I005",
+        "Item 5",
+        "Books",
+        "333",
+        "1165.53"
       ],
       [
-        "EVE006",
-        "Attendee 06",
-        "Arts",
-        "2025-01-18",
-        "1286.75",
-        "Waitlisted"
+        "I006",
+        "Item 6",
+        "Furniture",
+        "242",
+        "1148.25"
       ],
       [
-        "EVE007",
-        "Attendee 07",
-        "Music",
-        "2025-01-19",
-        "1304",
-        "Registered"
+        "I007",
+        "Item 7",
+        "Electronics",
+        "217",
+        "342.94"
       ],
       [
-        "EVE008",
-        "Attendee 08",
-        "Sports",
-        "2025-01-20",
-        "1321.25",
-        "Waitlisted"
+        "I008",
+        "Item 8",
+        "Books",
+        "345",
+        "864.77"
       ],
       [
-        "EVE009",
-        "Attendee 09",
-        "Technology",
-        "2025-01-21",
-        "1338.5",
-        "Registered"
+        "I009",
+        "Item 9",
+        "Electronics",
+        "358",
+        "2883.82"
       ],
       [
-        "EVE010",
-        "Attendee 10",
-        "Arts",
-        "2025-01-22",
-        "1355.75",
-        "Waitlisted"
+        "I010",
+        "Item 10",
+        "Clothing",
+        "358",
+        "1780.78"
       ],
       [
-        "EVE011",
-        "Attendee 11",
-        "Music",
-        "2025-01-23",
-        "0",
-        "Registered"
+        "I011",
+        "Item 11",
+        "Furniture",
+        "140",
+        "1399.43"
       ],
       [
-        "EVE012",
-        "Attendee 12",
-        "Sports",
-        "2025-01-24",
-        "1390.25",
-        "Waitlisted"
+        "I012",
+        "Item 12",
+        "Clothing",
+        "324",
+        "734.48"
       ],
       [
-        "EVE013",
-        "Attendee 13",
-        "Technology",
-        "2025-01-25",
-        "1407.5",
-        "Registered"
+        "I013",
+        "Item 13",
+        "Books",
+        "90",
+        "1058.34"
       ],
       [
-        "EVE014",
-        "Attendee 14",
-        "Arts",
-        "2025-01-26",
-        "1424.75",
-        "Waitlisted"
+        "I014",
+        "Item 14",
+        "Clothing",
+        "14",
+        "1930.71"
       ],
       [
-        "EVE015",
-        "Attendee 15",
-        "Music",
-        "2025-01-27",
-        "1442",
-        "Registered"
+        "I015",
+        "Item 15",
+        "Clothing",
+        "294",
+        "1537.65"
       ],
       [
-        "EVE016",
-        "Attendee 16",
-        "Sports",
-        "2025-01-28",
-        "1459.25",
-        "Waitlisted"
+        "I016",
+        "Item 16",
+        "Electronics",
+        "399",
+        "613.46"
       ],
       [
-        "EVE017",
-        "Attendee 17",
-        "Technology",
-        "2025-02-13",
-        "1476.5",
-        "Registered"
+        "I017",
+        "Item 17",
+        "Furniture",
+        "169",
+        "2483.12"
       ],
       [
-        "EVE018",
-        "Attendee 18",
-        "Arts",
-        "2025-02-14",
-        "1493.75",
-        "Waitlisted"
+        "I018",
+        "Item 18",
+        "Clothing",
+        "401",
+        "2266.45"
       ],
       [
-        "EVE019",
-        "Attendee 19",
-        "Music",
-        "2025-02-15",
-        "1511",
-        "Registered"
+        "I019",
+        "Item 19",
+        "Electronics",
+        "401",
+        "1936.66"
       ],
       [
-        "EVE020",
-        "Attendee 20",
-        "Sports",
-        "2025-02-16",
-        "1528.25",
-        "Waitlisted"
+        "I020",
+        "Item 20",
+        "Books",
+        "454",
+        "1669.48"
       ],
       [
-        "EVE021",
-        "Attendee 21",
-        "Technology",
-        "2025-02-17",
-        "1545.5",
-        "Registered"
+        "I021",
+        "Item 21",
+        "Books",
+        "241",
+        "2253.07"
       ],
       [
-        "EVE022",
-        "Attendee 22",
-        "Arts",
-        "2025-02-18",
-        "1562.75",
-        "Waitlisted"
+        "I022",
+        "Item 22",
+        "Furniture",
+        "393",
+        "1943.32"
       ],
       [
-        "EVE023",
-        "Attendee 23",
-        "Music",
-        "2025-02-19",
-        "1580",
-        "Registered"
+        "I023",
+        "Item 23",
+        "Books",
+        "289",
+        "4863.87"
       ],
       [
-        "EVE024",
-        "Attendee 24",
-        "Sports",
-        "2025-02-20",
-        "1597.25",
-        "Waitlisted"
+        "I024",
+        "Item 24",
+        "Furniture",
+        "115",
+        "823.44"
       ],
       [
-        "EVE025",
-        "Attendee 25",
-        "Technology",
-        "2025-02-21",
-        "1614.5",
-        "Registered"
+        "I025",
+        "Item 25",
+        "Clothing",
+        "480",
+        "4344.48"
       ],
       [
-        "EVE026",
-        "Attendee 26",
-        "Arts",
-        "2025-02-22",
-        "1631.75",
-        "Waitlisted"
+        "I026",
+        "Item 26",
+        "Books",
+        "292",
+        "2777.01"
       ],
       [
-        "EVE027",
-        "Attendee 27",
-        "Music",
-        "2025-02-23",
-        "1649",
-        "Registered"
+        "I027",
+        "Item 27",
+        "Books",
+        "296",
+        "2261.98"
       ],
       [
-        "EVE028",
-        "Attendee 28",
-        "Sports",
-        "2025-02-24",
-        "1666.25",
-        "Waitlisted"
+        "I028",
+        "Item 28",
+        "Books",
+        "272",
+        "1546.59"
       ],
       [
-        "EVE029",
-        "Attendee 29",
-        "Technology",
-        "2025-02-25",
-        "1683.5",
-        "Registered"
+        "I029",
+        "Item 29",
+        "Electronics",
+        "14",
+        "155.05"
       ],
       [
-        "EVE030",
-        "Attendee 30",
-        "Arts",
-        "2025-02-26",
-        "1700.75",
-        "Waitlisted"
+        "I030",
+        "Item 30",
+        "Clothing",
+        "189",
+        "4714.81"
       ],
       [
-        "EVE031",
-        "Attendee 31",
-        "Music",
-        "2025-02-27",
-        "1718",
-        "Registered"
+        "I031",
+        "Item 31",
+        "Books",
+        "262",
+        "4536.88"
       ],
       [
-        "EVE032",
-        "Attendee 32",
-        "Sports",
-        "2025-02-28",
-        "1735.25",
-        "Waitlisted"
+        "I032",
+        "Item 32",
+        "Electronics",
+        "475",
+        "2371.71"
       ],
       [
-        "EVE033",
-        "Attendee 33",
-        "Technology",
-        "2025-03-13",
-        "1752.5",
-        "Registered"
+        "I033",
+        "Item 33",
+        "Electronics",
+        "248",
+        "847.33"
       ],
       [
-        "EVE034",
-        "Attendee 34",
-        "Arts",
-        "2025-03-14",
-        "1769.75",
-        "Waitlisted"
+        "I034",
+        "Item 34",
+        "Electronics",
+        "439",
+        "4658.4"
       ],
       [
-        "EVE035",
-        "Attendee 35",
-        "Music",
-        "2025-03-15",
-        "1787",
-        "Registered"
+        "I035",
+        "Item 35",
+        "Furniture",
+        "181",
+        "177.46"
       ],
       [
-        "EVE036",
-        "Attendee 36",
-        "Sports",
-        "2025-03-16",
-        "1804.25",
-        "Waitlisted"
+        "I036",
+        "Item 36",
+        "Books",
+        "19",
+        "1436.45"
+      ],
+      [
+        "I037",
+        "Item 37",
+        "Clothing",
+        "462",
+        "2092.42"
+      ],
+      [
+        "I038",
+        "Item 38",
+        "Electronics",
+        "355",
+        "1219.59"
+      ],
+      [
+        "I039",
+        "Item 39",
+        "Clothing",
+        "443",
+        "4039.29"
+      ],
+      [
+        "I040",
+        "Item 40",
+        "Electronics",
+        "36",
+        "1017.72"
+      ],
+      [
+        "I041",
+        "Item 41",
+        "Furniture",
+        "476",
+        "3066.81"
+      ],
+      [
+        "I042",
+        "Item 42",
+        "Furniture",
+        "122",
+        "1390.68"
+      ],
+      [
+        "I043",
+        "Item 43",
+        "Furniture",
+        "420",
+        "700.67"
+      ],
+      [
+        "I044",
+        "Item 44",
+        "Books",
+        "398",
+        "243.92"
+      ],
+      [
+        "I045",
+        "Item 45",
+        "Electronics",
+        "200",
+        "4315.35"
+      ],
+      [
+        "I046",
+        "Item 46",
+        "Electronics",
+        "377",
+        "1468.53"
+      ],
+      [
+        "I047",
+        "Item 47",
+        "Electronics",
+        "65",
+        "4337.61"
+      ],
+      [
+        "I048",
+        "Item 48",
+        "Electronics",
+        "390",
+        "1998.54"
+      ],
+      [
+        "I049",
+        "Item 49",
+        "Books",
+        "294",
+        "3562.9"
+      ],
+      [
+        "I050",
+        "Item 50",
+        "Books",
+        "205",
+        "3472.33"
+      ],
+      [
+        "I051",
+        "Item 51",
+        "Clothing",
+        "246",
+        "1000.99"
+      ],
+      [
+        "I052",
+        "Item 52",
+        "Electronics",
+        "337",
+        "2407.04"
+      ],
+      [
+        "I053",
+        "Item 53",
+        "Furniture",
+        "298",
+        "1636.21"
+      ],
+      [
+        "I054",
+        "Item 54",
+        "Furniture",
+        "18",
+        "977.4"
+      ],
+      [
+        "I055",
+        "Item 55",
+        "Electronics",
+        "172",
+        "4435.52"
+      ],
+      [
+        "I056",
+        "Item 56",
+        "Electronics",
+        "184",
+        "2812.44"
+      ],
+      [
+        "I057",
+        "Item 57",
+        "Furniture",
+        "437",
+        "3510.32"
+      ],
+      [
+        "I058",
+        "Item 58",
+        "Furniture",
+        "269",
+        "3997.69"
+      ],
+      [
+        "I059",
+        "Item 59",
+        "Furniture",
+        "351",
+        "4862.39"
+      ],
+      [
+        "I060",
+        "Item 60",
+        "Electronics",
+        "225",
+        "769.83"
+      ],
+      [
+        "I061",
+        "Item 61",
+        "Clothing",
+        "490",
+        "561.63"
+      ],
+      [
+        "I062",
+        "Item 62",
+        "Furniture",
+        "11",
+        "350.93"
+      ],
+      [
+        "I063",
+        "Item 63",
+        "Furniture",
+        "113",
+        "2038.03"
+      ],
+      [
+        "I064",
+        "Item 64",
+        "Electronics",
+        "230",
+        "2616.86"
+      ],
+      [
+        "I065",
+        "Item 65",
+        "Electronics",
+        "495",
+        "0.0"
       ]
     ]
   },
   "post_checks": {
     "key_columns": [
-      "record_id"
+      "item_id"
     ],
-    "date_columns": [
-      "event_date"
-    ],
+    "date_columns": [],
     "required_columns": [
-      "record_id",
-      "name",
+      "item_id",
+      "item",
       "category",
-      "event_date",
-      "amount",
-      "status"
+      "quantity",
+      "unit_price"
     ]
   }
 }

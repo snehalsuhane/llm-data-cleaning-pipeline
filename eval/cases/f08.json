@@ -1,765 +1,1042 @@
 {
-    "case_id": "f08",
-    "description": "Shipments dataset with deterministic whitespace, casing, date, number, missing-value and duplicate faults.",
-    "input_data": {
-      "columns": [
-        "record_id",
-        "name",
-        "category",
-        "event_date",
-        "amount",
-        "status"
+  "case_id": "f08",
+  "description": "Deterministic payments dataset with documented injected cleaning faults.",
+  "input_data": {
+    "columns": [
+      "payment_id",
+      "customer",
+      "payment_date",
+      "amount",
+      "method"
+    ],
+    "rows": [
+      [
+        "P001",
+        "  Arjun  ",
+        "29/05/2023",
+        "6,783.74",
+        "Cash"
       ],
-      "rows": [
-        [
-          "SHI001",
-          " Shipment 01",
-          "Domestic",
-          "13/01/2025",
-          "1200.5",
-          "Delivered"
-        ],
-        [
-          "SHI002",
-          "Shipment 02",
-          "international",
-          "14/01/2025",
-          "1217.75",
-          "In Transit"
-        ],
-        [
-          "SHI003",
-          "Shipment 03",
-          "Express",
-          "15-01-2025",
-          "1235",
-          "Delivered"
-        ],
-        [
-          "SHI004",
-          "Shipment 04",
-          "Standard",
-          "16/01/2025",
-          "1,252.25",
-          "In Transit"
-        ],
-        [
-          "SHI005",
-          " Shipment 05",
-          "Domestic",
-          "17/01/2025",
-          "1269.5",
-          "Delivered"
-        ],
-        [
-          "SHI006",
-          "Shipment 06",
-          "international",
-          "18/01/2025",
-          "1286.75",
-          "In Transit"
-        ],
-        [
-          "SHI007",
-          "Shipment 07",
-          "Express",
-          "19/01/2025",
-          "1304",
-          "DELIVERED"
-        ],
-        [
-          "SHI008",
-          "Shipment 08",
-          "Standard",
-          "20-01-2025",
-          "1321.25",
-          "In Transit"
-        ],
-        [
-          "SHI009",
-          "Shipment 09",
-          "Domestic",
-          "21/01/2025",
-          "1,338.50",
-          "Delivered"
-        ],
-        [
-          "SHI010",
-          " Shipment 10 ",
-          "International",
-          "22/01/2025",
-          "1355.75",
-          "In Transit"
-        ],
-        [
-          "SHI011",
-          "Shipment 11",
-          "Express",
-          "23/01/2025",
-          "",
-          "Delivered"
-        ],
-        [
-          "SHI012",
-          "Shipment 12",
-          "Standard",
-          "24/01/2025",
-          "1390.25",
-          "In Transit"
-        ],
-        [
-          "SHI013",
-          "Shipment 13",
-          "domestic",
-          "25/01/2025",
-          "1407.5",
-          "Delivered"
-        ],
-        [
-          "SHI014",
-          "Shipment 14",
-          "International",
-          "26/01/2025",
-          "1424.75",
-          "In Transit"
-        ],
-        [
-          "SHI015",
-          "Shipment 15",
-          "Express",
-          "27-01-2025",
-          "1442",
-          "Delivered"
-        ],
-        [
-          "SHI016",
-          "Shipment 16",
-          "Standard",
-          "28/01/2025",
-          "1459.25",
-          "IN TRANSIT"
-        ],
-        [
-          "SHI017",
-          "Shipment 17",
-          "Domestic",
-          "13/02/2025",
-          "1,476.50",
-          "Delivered"
-        ],
-        [
-          "SHI018",
-          " Shipment 18",
-          "International",
-          "14/02/2025",
-          "1493.75",
-          "In Transit"
-        ],
-        [
-          "SHI019",
-          "Shipment 19",
-          "Express",
-          "15/02/2025",
-          "1511",
-          "Delivered"
-        ],
-        [
-          "SHI020",
-          "Shipment 20",
-          "Standard",
-          "16/02/2025",
-          "1528.25",
-          "In Transit"
-        ],
-        [
-          "SHI021",
-          "Shipment 21",
-          "domestic",
-          "17/02/2025",
-          "1545.5",
-          "Delivered"
-        ],
-        [
-          "SHI022",
-          "Shipment 22",
-          "International",
-          "18/02/2025",
-          "1562.75",
-          "In Transit"
-        ],
-        [
-          "SHI023",
-          "Shipment 23",
-          "Express",
-          "19/02/2025",
-          "1580",
-          "Delivered"
-        ],
-        [
-          "SHI024",
-          "Shipment 24",
-          "Standard",
-          "20/02/2025",
-          "1597.25",
-          "In Transit"
-        ],
-        [
-          "SHI025",
-          "Shipment 25",
-          "Domestic",
-          "21/02/2025",
-          "1614.5",
-          "Delivered"
-        ],
-        [
-          "SHI026",
-          "Shipment 26",
-          "International",
-          "22-02-2025",
-          "1631.75",
-          "In Transit"
-        ],
-        [
-          "SHI027",
-          "Shipment 27",
-          "Express",
-          "23/02/2025",
-          "1649",
-          "Delivered"
-        ],
-        [
-          "SHI028",
-          "Shipment 28",
-          "Standard",
-          "24/02/2025",
-          "1,666.25",
-          "In Transit"
-        ],
-        [
-          "SHI029",
-          "Shipment 29",
-          "Domestic",
-          "25/02/2025",
-          "1683.5",
-          "Delivered"
-        ],
-        [
-          "SHI030",
-          "Shipment 30",
-          "International",
-          "26/02/2025",
-          "1700.75",
-          "In Transit"
-        ],
-        [
-          "SHI031",
-          "Shipment 31",
-          "Express",
-          "27/02/2025",
-          "1718",
-          "Delivered"
-        ],
-        [
-          "SHI032",
-          "Shipment 32",
-          "Standard",
-          "28/02/2025",
-          "1735.25",
-          "In Transit"
-        ],
-        [
-          "SHI033",
-          "Shipment 33",
-          "Domestic",
-          "13/03/2025",
-          "1752.5",
-          "Delivered"
-        ],
-        [
-          "SHI034",
-          "Shipment 34",
-          "International",
-          "14/03/2025",
-          "1769.75",
-          "In Transit"
-        ],
-        [
-          "",
-          "",
-          "",
-          "",
-          "",
-          ""
-        ],
-        [
-          "SHI001",
-          " Shipment 01",
-          "Domestic",
-          "13/01/2025",
-          "1200.5",
-          "Delivered"
-        ]
+      [
+        "P002",
+        "Arjun",
+        "2023-09-12",
+        "993.26",
+        "UPI"
+      ],
+      [
+        "P003",
+        "  Kabir  ",
+        "24/06/2023",
+        "7,193.02",
+        "UPI"
+      ],
+      [
+        "P004",
+        "Meera",
+        "2023-02-25",
+        "3740.42",
+        "Cash"
+      ],
+      [
+        "P005",
+        "  Arjun  ",
+        "09/07/2023",
+        "2,431.86",
+        "CASH"
+      ],
+      [
+        "P006",
+        "Arjun",
+        "2023-02-17",
+        "6431.13",
+        "UPI"
+      ],
+      [
+        "P007",
+        "  Ravi  ",
+        "20/08/2023",
+        "9698.58",
+        "Cash"
+      ],
+      [
+        "P008",
+        "Diya",
+        "2023-07-03",
+        "160.03",
+        "CASH"
+      ],
+      [
+        "P009",
+        "Isha",
+        "2023-07-04",
+        "8475.65",
+        "Card"
+      ],
+      [
+        "P010",
+        "Kabir",
+        "2023-03-08",
+        "9650.55",
+        "Card"
+      ],
+      [
+        "P011",
+        "Neel",
+        "2023-05-31",
+        "1427.71",
+        "Card"
+      ],
+      [
+        "P012",
+        "Ravi",
+        "2023-04-30",
+        "4417.67",
+        "UPI"
+      ],
+      [
+        "P013",
+        "Neel",
+        "2023-03-14",
+        "4576.55",
+        "UPI"
+      ],
+      [
+        "P014",
+        "Meera",
+        "2023-10-12",
+        "5336.57",
+        "UPI"
+      ],
+      [
+        "P015",
+        "Isha",
+        "2023-10-04",
+        "1076.9",
+        "Card"
+      ],
+      [
+        "P016",
+        "Meera",
+        "2023-10-04",
+        "170.71",
+        "Card"
+      ],
+      [
+        "P017",
+        "Diya",
+        "2023-01-17",
+        "5056.83",
+        "UPI"
+      ],
+      [
+        "P018",
+        "Kabir",
+        "2023-10-15",
+        "1801.55",
+        "UPI"
+      ],
+      [
+        "P019",
+        "Ravi",
+        "2023-11-02",
+        "8889.82",
+        "Cash"
+      ],
+      [
+        "P020",
+        "Diya",
+        "2023-05-24",
+        "8595.67",
+        "Cash"
+      ],
+      [
+        "P021",
+        "Asha",
+        "2023-07-04",
+        "6735.29",
+        "UPI"
+      ],
+      [
+        "P022",
+        "Ravi",
+        "2023-02-06",
+        "6894.64",
+        "Cash"
+      ],
+      [
+        "P023",
+        "Diya",
+        "2023-05-27",
+        "4976.58",
+        "UPI"
+      ],
+      [
+        "P024",
+        "Diya",
+        "2023-08-15",
+        "5030.22",
+        "Cash"
+      ],
+      [
+        "P025",
+        "Ravi",
+        "2023-08-07",
+        "3901.34",
+        "Cash"
+      ],
+      [
+        "P026",
+        "Ravi",
+        "2023-01-22",
+        "4750.95",
+        "UPI"
+      ],
+      [
+        "P027",
+        "Asha",
+        "2023-10-30",
+        "3323.8",
+        "Card"
+      ],
+      [
+        "P028",
+        "Neel",
+        "2023-07-09",
+        "1031.34",
+        "Card"
+      ],
+      [
+        "P029",
+        "Diya",
+        "2023-04-04",
+        "2158.6",
+        "Cash"
+      ],
+      [
+        "P030",
+        "Asha",
+        "2023-02-27",
+        "1774.04",
+        "Cash"
+      ],
+      [
+        "P031",
+        "Meera",
+        "2023-02-07",
+        "408.09",
+        "Card"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "P032",
+        "Asha",
+        "2023-07-14",
+        "1975.68",
+        "UPI"
+      ],
+      [
+        "P033",
+        "Kabir",
+        "2023-02-09",
+        "6172.44",
+        "UPI"
+      ],
+      [
+        "P034",
+        "Asha",
+        "2023-06-19",
+        "1659.7",
+        "Card"
+      ],
+      [
+        "P035",
+        "Diya",
+        "2023-08-07",
+        "3747.95",
+        "UPI"
+      ],
+      [
+        "P036",
+        "Kabir",
+        "2023-04-01",
+        "9066.86",
+        "Cash"
+      ],
+      [
+        "P037",
+        "Isha",
+        "2023-10-07",
+        "8766.9",
+        "UPI"
+      ],
+      [
+        "P038",
+        "Diya",
+        "2023-07-03",
+        "3518.77",
+        "Cash"
+      ],
+      [
+        "P039",
+        "Neel",
+        "2023-03-28",
+        "3083.91",
+        "Cash"
+      ],
+      [
+        "P040",
+        "Arjun",
+        "2023-03-12",
+        "9013.52",
+        "Card"
+      ],
+      [
+        "P041",
+        "Ravi",
+        "2023-05-23",
+        "1142.77",
+        "UPI"
+      ],
+      [
+        "P042",
+        "Asha",
+        "2023-02-16",
+        "1216.16",
+        "Card"
+      ],
+      [
+        "P043",
+        "Neel",
+        "2023-09-18",
+        "2723.85",
+        "Card"
+      ],
+      [
+        "P044",
+        "Isha",
+        "2023-05-20",
+        "8814.71",
+        "Cash"
+      ],
+      [
+        "P045",
+        "Kabir",
+        "2023-11-02",
+        "2711.29",
+        "Card"
+      ],
+      [
+        "P046",
+        "Asha",
+        "2023-05-19",
+        "9795.61",
+        "UPI"
+      ],
+      [
+        "P047",
+        "Meera",
+        "2023-09-25",
+        "2634.02",
+        "Cash"
+      ],
+      [
+        "P048",
+        "Diya",
+        "2023-06-03",
+        "8120.73",
+        "Cash"
+      ],
+      [
+        "P049",
+        "Ravi",
+        "2023-06-06",
+        "8526.51",
+        "Cash"
+      ],
+      [
+        "P050",
+        "Kabir",
+        "2023-08-24",
+        "5189.58",
+        "Card"
+      ],
+      [
+        "P051",
+        "Asha",
+        "2023-10-18",
+        "5603.43",
+        "Card"
+      ],
+      [
+        "P052",
+        "Ravi",
+        "2023-09-23",
+        "1749.14",
+        "Cash"
+      ],
+      [
+        "P053",
+        "Kabir",
+        "2023-07-03",
+        "420.94",
+        "Cash"
+      ],
+      [
+        "P054",
+        "Neel",
+        "2023-04-21",
+        "3126.33",
+        "UPI"
+      ],
+      [
+        "P055",
+        "Ravi",
+        "2023-09-09",
+        "2367.36",
+        "Cash"
+      ],
+      [
+        "P056",
+        "Asha",
+        "2023-07-14",
+        "2147.2",
+        "Cash"
+      ],
+      [
+        "P057",
+        "Meera",
+        "2023-05-07",
+        "1225.07",
+        "UPI"
+      ],
+      [
+        "P058",
+        "Ravi",
+        "2023-08-26",
+        "2798.27",
+        "UPI"
+      ],
+      [
+        "P059",
+        "Kabir",
+        "2023-09-25",
+        "1893.26",
+        "Card"
+      ],
+      [
+        "P060",
+        "Asha",
+        "2023-07-30",
+        "1182.34",
+        "Cash"
+      ],
+      [
+        "P061",
+        "Diya",
+        "2023-07-16",
+        "",
+        "Cash"
+      ],
+      [
+        "P003",
+        "  Kabir  ",
+        "24/06/2023",
+        "7,193.02",
+        "UPI"
+      ]
+    ]
+  },
+  "expected_faults": [
+    {
+      "row": 0,
+      "column": "customer",
+      "issue": "leading/trailing whitespace"
+    },
+    {
+      "row": 2,
+      "column": "customer",
+      "issue": "leading/trailing whitespace"
+    },
+    {
+      "row": 4,
+      "column": "customer",
+      "issue": "leading/trailing whitespace"
+    },
+    {
+      "row": 6,
+      "column": "customer",
+      "issue": "leading/trailing whitespace"
+    },
+    {
+      "row": 1,
+      "column": "method",
+      "issue": "inconsistent categorical casing"
+    },
+    {
+      "row": 4,
+      "column": "method",
+      "issue": "inconsistent categorical casing"
+    },
+    {
+      "row": 7,
+      "column": "method",
+      "issue": "inconsistent categorical casing"
+    },
+    {
+      "row": 0,
+      "column": "payment_date",
+      "issue": "mixed date format"
+    },
+    {
+      "row": 2,
+      "column": "payment_date",
+      "issue": "mixed date format"
+    },
+    {
+      "row": 4,
+      "column": "payment_date",
+      "issue": "mixed date format"
+    },
+    {
+      "row": 6,
+      "column": "payment_date",
+      "issue": "mixed date format"
+    },
+    {
+      "row": 0,
+      "column": "amount",
+      "issue": "number contains thousands/decimal formatting"
+    },
+    {
+      "row": 2,
+      "column": "amount",
+      "issue": "number contains thousands/decimal formatting"
+    },
+    {
+      "row": 4,
+      "column": "amount",
+      "issue": "number contains thousands/decimal formatting"
+    },
+    {
+      "row": 61,
+      "column": "amount",
+      "issue": "missing numeric value; gold replacement is 0"
+    },
+    {
+      "row": 62,
+      "column": "*",
+      "issue": "duplicate row"
+    },
+    {
+      "row": 31,
+      "column": "*",
+      "issue": "completely blank row"
+    }
+  ],
+  "reference_cleaning_plan": [
+    {
+      "operation": "trim",
+      "columns": [
+        "customer"
       ]
     },
-    "expected_faults": [
-      {
-        "row": 0,
-        "column": "name",
-        "issue": "leading/trailing whitespace"
-      },
-      {
-        "row": 4,
-        "column": "name",
-        "issue": "leading/trailing whitespace"
-      },
-      {
-        "row": 9,
-        "column": "name",
-        "issue": "leading/trailing whitespace"
-      },
-      {
-        "row": 17,
-        "column": "name",
-        "issue": "leading/trailing whitespace"
-      },
-      {
-        "row": 1,
-        "column": "category",
-        "issue": "inconsistent capitalization"
-      },
-      {
-        "row": 5,
-        "column": "category",
-        "issue": "inconsistent capitalization"
-      },
-      {
-        "row": 12,
-        "column": "category",
-        "issue": "inconsistent capitalization"
-      },
-      {
-        "row": 20,
-        "column": "category",
-        "issue": "inconsistent capitalization"
-      },
-      {
-        "row": 2,
-        "column": "event_date",
-        "issue": "mixed date format (DD-MM-YYYY)"
-      },
-      {
-        "row": 7,
-        "column": "event_date",
-        "issue": "mixed date format (DD-MM-YYYY)"
-      },
-      {
-        "row": 14,
-        "column": "event_date",
-        "issue": "mixed date format (DD-MM-YYYY)"
-      },
-      {
-        "row": 25,
-        "column": "event_date",
-        "issue": "mixed date format (DD-MM-YYYY)"
-      },
-      {
-        "row": 3,
-        "column": "amount",
-        "issue": "thousands separator in numeric value"
-      },
-      {
-        "row": 8,
-        "column": "amount",
-        "issue": "thousands separator in numeric value"
-      },
-      {
-        "row": 16,
-        "column": "amount",
-        "issue": "thousands separator in numeric value"
-      },
-      {
-        "row": 27,
-        "column": "amount",
-        "issue": "thousands separator in numeric value"
-      },
-      {
-        "row": 6,
-        "column": "status",
-        "issue": "inconsistent capitalization"
-      },
-      {
-        "row": 15,
-        "column": "status",
-        "issue": "inconsistent capitalization"
-      },
-      {
-        "row": 10,
-        "column": "amount",
-        "issue": "missing value"
-      },
-      {
-        "row": 34,
-        "column": "*",
-        "issue": "empty row"
-      },
-      {
-        "row": 35,
-        "column": "*",
-        "issue": "duplicate record"
-      }
-    ],
-    "reference_cleaning_plan": [
-      {
-        "operation": "trim",
-        "columns": [
-          "name",
-          "category",
-          "status"
-        ]
-      },
-      {
-        "operation": "map_values",
-        "column": "category",
-        "mapping": {
-          "domestic": "Domestic",
-          "international": "International",
-          "express": "Express",
-          "standard": "Standard"
-        }
-      },
-      {
-        "operation": "map_values",
-        "column": "status",
-        "mapping": {
-          "DELIVERED": "Delivered",
-          "IN TRANSIT": "In Transit",
-          "delivered": "Delivered",
-          "in transit": "In Transit"
-        }
-      },
-      {
-        "operation": "drop_empty_rows"
-      },
-      {
-        "operation": "normalise_dates",
-        "column": "event_date",
-        "output_format": "%Y-%m-%d"
-      },
-      {
-        "operation": "fill_missing",
-        "column": "amount",
-        "value": "0"
-      },
-      {
-        "operation": "cast_number",
-        "column": "amount"
-      },
-      {
-        "operation": "dedupe",
-        "keys": [
-          "record_id"
-        ]
-      }
-    ],
-    "expected_gold_output": {
+    {
+      "operation": "lowercase",
       "columns": [
-        "record_id",
-        "name",
-        "category",
-        "event_date",
-        "amount",
-        "status"
-      ],
-      "rows": [
-        [
-          "SHI001",
-          "Shipment 01",
-          "Domestic",
-          "2025-01-13",
-          "1200.5",
-          "Delivered"
-        ],
-        [
-          "SHI002",
-          "Shipment 02",
-          "International",
-          "2025-01-14",
-          "1217.75",
-          "In Transit"
-        ],
-        [
-          "SHI003",
-          "Shipment 03",
-          "Express",
-          "2025-01-15",
-          "1235",
-          "Delivered"
-        ],
-        [
-          "SHI004",
-          "Shipment 04",
-          "Standard",
-          "2025-01-16",
-          "1252.25",
-          "In Transit"
-        ],
-        [
-          "SHI005",
-          "Shipment 05",
-          "Domestic",
-          "2025-01-17",
-          "1269.5",
-          "Delivered"
-        ],
-        [
-          "SHI006",
-          "Shipment 06",
-          "International",
-          "2025-01-18",
-          "1286.75",
-          "In Transit"
-        ],
-        [
-          "SHI007",
-          "Shipment 07",
-          "Express",
-          "2025-01-19",
-          "1304",
-          "Delivered"
-        ],
-        [
-          "SHI008",
-          "Shipment 08",
-          "Standard",
-          "2025-01-20",
-          "1321.25",
-          "In Transit"
-        ],
-        [
-          "SHI009",
-          "Shipment 09",
-          "Domestic",
-          "2025-01-21",
-          "1338.5",
-          "Delivered"
-        ],
-        [
-          "SHI010",
-          "Shipment 10",
-          "International",
-          "2025-01-22",
-          "1355.75",
-          "In Transit"
-        ],
-        [
-          "SHI011",
-          "Shipment 11",
-          "Express",
-          "2025-01-23",
-          "0",
-          "Delivered"
-        ],
-        [
-          "SHI012",
-          "Shipment 12",
-          "Standard",
-          "2025-01-24",
-          "1390.25",
-          "In Transit"
-        ],
-        [
-          "SHI013",
-          "Shipment 13",
-          "Domestic",
-          "2025-01-25",
-          "1407.5",
-          "Delivered"
-        ],
-        [
-          "SHI014",
-          "Shipment 14",
-          "International",
-          "2025-01-26",
-          "1424.75",
-          "In Transit"
-        ],
-        [
-          "SHI015",
-          "Shipment 15",
-          "Express",
-          "2025-01-27",
-          "1442",
-          "Delivered"
-        ],
-        [
-          "SHI016",
-          "Shipment 16",
-          "Standard",
-          "2025-01-28",
-          "1459.25",
-          "In Transit"
-        ],
-        [
-          "SHI017",
-          "Shipment 17",
-          "Domestic",
-          "2025-02-13",
-          "1476.5",
-          "Delivered"
-        ],
-        [
-          "SHI018",
-          "Shipment 18",
-          "International",
-          "2025-02-14",
-          "1493.75",
-          "In Transit"
-        ],
-        [
-          "SHI019",
-          "Shipment 19",
-          "Express",
-          "2025-02-15",
-          "1511",
-          "Delivered"
-        ],
-        [
-          "SHI020",
-          "Shipment 20",
-          "Standard",
-          "2025-02-16",
-          "1528.25",
-          "In Transit"
-        ],
-        [
-          "SHI021",
-          "Shipment 21",
-          "Domestic",
-          "2025-02-17",
-          "1545.5",
-          "Delivered"
-        ],
-        [
-          "SHI022",
-          "Shipment 22",
-          "International",
-          "2025-02-18",
-          "1562.75",
-          "In Transit"
-        ],
-        [
-          "SHI023",
-          "Shipment 23",
-          "Express",
-          "2025-02-19",
-          "1580",
-          "Delivered"
-        ],
-        [
-          "SHI024",
-          "Shipment 24",
-          "Standard",
-          "2025-02-20",
-          "1597.25",
-          "In Transit"
-        ],
-        [
-          "SHI025",
-          "Shipment 25",
-          "Domestic",
-          "2025-02-21",
-          "1614.5",
-          "Delivered"
-        ],
-        [
-          "SHI026",
-          "Shipment 26",
-          "International",
-          "2025-02-22",
-          "1631.75",
-          "In Transit"
-        ],
-        [
-          "SHI027",
-          "Shipment 27",
-          "Express",
-          "2025-02-23",
-          "1649",
-          "Delivered"
-        ],
-        [
-          "SHI028",
-          "Shipment 28",
-          "Standard",
-          "2025-02-24",
-          "1666.25",
-          "In Transit"
-        ],
-        [
-          "SHI029",
-          "Shipment 29",
-          "Domestic",
-          "2025-02-25",
-          "1683.5",
-          "Delivered"
-        ],
-        [
-          "SHI030",
-          "Shipment 30",
-          "International",
-          "2025-02-26",
-          "1700.75",
-          "In Transit"
-        ],
-        [
-          "SHI031",
-          "Shipment 31",
-          "Express",
-          "2025-02-27",
-          "1718",
-          "Delivered"
-        ],
-        [
-          "SHI032",
-          "Shipment 32",
-          "Standard",
-          "2025-02-28",
-          "1735.25",
-          "In Transit"
-        ],
-        [
-          "SHI033",
-          "Shipment 33",
-          "Domestic",
-          "2025-03-13",
-          "1752.5",
-          "Delivered"
-        ],
-        [
-          "SHI034",
-          "Shipment 34",
-          "International",
-          "2025-03-14",
-          "1769.75",
-          "In Transit"
-        ]
+        "method"
       ]
     },
-    "post_checks": {
-      "key_columns": [
-        "record_id"
-      ],
-      "date_columns": [
-        "event_date"
-      ],
-      "required_columns": [
-        "record_id",
-        "name",
-        "category",
-        "event_date",
-        "amount",
-        "status"
+    {
+      "operation": "map_values",
+      "column": "method",
+      "mapping": {
+        "cash": "Cash",
+        "card": "Card",
+        "upi": "UPI"
+      }
+    },
+    {
+      "operation": "drop_empty_rows"
+    },
+    {
+      "operation": "normalise_dates",
+      "column": "payment_date",
+      "output_format": "%Y-%m-%d"
+    },
+    {
+      "operation": "fill_missing",
+      "column": "amount",
+      "value": "0"
+    },
+    {
+      "operation": "cast_number",
+      "column": "amount"
+    },
+    {
+      "operation": "dedupe",
+      "keys": [
+        "payment_id"
       ]
     }
+  ],
+  "expected_gold_output": {
+    "columns": [
+      "payment_id",
+      "customer",
+      "payment_date",
+      "amount",
+      "method"
+    ],
+    "rows": [
+      [
+        "P001",
+        "Arjun",
+        "2023-05-29",
+        "6783.74",
+        "Cash"
+      ],
+      [
+        "P002",
+        "Arjun",
+        "2023-09-12",
+        "993.26",
+        "UPI"
+      ],
+      [
+        "P003",
+        "Kabir",
+        "2023-06-24",
+        "7193.02",
+        "UPI"
+      ],
+      [
+        "P004",
+        "Meera",
+        "2023-02-25",
+        "3740.42",
+        "Cash"
+      ],
+      [
+        "P005",
+        "Arjun",
+        "2023-07-09",
+        "2431.86",
+        "Cash"
+      ],
+      [
+        "P006",
+        "Arjun",
+        "2023-02-17",
+        "6431.13",
+        "UPI"
+      ],
+      [
+        "P007",
+        "Ravi",
+        "2023-08-20",
+        "9698.58",
+        "Cash"
+      ],
+      [
+        "P008",
+        "Diya",
+        "2023-07-03",
+        "160.03",
+        "Cash"
+      ],
+      [
+        "P009",
+        "Isha",
+        "2023-07-04",
+        "8475.65",
+        "Card"
+      ],
+      [
+        "P010",
+        "Kabir",
+        "2023-03-08",
+        "9650.55",
+        "Card"
+      ],
+      [
+        "P011",
+        "Neel",
+        "2023-05-31",
+        "1427.71",
+        "Card"
+      ],
+      [
+        "P012",
+        "Ravi",
+        "2023-04-30",
+        "4417.67",
+        "UPI"
+      ],
+      [
+        "P013",
+        "Neel",
+        "2023-03-14",
+        "4576.55",
+        "UPI"
+      ],
+      [
+        "P014",
+        "Meera",
+        "2023-10-12",
+        "5336.57",
+        "UPI"
+      ],
+      [
+        "P015",
+        "Isha",
+        "2023-10-04",
+        "1076.9",
+        "Card"
+      ],
+      [
+        "P016",
+        "Meera",
+        "2023-10-04",
+        "170.71",
+        "Card"
+      ],
+      [
+        "P017",
+        "Diya",
+        "2023-01-17",
+        "5056.83",
+        "UPI"
+      ],
+      [
+        "P018",
+        "Kabir",
+        "2023-10-15",
+        "1801.55",
+        "UPI"
+      ],
+      [
+        "P019",
+        "Ravi",
+        "2023-11-02",
+        "8889.82",
+        "Cash"
+      ],
+      [
+        "P020",
+        "Diya",
+        "2023-05-24",
+        "8595.67",
+        "Cash"
+      ],
+      [
+        "P021",
+        "Asha",
+        "2023-07-04",
+        "6735.29",
+        "UPI"
+      ],
+      [
+        "P022",
+        "Ravi",
+        "2023-02-06",
+        "6894.64",
+        "Cash"
+      ],
+      [
+        "P023",
+        "Diya",
+        "2023-05-27",
+        "4976.58",
+        "UPI"
+      ],
+      [
+        "P024",
+        "Diya",
+        "2023-08-15",
+        "5030.22",
+        "Cash"
+      ],
+      [
+        "P025",
+        "Ravi",
+        "2023-08-07",
+        "3901.34",
+        "Cash"
+      ],
+      [
+        "P026",
+        "Ravi",
+        "2023-01-22",
+        "4750.95",
+        "UPI"
+      ],
+      [
+        "P027",
+        "Asha",
+        "2023-10-30",
+        "3323.8",
+        "Card"
+      ],
+      [
+        "P028",
+        "Neel",
+        "2023-07-09",
+        "1031.34",
+        "Card"
+      ],
+      [
+        "P029",
+        "Diya",
+        "2023-04-04",
+        "2158.6",
+        "Cash"
+      ],
+      [
+        "P030",
+        "Asha",
+        "2023-02-27",
+        "1774.04",
+        "Cash"
+      ],
+      [
+        "P031",
+        "Meera",
+        "2023-02-07",
+        "408.09",
+        "Card"
+      ],
+      [
+        "P032",
+        "Asha",
+        "2023-07-14",
+        "1975.68",
+        "UPI"
+      ],
+      [
+        "P033",
+        "Kabir",
+        "2023-02-09",
+        "6172.44",
+        "UPI"
+      ],
+      [
+        "P034",
+        "Asha",
+        "2023-06-19",
+        "1659.7",
+        "Card"
+      ],
+      [
+        "P035",
+        "Diya",
+        "2023-08-07",
+        "3747.95",
+        "UPI"
+      ],
+      [
+        "P036",
+        "Kabir",
+        "2023-04-01",
+        "9066.86",
+        "Cash"
+      ],
+      [
+        "P037",
+        "Isha",
+        "2023-10-07",
+        "8766.9",
+        "UPI"
+      ],
+      [
+        "P038",
+        "Diya",
+        "2023-07-03",
+        "3518.77",
+        "Cash"
+      ],
+      [
+        "P039",
+        "Neel",
+        "2023-03-28",
+        "3083.91",
+        "Cash"
+      ],
+      [
+        "P040",
+        "Arjun",
+        "2023-03-12",
+        "9013.52",
+        "Card"
+      ],
+      [
+        "P041",
+        "Ravi",
+        "2023-05-23",
+        "1142.77",
+        "UPI"
+      ],
+      [
+        "P042",
+        "Asha",
+        "2023-02-16",
+        "1216.16",
+        "Card"
+      ],
+      [
+        "P043",
+        "Neel",
+        "2023-09-18",
+        "2723.85",
+        "Card"
+      ],
+      [
+        "P044",
+        "Isha",
+        "2023-05-20",
+        "8814.71",
+        "Cash"
+      ],
+      [
+        "P045",
+        "Kabir",
+        "2023-11-02",
+        "2711.29",
+        "Card"
+      ],
+      [
+        "P046",
+        "Asha",
+        "2023-05-19",
+        "9795.61",
+        "UPI"
+      ],
+      [
+        "P047",
+        "Meera",
+        "2023-09-25",
+        "2634.02",
+        "Cash"
+      ],
+      [
+        "P048",
+        "Diya",
+        "2023-06-03",
+        "8120.73",
+        "Cash"
+      ],
+      [
+        "P049",
+        "Ravi",
+        "2023-06-06",
+        "8526.51",
+        "Cash"
+      ],
+      [
+        "P050",
+        "Kabir",
+        "2023-08-24",
+        "5189.58",
+        "Card"
+      ],
+      [
+        "P051",
+        "Asha",
+        "2023-10-18",
+        "5603.43",
+        "Card"
+      ],
+      [
+        "P052",
+        "Ravi",
+        "2023-09-23",
+        "1749.14",
+        "Cash"
+      ],
+      [
+        "P053",
+        "Kabir",
+        "2023-07-03",
+        "420.94",
+        "Cash"
+      ],
+      [
+        "P054",
+        "Neel",
+        "2023-04-21",
+        "3126.33",
+        "UPI"
+      ],
+      [
+        "P055",
+        "Ravi",
+        "2023-09-09",
+        "2367.36",
+        "Cash"
+      ],
+      [
+        "P056",
+        "Asha",
+        "2023-07-14",
+        "2147.2",
+        "Cash"
+      ],
+      [
+        "P057",
+        "Meera",
+        "2023-05-07",
+        "1225.07",
+        "UPI"
+      ],
+      [
+        "P058",
+        "Ravi",
+        "2023-08-26",
+        "2798.27",
+        "UPI"
+      ],
+      [
+        "P059",
+        "Kabir",
+        "2023-09-25",
+        "1893.26",
+        "Card"
+      ],
+      [
+        "P060",
+        "Asha",
+        "2023-07-30",
+        "1182.34",
+        "Cash"
+      ],
+      [
+        "P061",
+        "Diya",
+        "2023-07-16",
+        "0.0",
+        "Cash"
+      ]
+    ]
+  },
+  "post_checks": {
+    "key_columns": [
+      "payment_id"
+    ],
+    "date_columns": [
+      "payment_date"
+    ],
+    "required_columns": [
+      "payment_id",
+      "customer",
+      "payment_date",
+      "amount",
+      "method"
+    ]
   }
-  
+}

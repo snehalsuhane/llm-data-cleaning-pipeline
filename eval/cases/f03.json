@@ -1,110 +1,790 @@
 {
   "case_id": "f03",
-  "description": "Employee attendance dataset with various cleaning problems.",
+  "description": "Deterministic sensors dataset with documented injected cleaning faults.",
   "input_data": {
     "columns": [
-      "employee_id",
-      "employee_name",
-      "department",
-      "attendance_date",
-      "hours_worked"
+      "reading_id",
+      "sensor",
+      "reading_date",
+      "value",
+      "unit"
     ],
     "rows": [
-      ["1", " Alice", "HR", "2023-01-01", "8"],
-      ["2", "Bob ", "hr", "01/02/2023", "7.5"],
-      ["3", " Charlie ", "Human Resources", "02-03-2023", "9"],
-      ["4", "David", "HR", "03/04/2023", "8.5"],
-      ["5", " Eve", "human resources", "04/05/2023", "7"],
-      ["6", "Frank", "HR", "05/06/2023", "8"],
-      ["7", " Grace ", "hr", "06/07/2023", "9.5"],
-      ["8", "Hannah", "Human Resources", "07/08/2023", "8"],
-      ["9", " Ian", "HR", "08/09/2023", "7.5"],
-      ["10", "Judy", "human resources", "09/10/2023", "8"],
-      ["11", " Karl", "HR", "10/11/2023", "9"],
-      ["12", "", "hr", "11/12/2023", "8.5"],
-      ["", "", "", "", ""],
-      ["1", "Alice", "HR", "2023-01-01", "8"]
+      [
+        "R001",
+        "Sensor-8",
+        "14/08/2023",
+        "43.21",
+        "Celsius"
+      ],
+      [
+        "R002",
+        "Sensor-6",
+        "2023-06-17",
+        "4.53",
+        "Celsius"
+      ],
+      [
+        "R003",
+        "Sensor-1",
+        "17/09/2023",
+        "19.81",
+        "Fahrenheit"
+      ],
+      [
+        "R004",
+        "Sensor-5",
+        "2023-03-14",
+        "6.85",
+        "Celsius"
+      ],
+      [
+        "R005",
+        "Sensor-5",
+        "23/03/2023",
+        "26.25",
+        "Celsius"
+      ],
+      [
+        "R006",
+        "Sensor-2",
+        "2023-08-20",
+        "67.86",
+        "Celsius"
+      ],
+      [
+        "R007",
+        "Sensor-1",
+        "11/02/2023",
+        "29.21",
+        "Fahrenheit"
+      ],
+      [
+        "R008",
+        "Sensor-6",
+        "2023-05-21",
+        "53.43",
+        "Celsius"
+      ],
+      [
+        "R009",
+        "Sensor-2",
+        "2023-08-11",
+        "4.47",
+        "Fahrenheit"
+      ],
+      [
+        "R010",
+        "Sensor-7",
+        "2023-06-24",
+        "87.94",
+        "Fahrenheit"
+      ],
+      [
+        "R011",
+        "Sensor-8",
+        "2023-02-12",
+        "62.22",
+        "Celsius"
+      ],
+      [
+        "R012",
+        "Sensor-3",
+        "2023-07-11",
+        "3.76",
+        "Celsius"
+      ],
+      [
+        "R013",
+        "Sensor-7",
+        "2023-09-25",
+        "49.13",
+        "Celsius"
+      ],
+      [
+        "R014",
+        "Sensor-7",
+        "2023-08-13",
+        "63.26",
+        "Celsius"
+      ],
+      [
+        "R015",
+        "Sensor-8",
+        "2023-11-08",
+        "91.82",
+        "Celsius"
+      ],
+      [
+        "R016",
+        "Sensor-7",
+        "2023-10-26",
+        "11.13",
+        "Celsius"
+      ],
+      [
+        "R017",
+        "Sensor-5",
+        "2023-10-18",
+        "53.14",
+        "Fahrenheit"
+      ],
+      [
+        "R018",
+        "Sensor-3",
+        "2023-04-09",
+        "2.64",
+        "Fahrenheit"
+      ],
+      [
+        "R019",
+        "Sensor-7",
+        "2023-02-07",
+        "17.83",
+        "Celsius"
+      ],
+      [
+        "R020",
+        "Sensor-6",
+        "2023-11-03",
+        "46.6",
+        "Fahrenheit"
+      ],
+      [
+        "R021",
+        "Sensor-4",
+        "2023-08-25",
+        "54.96",
+        "Fahrenheit"
+      ],
+      [
+        "R022",
+        "Sensor-4",
+        "2023-05-17",
+        "81.9",
+        "Celsius"
+      ],
+      [
+        "R023",
+        "Sensor-1",
+        "2023-03-30",
+        "98.91",
+        "Fahrenheit"
+      ],
+      [
+        "R024",
+        "Sensor-2",
+        "2023-09-15",
+        "29.64",
+        "Celsius"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "R025",
+        "Sensor-2",
+        "2023-02-14",
+        "11.59",
+        "Celsius"
+      ],
+      [
+        "R026",
+        "Sensor-3",
+        "2023-08-01",
+        "14.55",
+        "Fahrenheit"
+      ],
+      [
+        "R027",
+        "Sensor-5",
+        "2023-07-31",
+        "63.61",
+        "Fahrenheit"
+      ],
+      [
+        "R028",
+        "Sensor-3",
+        "2023-07-25",
+        "87.1",
+        "Celsius"
+      ],
+      [
+        "R029",
+        "Sensor-6",
+        "2023-02-18",
+        "97.66",
+        "Fahrenheit"
+      ],
+      [
+        "R030",
+        "Sensor-6",
+        "2023-05-12",
+        "60.7",
+        "Fahrenheit"
+      ],
+      [
+        "R031",
+        "Sensor-4",
+        "2023-11-03",
+        "65.18",
+        "Celsius"
+      ],
+      [
+        "R032",
+        "Sensor-1",
+        "2023-08-12",
+        "77.52",
+        "Celsius"
+      ],
+      [
+        "R033",
+        "Sensor-4",
+        "2023-05-12",
+        "37.95",
+        "Celsius"
+      ],
+      [
+        "R034",
+        "Sensor-2",
+        "2023-02-07",
+        "61.67",
+        "Fahrenheit"
+      ],
+      [
+        "R035",
+        "Sensor-8",
+        "2023-06-23",
+        "87.22",
+        "Fahrenheit"
+      ],
+      [
+        "R036",
+        "Sensor-7",
+        "2023-02-09",
+        "76.84",
+        "Fahrenheit"
+      ],
+      [
+        "R037",
+        "Sensor-1",
+        "2023-10-29",
+        "64.12",
+        "Celsius"
+      ],
+      [
+        "R038",
+        "Sensor-1",
+        "2023-07-27",
+        "14.64",
+        "Fahrenheit"
+      ],
+      [
+        "R039",
+        "Sensor-2",
+        "2023-05-29",
+        "91.73",
+        "Celsius"
+      ],
+      [
+        "R040",
+        "Sensor-6",
+        "2023-07-31",
+        "37.07",
+        "Celsius"
+      ],
+      [
+        "R041",
+        "Sensor-6",
+        "2023-08-09",
+        "22.91",
+        "Celsius"
+      ],
+      [
+        "R042",
+        "Sensor-2",
+        "2023-08-10",
+        "88.93",
+        "Celsius"
+      ],
+      [
+        "R043",
+        "Sensor-2",
+        "2023-05-17",
+        "2.82",
+        "Celsius"
+      ],
+      [
+        "R044",
+        "Sensor-5",
+        "2023-06-21",
+        "91.77",
+        "Celsius"
+      ],
+      [
+        "R045",
+        "Sensor-6",
+        "2023-10-29",
+        "66.44",
+        "Fahrenheit"
+      ],
+      [
+        "R046",
+        "Sensor-4",
+        "2023-07-27",
+        "4.19",
+        "Celsius"
+      ],
+      [
+        "R047",
+        "Sensor-2",
+        "2023-03-16",
+        "",
+        "Celsius"
+      ],
+      [
+        "R003",
+        "Sensor-1",
+        "17/09/2023",
+        "19.81",
+        "Fahrenheit"
+      ]
     ]
   },
   "expected_faults": [
-    {"row": 0, "column": "employee_name", "issue": "leading space"},
-    {"row": 1, "column": "employee_name", "issue": "trailing space"},
-    {"row": 2, "column": "employee_name", "issue": "leading and trailing spaces"},
-    {"row": 3, "column": "department", "issue": "inconsistent department value"},
-    {"row": 4, "column": "employee_name", "issue": "leading space"},
-    {"row": 4, "column": "department", "issue": "case inconsistency"},
-    {"row": 5, "column": "department", "issue": "inconsistent department value"},
-    {"row": 6, "column": "employee_name", "issue": "leading and trailing spaces"},
-    {"row": 6, "column": "department", "issue": "case inconsistency"},
-    {"row": 7, "column": "department", "issue": "inconsistent department value"},
-    {"row": 8, "column": "employee_name", "issue": "leading space"},
-    {"row": 9, "column": "department", "issue": "case inconsistency"},
-    {"row": 10, "column": "employee_name", "issue": "leading space"},
-    {"row": 11, "column": "employee_name", "issue": "missing value"},
-    {"row": 11, "column": "department", "issue": "case inconsistency"},
-    {"row": 12, "column": "*", "issue": "empty row"},
-    {"row": 13, "column": "*", "issue": "duplicate row"}
+    {
+      "row": 0,
+      "column": "reading_date",
+      "issue": "mixed date format"
+    },
+    {
+      "row": 2,
+      "column": "reading_date",
+      "issue": "mixed date format"
+    },
+    {
+      "row": 4,
+      "column": "reading_date",
+      "issue": "mixed date format"
+    },
+    {
+      "row": 6,
+      "column": "reading_date",
+      "issue": "mixed date format"
+    },
+    {
+      "row": 0,
+      "column": "value",
+      "issue": "number contains thousands/decimal formatting"
+    },
+    {
+      "row": 2,
+      "column": "value",
+      "issue": "number contains thousands/decimal formatting"
+    },
+    {
+      "row": 4,
+      "column": "value",
+      "issue": "number contains thousands/decimal formatting"
+    },
+    {
+      "row": 47,
+      "column": "value",
+      "issue": "missing numeric value; gold replacement is 0"
+    },
+    {
+      "row": 48,
+      "column": "*",
+      "issue": "duplicate row"
+    },
+    {
+      "row": 24,
+      "column": "*",
+      "issue": "completely blank row"
+    }
   ],
   "reference_cleaning_plan": [
-    {
-      "operation": "trim",
-      "columns": ["employee_name"]
-    },
-    {
-      "operation": "lowercase",
-      "columns": ["department"]
-    },
-    {
-      "operation": "map_values",
-      "column": "department",
-      "mapping": {
-        "hr": "Human Resources",
-        "human resources": "Human Resources"
-      }
-    },
-    {
-      "operation": "fill_missing",
-      "column": "employee_name",
-      "value": "Unknown"
-    },
-    {
-      "operation": "normalise_dates",
-      "column": "attendance_date",
-      "output_format": "%Y-%m-%d"
-    },
-    {
-      "operation": "cast_number",
-      "column": "hours_worked"
-    },
     {
       "operation": "drop_empty_rows"
     },
     {
+      "operation": "normalise_dates",
+      "column": "reading_date",
+      "output_format": "%Y-%m-%d"
+    },
+    {
+      "operation": "fill_missing",
+      "column": "value",
+      "value": "0"
+    },
+    {
+      "operation": "cast_number",
+      "column": "value"
+    },
+    {
       "operation": "dedupe",
-      "keys": ["employee_id", "attendance_date"]
+      "keys": [
+        "reading_id"
+      ]
     }
   ],
   "expected_gold_output": {
     "columns": [
-      "employee_id",
-      "employee_name",
-      "department",
-      "attendance_date",
-      "hours_worked"
+      "reading_id",
+      "sensor",
+      "reading_date",
+      "value",
+      "unit"
     ],
     "rows": [
-      ["1", "Alice", "Human Resources", "2023-01-01", 8],
-      ["2", "Bob", "Human Resources", "2023-02-01", 7.5],
-      ["3", "Charlie", "Human Resources", "2023-03-02", 9],
-      ["4", "David", "Human Resources", "2023-04-03", 8.5],
-      ["5", "Eve", "Human Resources", "2023-05-04", 7],
-      ["6", "Frank", "Human Resources", "2023-06-05", 8],
-      ["7", "Grace", "Human Resources", "2023-07-06", 9.5],
-      ["8", "Hannah", "Human Resources", "2023-08-07", 8],
-      ["9", "Ian", "Human Resources", "2023-09-08", 7.5],
-      ["10", "Judy", "Human Resources", "2023-10-09", 8],
-      ["11", "Karl", "Human Resources", "2023-11-10", 9],
-      ["12", "Unknown", "Human Resources", "2023-12-11", 8.5]
+      [
+        "R001",
+        "Sensor-8",
+        "2023-08-14",
+        "43.21",
+        "Celsius"
+      ],
+      [
+        "R002",
+        "Sensor-6",
+        "2023-06-17",
+        "4.53",
+        "Celsius"
+      ],
+      [
+        "R003",
+        "Sensor-1",
+        "2023-09-17",
+        "19.81",
+        "Fahrenheit"
+      ],
+      [
+        "R004",
+        "Sensor-5",
+        "2023-03-14",
+        "6.85",
+        "Celsius"
+      ],
+      [
+        "R005",
+        "Sensor-5",
+        "2023-03-23",
+        "26.25",
+        "Celsius"
+      ],
+      [
+        "R006",
+        "Sensor-2",
+        "2023-08-20",
+        "67.86",
+        "Celsius"
+      ],
+      [
+        "R007",
+        "Sensor-1",
+        "2023-02-11",
+        "29.21",
+        "Fahrenheit"
+      ],
+      [
+        "R008",
+        "Sensor-6",
+        "2023-05-21",
+        "53.43",
+        "Celsius"
+      ],
+      [
+        "R009",
+        "Sensor-2",
+        "2023-08-11",
+        "4.47",
+        "Fahrenheit"
+      ],
+      [
+        "R010",
+        "Sensor-7",
+        "2023-06-24",
+        "87.94",
+        "Fahrenheit"
+      ],
+      [
+        "R011",
+        "Sensor-8",
+        "2023-02-12",
+        "62.22",
+        "Celsius"
+      ],
+      [
+        "R012",
+        "Sensor-3",
+        "2023-07-11",
+        "3.76",
+        "Celsius"
+      ],
+      [
+        "R013",
+        "Sensor-7",
+        "2023-09-25",
+        "49.13",
+        "Celsius"
+      ],
+      [
+        "R014",
+        "Sensor-7",
+        "2023-08-13",
+        "63.26",
+        "Celsius"
+      ],
+      [
+        "R015",
+        "Sensor-8",
+        "2023-11-08",
+        "91.82",
+        "Celsius"
+      ],
+      [
+        "R016",
+        "Sensor-7",
+        "2023-10-26",
+        "11.13",
+        "Celsius"
+      ],
+      [
+        "R017",
+        "Sensor-5",
+        "2023-10-18",
+        "53.14",
+        "Fahrenheit"
+      ],
+      [
+        "R018",
+        "Sensor-3",
+        "2023-04-09",
+        "2.64",
+        "Fahrenheit"
+      ],
+      [
+        "R019",
+        "Sensor-7",
+        "2023-02-07",
+        "17.83",
+        "Celsius"
+      ],
+      [
+        "R020",
+        "Sensor-6",
+        "2023-11-03",
+        "46.6",
+        "Fahrenheit"
+      ],
+      [
+        "R021",
+        "Sensor-4",
+        "2023-08-25",
+        "54.96",
+        "Fahrenheit"
+      ],
+      [
+        "R022",
+        "Sensor-4",
+        "2023-05-17",
+        "81.9",
+        "Celsius"
+      ],
+      [
+        "R023",
+        "Sensor-1",
+        "2023-03-30",
+        "98.91",
+        "Fahrenheit"
+      ],
+      [
+        "R024",
+        "Sensor-2",
+        "2023-09-15",
+        "29.64",
+        "Celsius"
+      ],
+      [
+        "R025",
+        "Sensor-2",
+        "2023-02-14",
+        "11.59",
+        "Celsius"
+      ],
+      [
+        "R026",
+        "Sensor-3",
+        "2023-08-01",
+        "14.55",
+        "Fahrenheit"
+      ],
+      [
+        "R027",
+        "Sensor-5",
+        "2023-07-31",
+        "63.61",
+        "Fahrenheit"
+      ],
+      [
+        "R028",
+        "Sensor-3",
+        "2023-07-25",
+        "87.1",
+        "Celsius"
+      ],
+      [
+        "R029",
+        "Sensor-6",
+        "2023-02-18",
+        "97.66",
+        "Fahrenheit"
+      ],
+      [
+        "R030",
+        "Sensor-6",
+        "2023-05-12",
+        "60.7",
+        "Fahrenheit"
+      ],
+      [
+        "R031",
+        "Sensor-4",
+        "2023-11-03",
+        "65.18",
+        "Celsius"
+      ],
+      [
+        "R032",
+        "Sensor-1",
+        "2023-08-12",
+        "77.52",
+        "Celsius"
+      ],
+      [
+        "R033",
+        "Sensor-4",
+        "2023-05-12",
+        "37.95",
+        "Celsius"
+      ],
+      [
+        "R034",
+        "Sensor-2",
+        "2023-02-07",
+        "61.67",
+        "Fahrenheit"
+      ],
+      [
+        "R035",
+        "Sensor-8",
+        "2023-06-23",
+        "87.22",
+        "Fahrenheit"
+      ],
+      [
+        "R036",
+        "Sensor-7",
+        "2023-02-09",
+        "76.84",
+        "Fahrenheit"
+      ],
+      [
+        "R037",
+        "Sensor-1",
+        "2023-10-29",
+        "64.12",
+        "Celsius"
+      ],
+      [
+        "R038",
+        "Sensor-1",
+        "2023-07-27",
+        "14.64",
+        "Fahrenheit"
+      ],
+      [
+        "R039",
+        "Sensor-2",
+        "2023-05-29",
+        "91.73",
+        "Celsius"
+      ],
+      [
+        "R040",
+        "Sensor-6",
+        "2023-07-31",
+        "37.07",
+        "Celsius"
+      ],
+      [
+        "R041",
+        "Sensor-6",
+        "2023-08-09",
+        "22.91",
+        "Celsius"
+      ],
+      [
+        "R042",
+        "Sensor-2",
+        "2023-08-10",
+        "88.93",
+        "Celsius"
+      ],
+      [
+        "R043",
+        "Sensor-2",
+        "2023-05-17",
+        "2.82",
+        "Celsius"
+      ],
+      [
+        "R044",
+        "Sensor-5",
+        "2023-06-21",
+        "91.77",
+        "Celsius"
+      ],
+      [
+        "R045",
+        "Sensor-6",
+        "2023-10-29",
+        "66.44",
+        "Fahrenheit"
+      ],
+      [
+        "R046",
+        "Sensor-4",
+        "2023-07-27",
+        "4.19",
+        "Celsius"
+      ],
+      [
+        "R047",
+        "Sensor-2",
+        "2023-03-16",
+        "0.0",
+        "Celsius"
+      ]
+    ]
+  },
+  "post_checks": {
+    "key_columns": [
+      "reading_id"
+    ],
+    "date_columns": [
+      "reading_date"
+    ],
+    "required_columns": [
+      "reading_id",
+      "sensor",
+      "reading_date",
+      "value",
+      "unit"
     ]
   }
 }

@@ -1,306 +1,128 @@
 {
   "case_id": "f01",
-  "description": "Students dataset with deterministic whitespace, casing, date, number, missing-value and duplicate faults.",
+  "description": "Deterministic students dataset with documented injected cleaning faults.",
   "input_data": {
     "columns": [
-      "record_id",
+      "student_id",
       "name",
-      "category",
-      "event_date",
-      "amount",
-      "status"
+      "gender",
+      "department",
+      "joined"
     ],
     "rows": [
       [
-        "STU001",
-        " Student 01",
-        "Computer Science",
-        "13/01/2025",
-        "1200.5",
-        "Active"
-      ],
-      [
-        "STU002",
-        "Student 02",
-        "mathematics",
-        "14/01/2025",
-        "1217.75",
-        "Inactive"
-      ],
-      [
-        "STU003",
-        "Student 03",
+        "S001",
+        "  Meera  ",
+        "Female",
         "Physics",
-        "15-01-2025",
-        "1235",
-        "Active"
+        "08/06/2023"
       ],
       [
-        "STU004",
-        "Student 04",
-        "Biology",
-        "16/01/2025",
-        "1,252.25",
-        "Inactive"
-      ],
-      [
-        "STU005",
-        " Student 05",
-        "Computer Science",
-        "17/01/2025",
-        "1269.5",
-        "Active"
-      ],
-      [
-        "STU006",
-        "Student 06",
-        "mathematics",
-        "18/01/2025",
-        "1286.75",
-        "Inactive"
-      ],
-      [
-        "STU007",
-        "Student 07",
-        "Physics",
-        "19/01/2025",
-        "1304",
-        "ACTIVE"
-      ],
-      [
-        "STU008",
-        "Student 08",
-        "Biology",
-        "20-01-2025",
-        "1321.25",
-        "Inactive"
-      ],
-      [
-        "STU009",
-        "Student 09",
-        "Computer Science",
-        "21/01/2025",
-        "1,338.50",
-        "Active"
-      ],
-      [
-        "STU010",
-        " Student 10 ",
+        "S002",
+        "Neel",
+        "FEMALE",
         "Mathematics",
-        "22/01/2025",
-        "1355.75",
-        "Inactive"
+        "2023-03-03"
       ],
       [
-        "STU011",
-        "Student 11",
-        "Physics",
-        "23/01/2025",
-        "",
-        "Active"
-      ],
-      [
-        "STU012",
-        "Student 12",
-        "Biology",
-        "24/01/2025",
-        "1390.25",
-        "Inactive"
-      ],
-      [
-        "STU013",
-        "Student 13",
-        "computer science",
-        "25/01/2025",
-        "1407.5",
-        "Active"
-      ],
-      [
-        "STU014",
-        "Student 14",
+        "S003",
+        "  Diya  ",
+        "Female",
         "Mathematics",
-        "26/01/2025",
-        "1424.75",
-        "Inactive"
+        "22/01/2023"
       ],
       [
-        "STU015",
-        "Student 15",
-        "Physics",
-        "27-01-2025",
-        "1442",
-        "Active"
-      ],
-      [
-        "STU016",
-        "Student 16",
-        "Biology",
-        "28/01/2025",
-        "1459.25",
-        "INACTIVE"
-      ],
-      [
-        "STU017",
-        "Student 17",
+        "S004",
+        "Diya",
+        "Female",
         "Computer Science",
-        "13/02/2025",
-        "1,476.50",
-        "Active"
+        "2023-10-20"
       ],
       [
-        "STU018",
-        " Student 18",
-        "Mathematics",
-        "14/02/2025",
-        "1493.75",
-        "Inactive"
-      ],
-      [
-        "STU019",
-        "Student 19",
+        "S005",
+        "  Ravi  ",
+        "MALE",
         "Physics",
-        "15/02/2025",
-        "1511",
-        "Active"
+        "11/02/2023"
       ],
       [
-        "STU020",
-        "Student 20",
-        "Biology",
-        "16/02/2025",
-        "1528.25",
-        "Inactive"
-      ],
-      [
-        "STU021",
-        "Student 21",
-        "computer science",
-        "17/02/2025",
-        "1545.5",
-        "Active"
-      ],
-      [
-        "STU022",
-        "Student 22",
+        "S006",
+        "Ravi",
+        "Male",
         "Mathematics",
-        "18/02/2025",
-        "1562.75",
-        "Inactive"
+        "2023-04-01"
       ],
       [
-        "STU023",
-        "Student 23",
+        "S007",
+        "  Meera  ",
+        "Female",
+        "Mathematics",
+        "23/09/2023"
+      ],
+      [
+        "S008",
+        "Isha",
+        "MALE",
         "Physics",
-        "19/02/2025",
-        "1580",
-        "Active"
+        "2023-09-29"
       ],
       [
-        "STU024",
-        "Student 24",
-        "Biology",
-        "20/02/2025",
-        "1597.25",
-        "Inactive"
-      ],
-      [
-        "STU025",
-        "Student 25",
+        "S009",
+        "Asha",
+        "Male",
         "Computer Science",
-        "21/02/2025",
-        "1614.5",
-        "Active"
+        "2023-02-14"
       ],
       [
-        "STU026",
-        "Student 26",
-        "Mathematics",
-        "22-02-2025",
-        "1631.75",
-        "Inactive"
-      ],
-      [
-        "STU027",
-        "Student 27",
+        "S010",
+        "Meera",
+        "Female",
         "Physics",
-        "23/02/2025",
-        "1649",
-        "Active"
+        "2023-02-13"
       ],
       [
-        "STU028",
-        "Student 28",
-        "Biology",
-        "24/02/2025",
-        "1,666.25",
-        "Inactive"
-      ],
-      [
-        "STU029",
-        "Student 29",
+        "S011",
+        "Ravi",
+        "Male",
         "Computer Science",
-        "25/02/2025",
-        "1683.5",
-        "Active"
+        "2023-02-21"
       ],
       [
-        "STU030",
-        "Student 30",
+        "S012",
+        "Arjun",
+        "Female",
         "Mathematics",
-        "26/02/2025",
-        "1700.75",
-        "Inactive"
+        "2023-09-04"
       ],
       [
-        "STU031",
-        "Student 31",
-        "Physics",
-        "27/02/2025",
-        "1718",
-        "Active"
-      ],
-      [
-        "STU032",
-        "Student 32",
-        "Biology",
-        "28/02/2025",
-        "1735.25",
-        "Inactive"
-      ],
-      [
-        "STU033",
-        "Student 33",
+        "S013",
+        "Meera",
+        "Male",
         "Computer Science",
-        "13/03/2025",
-        "1752.5",
-        "Active"
+        "2023-08-25"
       ],
       [
-        "STU034",
-        "Student 34",
-        "Mathematics",
-        "14/03/2025",
-        "1769.75",
-        "Inactive"
-      ],
-      [
-        "STU035",
-        "Student 35",
+        "S014",
+        "Asha",
+        "Female",
         "Physics",
-        "15/03/2025",
-        "1787",
-        "Active"
+        "2023-06-25"
       ],
       [
-        "STU036",
-        "Student 36",
-        "Biology",
-        "16/03/2025",
-        "1804.25",
-        "Inactive"
+        "S015",
+        "Ravi",
+        "Male",
+        "Physics",
+        "2023-04-18"
       ],
       [
-        "",
+        "S016",
+        "Arjun",
+        "Female",
+        "Computer Science",
+        "2023-09-23"
+      ],
+      [
         "",
         "",
         "",
@@ -308,12 +130,123 @@
         ""
       ],
       [
-        "STU001",
-        " Student 01",
+        "S017",
+        "Diya",
+        "Male",
+        "Physics",
+        "2023-09-12"
+      ],
+      [
+        "S018",
+        "Ravi",
+        "Male",
+        "Mathematics",
+        "2023-03-19"
+      ],
+      [
+        "S019",
+        "Ravi",
+        "Female",
+        "Physics",
+        "2023-06-19"
+      ],
+      [
+        "S020",
+        "Meera",
+        "Male",
         "Computer Science",
-        "13/01/2025",
-        "1200.5",
-        "Active"
+        "2023-02-01"
+      ],
+      [
+        "S021",
+        "Meera",
+        "Male",
+        "Physics",
+        "2023-03-17"
+      ],
+      [
+        "S022",
+        "Neel",
+        "Female",
+        "Mathematics",
+        "2023-03-14"
+      ],
+      [
+        "S023",
+        "Arjun",
+        "Female",
+        "Computer Science",
+        "2023-09-03"
+      ],
+      [
+        "S024",
+        "Ravi",
+        "Male",
+        "Mathematics",
+        "2023-01-30"
+      ],
+      [
+        "S025",
+        "Kabir",
+        "Female",
+        "Physics",
+        "2023-08-08"
+      ],
+      [
+        "S026",
+        "Arjun",
+        "Female",
+        "Physics",
+        "2023-08-10"
+      ],
+      [
+        "S027",
+        "Meera",
+        "Male",
+        "Computer Science",
+        "2023-02-08"
+      ],
+      [
+        "S028",
+        "Kabir",
+        "Female",
+        "Computer Science",
+        "2023-02-08"
+      ],
+      [
+        "S029",
+        "Kabir",
+        "Male",
+        "Physics",
+        "2023-07-08"
+      ],
+      [
+        "S030",
+        "Kabir",
+        "Male",
+        "Physics",
+        "2023-07-31"
+      ],
+      [
+        "S031",
+        "Asha",
+        "Male",
+        "Computer Science",
+        "2023-09-26"
+      ],
+      [
+        "S032",
+        "Ravi",
+        "Female",
+        "Physics",
+        "2023-01-25"
+      ],
+      [
+        "S003",
+        "  Diya  ",
+        "Female",
+        "Mathematics",
+        "22/01/2023"
       ]
     ]
   },
@@ -324,133 +257,87 @@
       "issue": "leading/trailing whitespace"
     },
     {
+      "row": 2,
+      "column": "name",
+      "issue": "leading/trailing whitespace"
+    },
+    {
       "row": 4,
       "column": "name",
       "issue": "leading/trailing whitespace"
     },
     {
-      "row": 9,
-      "column": "name",
-      "issue": "leading/trailing whitespace"
-    },
-    {
-      "row": 17,
+      "row": 6,
       "column": "name",
       "issue": "leading/trailing whitespace"
     },
     {
       "row": 1,
-      "column": "category",
-      "issue": "inconsistent capitalization"
+      "column": "gender",
+      "issue": "inconsistent categorical casing"
     },
     {
-      "row": 5,
-      "column": "category",
-      "issue": "inconsistent capitalization"
-    },
-    {
-      "row": 12,
-      "column": "category",
-      "issue": "inconsistent capitalization"
-    },
-    {
-      "row": 20,
-      "column": "category",
-      "issue": "inconsistent capitalization"
-    },
-    {
-      "row": 2,
-      "column": "event_date",
-      "issue": "mixed date format (DD-MM-YYYY)"
+      "row": 4,
+      "column": "gender",
+      "issue": "inconsistent categorical casing"
     },
     {
       "row": 7,
-      "column": "event_date",
-      "issue": "mixed date format (DD-MM-YYYY)"
+      "column": "gender",
+      "issue": "inconsistent categorical casing"
     },
     {
-      "row": 14,
-      "column": "event_date",
-      "issue": "mixed date format (DD-MM-YYYY)"
+      "row": 0,
+      "column": "joined",
+      "issue": "mixed date format"
     },
     {
-      "row": 25,
-      "column": "event_date",
-      "issue": "mixed date format (DD-MM-YYYY)"
+      "row": 2,
+      "column": "joined",
+      "issue": "mixed date format"
     },
     {
-      "row": 3,
-      "column": "amount",
-      "issue": "thousands separator in numeric value"
-    },
-    {
-      "row": 8,
-      "column": "amount",
-      "issue": "thousands separator in numeric value"
-    },
-    {
-      "row": 16,
-      "column": "amount",
-      "issue": "thousands separator in numeric value"
-    },
-    {
-      "row": 27,
-      "column": "amount",
-      "issue": "thousands separator in numeric value"
+      "row": 4,
+      "column": "joined",
+      "issue": "mixed date format"
     },
     {
       "row": 6,
-      "column": "status",
-      "issue": "inconsistent capitalization"
+      "column": "joined",
+      "issue": "mixed date format"
     },
     {
-      "row": 15,
-      "column": "status",
-      "issue": "inconsistent capitalization"
-    },
-    {
-      "row": 10,
-      "column": "amount",
-      "issue": "missing value"
-    },
-    {
-      "row": 36,
+      "row": 33,
       "column": "*",
-      "issue": "empty row"
+      "issue": "duplicate row"
     },
     {
-      "row": 37,
+      "row": 16,
       "column": "*",
-      "issue": "duplicate record"
+      "issue": "completely blank row"
     }
   ],
   "reference_cleaning_plan": [
     {
       "operation": "trim",
       "columns": [
-        "name",
-        "category",
-        "status"
+        "name"
+      ]
+    },
+    {
+      "operation": "lowercase",
+      "columns": [
+        "gender"
       ]
     },
     {
       "operation": "map_values",
-      "column": "category",
+      "column": "gender",
       "mapping": {
-        "computer science": "Computer Science",
-        "mathematics": "Mathematics",
-        "physics": "Physics",
-        "biology": "Biology"
-      }
-    },
-    {
-      "operation": "map_values",
-      "column": "status",
-      "mapping": {
-        "ACTIVE": "Active",
-        "INACTIVE": "Inactive",
-        "active": "Active",
-        "inactive": "Inactive"
+        "male": "Male",
+        "female": "Female",
+        "m": "Male",
+        "f": "Female"
       }
     },
     {
@@ -458,339 +345,264 @@
     },
     {
       "operation": "normalise_dates",
-      "column": "event_date",
+      "column": "joined",
       "output_format": "%Y-%m-%d"
-    },
-    {
-      "operation": "fill_missing",
-      "column": "amount",
-      "value": "0"
-    },
-    {
-      "operation": "cast_number",
-      "column": "amount"
     },
     {
       "operation": "dedupe",
       "keys": [
-        "record_id"
+        "student_id"
       ]
     }
   ],
   "expected_gold_output": {
     "columns": [
-      "record_id",
+      "student_id",
       "name",
-      "category",
-      "event_date",
-      "amount",
-      "status"
+      "gender",
+      "department",
+      "joined"
     ],
     "rows": [
       [
-        "STU001",
-        "Student 01",
-        "Computer Science",
-        "2025-01-13",
-        "1200.5",
-        "Active"
-      ],
-      [
-        "STU002",
-        "Student 02",
-        "Mathematics",
-        "2025-01-14",
-        "1217.75",
-        "Inactive"
-      ],
-      [
-        "STU003",
-        "Student 03",
+        "S001",
+        "Meera",
+        "Female",
         "Physics",
-        "2025-01-15",
-        "1235",
-        "Active"
+        "2023-06-08"
       ],
       [
-        "STU004",
-        "Student 04",
-        "Biology",
-        "2025-01-16",
-        "1252.25",
-        "Inactive"
-      ],
-      [
-        "STU005",
-        "Student 05",
-        "Computer Science",
-        "2025-01-17",
-        "1269.5",
-        "Active"
-      ],
-      [
-        "STU006",
-        "Student 06",
+        "S002",
+        "Neel",
+        "Female",
         "Mathematics",
-        "2025-01-18",
-        "1286.75",
-        "Inactive"
+        "2023-03-03"
       ],
       [
-        "STU007",
-        "Student 07",
-        "Physics",
-        "2025-01-19",
-        "1304",
-        "Active"
-      ],
-      [
-        "STU008",
-        "Student 08",
-        "Biology",
-        "2025-01-20",
-        "1321.25",
-        "Inactive"
-      ],
-      [
-        "STU009",
-        "Student 09",
-        "Computer Science",
-        "2025-01-21",
-        "1338.5",
-        "Active"
-      ],
-      [
-        "STU010",
-        "Student 10",
+        "S003",
+        "Diya",
+        "Female",
         "Mathematics",
-        "2025-01-22",
-        "1355.75",
-        "Inactive"
+        "2023-01-22"
       ],
       [
-        "STU011",
-        "Student 11",
-        "Physics",
-        "2025-01-23",
-        "0",
-        "Active"
-      ],
-      [
-        "STU012",
-        "Student 12",
-        "Biology",
-        "2025-01-24",
-        "1390.25",
-        "Inactive"
-      ],
-      [
-        "STU013",
-        "Student 13",
+        "S004",
+        "Diya",
+        "Female",
         "Computer Science",
-        "2025-01-25",
-        "1407.5",
-        "Active"
+        "2023-10-20"
       ],
       [
-        "STU014",
-        "Student 14",
-        "Mathematics",
-        "2025-01-26",
-        "1424.75",
-        "Inactive"
-      ],
-      [
-        "STU015",
-        "Student 15",
+        "S005",
+        "Ravi",
+        "Male",
         "Physics",
-        "2025-01-27",
-        "1442",
-        "Active"
+        "2023-02-11"
       ],
       [
-        "STU016",
-        "Student 16",
-        "Biology",
-        "2025-01-28",
-        "1459.25",
-        "Inactive"
+        "S006",
+        "Ravi",
+        "Male",
+        "Mathematics",
+        "2023-04-01"
       ],
       [
-        "STU017",
-        "Student 17",
+        "S007",
+        "Meera",
+        "Female",
+        "Mathematics",
+        "2023-09-23"
+      ],
+      [
+        "S008",
+        "Isha",
+        "Male",
+        "Physics",
+        "2023-09-29"
+      ],
+      [
+        "S009",
+        "Asha",
+        "Male",
         "Computer Science",
-        "2025-02-13",
-        "1476.5",
-        "Active"
+        "2023-02-14"
       ],
       [
-        "STU018",
-        "Student 18",
-        "Mathematics",
-        "2025-02-14",
-        "1493.75",
-        "Inactive"
-      ],
-      [
-        "STU019",
-        "Student 19",
+        "S010",
+        "Meera",
+        "Female",
         "Physics",
-        "2025-02-15",
-        "1511",
-        "Active"
+        "2023-02-13"
       ],
       [
-        "STU020",
-        "Student 20",
-        "Biology",
-        "2025-02-16",
-        "1528.25",
-        "Inactive"
-      ],
-      [
-        "STU021",
-        "Student 21",
+        "S011",
+        "Ravi",
+        "Male",
         "Computer Science",
-        "2025-02-17",
-        "1545.5",
-        "Active"
+        "2023-02-21"
       ],
       [
-        "STU022",
-        "Student 22",
+        "S012",
+        "Arjun",
+        "Female",
         "Mathematics",
-        "2025-02-18",
-        "1562.75",
-        "Inactive"
+        "2023-09-04"
       ],
       [
-        "STU023",
-        "Student 23",
-        "Physics",
-        "2025-02-19",
-        "1580",
-        "Active"
-      ],
-      [
-        "STU024",
-        "Student 24",
-        "Biology",
-        "2025-02-20",
-        "1597.25",
-        "Inactive"
-      ],
-      [
-        "STU025",
-        "Student 25",
+        "S013",
+        "Meera",
+        "Male",
         "Computer Science",
-        "2025-02-21",
-        "1614.5",
-        "Active"
+        "2023-08-25"
       ],
       [
-        "STU026",
-        "Student 26",
-        "Mathematics",
-        "2025-02-22",
-        "1631.75",
-        "Inactive"
-      ],
-      [
-        "STU027",
-        "Student 27",
+        "S014",
+        "Asha",
+        "Female",
         "Physics",
-        "2025-02-23",
-        "1649",
-        "Active"
+        "2023-06-25"
       ],
       [
-        "STU028",
-        "Student 28",
-        "Biology",
-        "2025-02-24",
-        "1666.25",
-        "Inactive"
+        "S015",
+        "Ravi",
+        "Male",
+        "Physics",
+        "2023-04-18"
       ],
       [
-        "STU029",
-        "Student 29",
+        "S016",
+        "Arjun",
+        "Female",
         "Computer Science",
-        "2025-02-25",
-        "1683.5",
-        "Active"
+        "2023-09-23"
       ],
       [
-        "STU030",
-        "Student 30",
-        "Mathematics",
-        "2025-02-26",
-        "1700.75",
-        "Inactive"
-      ],
-      [
-        "STU031",
-        "Student 31",
+        "S017",
+        "Diya",
+        "Male",
         "Physics",
-        "2025-02-27",
-        "1718",
-        "Active"
+        "2023-09-12"
       ],
       [
-        "STU032",
-        "Student 32",
-        "Biology",
-        "2025-02-28",
-        "1735.25",
-        "Inactive"
+        "S018",
+        "Ravi",
+        "Male",
+        "Mathematics",
+        "2023-03-19"
       ],
       [
-        "STU033",
-        "Student 33",
+        "S019",
+        "Ravi",
+        "Female",
+        "Physics",
+        "2023-06-19"
+      ],
+      [
+        "S020",
+        "Meera",
+        "Male",
         "Computer Science",
-        "2025-03-13",
-        "1752.5",
-        "Active"
+        "2023-02-01"
       ],
       [
-        "STU034",
-        "Student 34",
-        "Mathematics",
-        "2025-03-14",
-        "1769.75",
-        "Inactive"
-      ],
-      [
-        "STU035",
-        "Student 35",
+        "S021",
+        "Meera",
+        "Male",
         "Physics",
-        "2025-03-15",
-        "1787",
-        "Active"
+        "2023-03-17"
       ],
       [
-        "STU036",
-        "Student 36",
-        "Biology",
-        "2025-03-16",
-        "1804.25",
-        "Inactive"
+        "S022",
+        "Neel",
+        "Female",
+        "Mathematics",
+        "2023-03-14"
+      ],
+      [
+        "S023",
+        "Arjun",
+        "Female",
+        "Computer Science",
+        "2023-09-03"
+      ],
+      [
+        "S024",
+        "Ravi",
+        "Male",
+        "Mathematics",
+        "2023-01-30"
+      ],
+      [
+        "S025",
+        "Kabir",
+        "Female",
+        "Physics",
+        "2023-08-08"
+      ],
+      [
+        "S026",
+        "Arjun",
+        "Female",
+        "Physics",
+        "2023-08-10"
+      ],
+      [
+        "S027",
+        "Meera",
+        "Male",
+        "Computer Science",
+        "2023-02-08"
+      ],
+      [
+        "S028",
+        "Kabir",
+        "Female",
+        "Computer Science",
+        "2023-02-08"
+      ],
+      [
+        "S029",
+        "Kabir",
+        "Male",
+        "Physics",
+        "2023-07-08"
+      ],
+      [
+        "S030",
+        "Kabir",
+        "Male",
+        "Physics",
+        "2023-07-31"
+      ],
+      [
+        "S031",
+        "Asha",
+        "Male",
+        "Computer Science",
+        "2023-09-26"
+      ],
+      [
+        "S032",
+        "Ravi",
+        "Female",
+        "Physics",
+        "2023-01-25"
       ]
     ]
   },
   "post_checks": {
     "key_columns": [
-      "record_id"
+      "student_id"
     ],
     "date_columns": [
-      "event_date"
+      "joined"
     ],
     "required_columns": [
-      "record_id",
+      "student_id",
       "name",
-      "category",
-      "event_date",
-      "amount",
-      "status"
+      "gender",
+      "department",
+      "joined"
     ]
   }
 }

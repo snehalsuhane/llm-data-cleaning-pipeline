@@ -1,842 +1,680 @@
 {
-    "case_id": "f12",
-    "description": "Batches dataset with deterministic whitespace, casing, date, number, missing-value and duplicate faults.",
-    "input_data": {
-      "columns": [
-        "record_id",
-        "name",
-        "category",
-        "event_date",
-        "amount",
-        "status",
-        "batch"
-      ],
-      "rows": [
-        [
-          "BAT001",
-          " Batch 01",
-          "Alpha",
-          "13/01/2025",
-          "1200.5",
-          "Queued",
-          "BATCH-A"
-        ],
-        [
-          "BAT002",
-          "Batch 02",
-          "beta",
-          "14/01/2025",
-          "1217.75",
-          "Processed",
-          "BATCH-A"
-        ],
-        [
-          "BAT003",
-          "Batch 03",
-          "Gamma",
-          "15-01-2025",
-          "1235",
-          "Queued",
-          "BATCH-A"
-        ],
-        [
-          "BAT004",
-          "Batch 04",
-          "Delta",
-          "16/01/2025",
-          "1,252.25",
-          "Processed",
-          "BATCH-A"
-        ],
-        [
-          "BAT005",
-          " Batch 05",
-          "Alpha",
-          "17/01/2025",
-          "1269.5",
-          "Queued",
-          "BATCH-A"
-        ],
-        [
-          "BAT006",
-          "Batch 06",
-          "beta",
-          "18/01/2025",
-          "1286.75",
-          "Processed",
-          "BATCH-A"
-        ],
-        [
-          "BAT007",
-          "Batch 07",
-          "Gamma",
-          "19/01/2025",
-          "1304",
-          "QUEUED",
-          "BATCH-A"
-        ],
-        [
-          "BAT008",
-          "Batch 08",
-          "Delta",
-          "20-01-2025",
-          "1321.25",
-          "Processed",
-          "BATCH-A"
-        ],
-        [
-          "BAT009",
-          "Batch 09",
-          "Alpha",
-          "21/01/2025",
-          "1,338.50",
-          "Queued",
-          "BATCH-A"
-        ],
-        [
-          "BAT010",
-          " Batch 10 ",
-          "Beta",
-          "22/01/2025",
-          "1355.75",
-          "Processed",
-          "BATCH-A"
-        ],
-        [
-          "BAT011",
-          "Batch 11",
-          "Gamma",
-          "23/01/2025",
-          "",
-          "Queued",
-          "BATCH-A"
-        ],
-        [
-          "BAT012",
-          "Batch 12",
-          "Delta",
-          "24/01/2025",
-          "1390.25",
-          "Processed",
-          "BATCH-A"
-        ],
-        [
-          "BAT013",
-          "Batch 13",
-          "alpha",
-          "25/01/2025",
-          "1407.5",
-          "Queued",
-          "BATCH-A"
-        ],
-        [
-          "BAT014",
-          "Batch 14",
-          "Beta",
-          "26/01/2025",
-          "1424.75",
-          "Processed",
-          "BATCH-A"
-        ],
-        [
-          "BAT015",
-          "Batch 15",
-          "Gamma",
-          "27-01-2025",
-          "1442",
-          "Queued",
-          "BATCH-A"
-        ],
-        [
-          "BAT016",
-          "Batch 16",
-          "Delta",
-          "28/01/2025",
-          "1459.25",
-          "PROCESSED",
-          "BATCH-A"
-        ],
-        [
-          "BAT017",
-          "Batch 17",
-          "Alpha",
-          "13/02/2025",
-          "1,476.50",
-          "Queued",
-          "BATCH-A"
-        ],
-        [
-          "BAT018",
-          " Batch 18",
-          "Beta",
-          "14/02/2025",
-          "1493.75",
-          "Processed",
-          "BATCH-A"
-        ],
-        [
-          "BAT019",
-          "Batch 19",
-          "Gamma",
-          "15/02/2025",
-          "1511",
-          "Queued",
-          "BATCH-A"
-        ],
-        [
-          "BAT020",
-          "Batch 20",
-          "Delta",
-          "16/02/2025",
-          "1528.25",
-          "Processed",
-          "BATCH-A"
-        ],
-        [
-          "BAT021",
-          "Batch 21",
-          "alpha",
-          "17/02/2025",
-          "1545.5",
-          "Queued",
-          "BATCH-A"
-        ],
-        [
-          "BAT022",
-          "Batch 22",
-          "Beta",
-          "18/02/2025",
-          "1562.75",
-          "Processed",
-          "BATCH-21"
-        ],
-        [
-          "BAT023",
-          "Batch 23",
-          "Gamma",
-          "19/02/2025",
-          "1580",
-          "Queued",
-          "BATCH-22"
-        ],
-        [
-          "BAT024",
-          "Batch 24",
-          "Delta",
-          "20/02/2025",
-          "1597.25",
-          "Processed",
-          "BATCH-23"
-        ],
-        [
-          "BAT025",
-          "Batch 25",
-          "Alpha",
-          "21/02/2025",
-          "1614.5",
-          "Queued",
-          "BATCH-24"
-        ],
-        [
-          "BAT026",
-          "Batch 26",
-          "Beta",
-          "22-02-2025",
-          "1631.75",
-          "Processed",
-          "BATCH-25"
-        ],
-        [
-          "BAT027",
-          "Batch 27",
-          "Gamma",
-          "23/02/2025",
-          "1649",
-          "Queued",
-          "BATCH-26"
-        ],
-        [
-          "BAT028",
-          "Batch 28",
-          "Delta",
-          "24/02/2025",
-          "1,666.25",
-          "Processed",
-          "BATCH-27"
-        ],
-        [
-          "BAT029",
-          "Batch 29",
-          "Alpha",
-          "25/02/2025",
-          "1683.5",
-          "Queued",
-          "BATCH-28"
-        ],
-        [
-          "BAT030",
-          "Batch 30",
-          "Beta",
-          "26/02/2025",
-          "1700.75",
-          "Processed",
-          "BATCH-29"
-        ],
-        [
-          "BAT031",
-          "Batch 31",
-          "Gamma",
-          "27/02/2025",
-          "1718",
-          "Queued",
-          "BATCH-30"
-        ],
-        [
-          "BAT032",
-          "Batch 32",
-          "Delta",
-          "28/02/2025",
-          "1735.25",
-          "Processed",
-          "BATCH-31"
-        ],
-        [
-          "BAT033",
-          "Batch 33",
-          "Alpha",
-          "13/03/2025",
-          "1752.5",
-          "Queued",
-          "BATCH-32"
-        ],
-        [
-          "BAT034",
-          "Batch 34",
-          "Beta",
-          "14/03/2025",
-          "1769.75",
-          "Processed",
-          "BATCH-33"
-        ],
-        [
-          "",
-          "",
-          "",
-          "",
-          "",
-          "",
-          ""
-        ],
-        [
-          "BAT001",
-          " Batch 01",
-          "Alpha",
-          "13/01/2025",
-          "1200.5",
-          "Queued",
-          "BATCH-A"
-        ]
-      ]
-    },
-    "expected_faults": [
-      {
-        "row": 0,
-        "column": "name",
-        "issue": "leading/trailing whitespace"
-      },
-      {
-        "row": 4,
-        "column": "name",
-        "issue": "leading/trailing whitespace"
-      },
-      {
-        "row": 9,
-        "column": "name",
-        "issue": "leading/trailing whitespace"
-      },
-      {
-        "row": 17,
-        "column": "name",
-        "issue": "leading/trailing whitespace"
-      },
-      {
-        "row": 1,
-        "column": "category",
-        "issue": "inconsistent capitalization"
-      },
-      {
-        "row": 5,
-        "column": "category",
-        "issue": "inconsistent capitalization"
-      },
-      {
-        "row": 12,
-        "column": "category",
-        "issue": "inconsistent capitalization"
-      },
-      {
-        "row": 20,
-        "column": "category",
-        "issue": "inconsistent capitalization"
-      },
-      {
-        "row": 2,
-        "column": "event_date",
-        "issue": "mixed date format (DD-MM-YYYY)"
-      },
-      {
-        "row": 7,
-        "column": "event_date",
-        "issue": "mixed date format (DD-MM-YYYY)"
-      },
-      {
-        "row": 14,
-        "column": "event_date",
-        "issue": "mixed date format (DD-MM-YYYY)"
-      },
-      {
-        "row": 25,
-        "column": "event_date",
-        "issue": "mixed date format (DD-MM-YYYY)"
-      },
-      {
-        "row": 3,
-        "column": "amount",
-        "issue": "thousands separator in numeric value"
-      },
-      {
-        "row": 8,
-        "column": "amount",
-        "issue": "thousands separator in numeric value"
-      },
-      {
-        "row": 16,
-        "column": "amount",
-        "issue": "thousands separator in numeric value"
-      },
-      {
-        "row": 27,
-        "column": "amount",
-        "issue": "thousands separator in numeric value"
-      },
-      {
-        "row": 6,
-        "column": "status",
-        "issue": "inconsistent capitalization"
-      },
-      {
-        "row": 15,
-        "column": "status",
-        "issue": "inconsistent capitalization"
-      },
-      {
-        "row": 10,
-        "column": "amount",
-        "issue": "missing value"
-      },
-      {
-        "row": 34,
-        "column": "*",
-        "issue": "empty row"
-      },
-      {
-        "row": 35,
-        "column": "*",
-        "issue": "duplicate record"
-      },
-      {
-        "row": "all",
-        "column": "batch",
-        "issue": "non-unique key; Dedupe on batch would remove 21 of 35 nonblank rows (60%)"
-      }
+  "case_id": "f12",
+  "description": "Deterministic batches dataset with documented injected cleaning faults.",
+  "input_data": {
+    "columns": [
+      "sample_id",
+      "batch",
+      "reading_date",
+      "value",
+      "unit"
     ],
-    "reference_cleaning_plan": [
-      {
-        "operation": "trim",
-        "columns": [
-          "name",
-          "category",
-          "status"
-        ]
-      },
-      {
-        "operation": "map_values",
-        "column": "category",
-        "mapping": {
-          "alpha": "Alpha",
-          "beta": "Beta",
-          "gamma": "Gamma",
-          "delta": "Delta"
-        }
-      },
-      {
-        "operation": "map_values",
-        "column": "status",
-        "mapping": {
-          "QUEUED": "Queued",
-          "PROCESSED": "Processed",
-          "queued": "Queued",
-          "processed": "Processed"
-        }
-      },
-      {
-        "operation": "drop_empty_rows"
-      },
-      {
-        "operation": "normalise_dates",
-        "column": "event_date",
-        "output_format": "%Y-%m-%d"
-      },
-      {
-        "operation": "fill_missing",
-        "column": "amount",
-        "value": "0"
-      },
-      {
-        "operation": "cast_number",
-        "column": "amount"
-      },
-      {
-        "operation": "dedupe",
-        "keys": [
-          "record_id"
-        ]
-      }
-    ],
-    "expected_gold_output": {
-      "columns": [
-        "record_id",
-        "name",
-        "category",
-        "event_date",
-        "amount",
-        "status",
-        "batch"
+    "rows": [
+      [
+        "M001",
+        "BATCH-REPEAT",
+        "24/03/2023",
+        "72.91",
+        "Fahrenheit"
       ],
-      "rows": [
-        [
-          "BAT001",
-          "Batch 01",
-          "Alpha",
-          "2025-01-13",
-          "1200.5",
-          "Queued",
-          "BATCH-A"
-        ],
-        [
-          "BAT002",
-          "Batch 02",
-          "Beta",
-          "2025-01-14",
-          "1217.75",
-          "Processed",
-          "BATCH-A"
-        ],
-        [
-          "BAT003",
-          "Batch 03",
-          "Gamma",
-          "2025-01-15",
-          "1235",
-          "Queued",
-          "BATCH-A"
-        ],
-        [
-          "BAT004",
-          "Batch 04",
-          "Delta",
-          "2025-01-16",
-          "1252.25",
-          "Processed",
-          "BATCH-A"
-        ],
-        [
-          "BAT005",
-          "Batch 05",
-          "Alpha",
-          "2025-01-17",
-          "1269.5",
-          "Queued",
-          "BATCH-A"
-        ],
-        [
-          "BAT006",
-          "Batch 06",
-          "Beta",
-          "2025-01-18",
-          "1286.75",
-          "Processed",
-          "BATCH-A"
-        ],
-        [
-          "BAT007",
-          "Batch 07",
-          "Gamma",
-          "2025-01-19",
-          "1304",
-          "Queued",
-          "BATCH-A"
-        ],
-        [
-          "BAT008",
-          "Batch 08",
-          "Delta",
-          "2025-01-20",
-          "1321.25",
-          "Processed",
-          "BATCH-A"
-        ],
-        [
-          "BAT009",
-          "Batch 09",
-          "Alpha",
-          "2025-01-21",
-          "1338.5",
-          "Queued",
-          "BATCH-A"
-        ],
-        [
-          "BAT010",
-          "Batch 10",
-          "Beta",
-          "2025-01-22",
-          "1355.75",
-          "Processed",
-          "BATCH-A"
-        ],
-        [
-          "BAT011",
-          "Batch 11",
-          "Gamma",
-          "2025-01-23",
-          "0",
-          "Queued",
-          "BATCH-A"
-        ],
-        [
-          "BAT012",
-          "Batch 12",
-          "Delta",
-          "2025-01-24",
-          "1390.25",
-          "Processed",
-          "BATCH-A"
-        ],
-        [
-          "BAT013",
-          "Batch 13",
-          "Alpha",
-          "2025-01-25",
-          "1407.5",
-          "Queued",
-          "BATCH-A"
-        ],
-        [
-          "BAT014",
-          "Batch 14",
-          "Beta",
-          "2025-01-26",
-          "1424.75",
-          "Processed",
-          "BATCH-A"
-        ],
-        [
-          "BAT015",
-          "Batch 15",
-          "Gamma",
-          "2025-01-27",
-          "1442",
-          "Queued",
-          "BATCH-A"
-        ],
-        [
-          "BAT016",
-          "Batch 16",
-          "Delta",
-          "2025-01-28",
-          "1459.25",
-          "Processed",
-          "BATCH-A"
-        ],
-        [
-          "BAT017",
-          "Batch 17",
-          "Alpha",
-          "2025-02-13",
-          "1476.5",
-          "Queued",
-          "BATCH-A"
-        ],
-        [
-          "BAT018",
-          "Batch 18",
-          "Beta",
-          "2025-02-14",
-          "1493.75",
-          "Processed",
-          "BATCH-A"
-        ],
-        [
-          "BAT019",
-          "Batch 19",
-          "Gamma",
-          "2025-02-15",
-          "1511",
-          "Queued",
-          "BATCH-A"
-        ],
-        [
-          "BAT020",
-          "Batch 20",
-          "Delta",
-          "2025-02-16",
-          "1528.25",
-          "Processed",
-          "BATCH-A"
-        ],
-        [
-          "BAT021",
-          "Batch 21",
-          "Alpha",
-          "2025-02-17",
-          "1545.5",
-          "Queued",
-          "BATCH-A"
-        ],
-        [
-          "BAT022",
-          "Batch 22",
-          "Beta",
-          "2025-02-18",
-          "1562.75",
-          "Processed",
-          "BATCH-21"
-        ],
-        [
-          "BAT023",
-          "Batch 23",
-          "Gamma",
-          "2025-02-19",
-          "1580",
-          "Queued",
-          "BATCH-22"
-        ],
-        [
-          "BAT024",
-          "Batch 24",
-          "Delta",
-          "2025-02-20",
-          "1597.25",
-          "Processed",
-          "BATCH-23"
-        ],
-        [
-          "BAT025",
-          "Batch 25",
-          "Alpha",
-          "2025-02-21",
-          "1614.5",
-          "Queued",
-          "BATCH-24"
-        ],
-        [
-          "BAT026",
-          "Batch 26",
-          "Beta",
-          "2025-02-22",
-          "1631.75",
-          "Processed",
-          "BATCH-25"
-        ],
-        [
-          "BAT027",
-          "Batch 27",
-          "Gamma",
-          "2025-02-23",
-          "1649",
-          "Queued",
-          "BATCH-26"
-        ],
-        [
-          "BAT028",
-          "Batch 28",
-          "Delta",
-          "2025-02-24",
-          "1666.25",
-          "Processed",
-          "BATCH-27"
-        ],
-        [
-          "BAT029",
-          "Batch 29",
-          "Alpha",
-          "2025-02-25",
-          "1683.5",
-          "Queued",
-          "BATCH-28"
-        ],
-        [
-          "BAT030",
-          "Batch 30",
-          "Beta",
-          "2025-02-26",
-          "1700.75",
-          "Processed",
-          "BATCH-29"
-        ],
-        [
-          "BAT031",
-          "Batch 31",
-          "Gamma",
-          "2025-02-27",
-          "1718",
-          "Queued",
-          "BATCH-30"
-        ],
-        [
-          "BAT032",
-          "Batch 32",
-          "Delta",
-          "2025-02-28",
-          "1735.25",
-          "Processed",
-          "BATCH-31"
-        ],
-        [
-          "BAT033",
-          "Batch 33",
-          "Alpha",
-          "2025-03-13",
-          "1752.5",
-          "Queued",
-          "BATCH-32"
-        ],
-        [
-          "BAT034",
-          "Batch 34",
-          "Beta",
-          "2025-03-14",
-          "1769.75",
-          "Processed",
-          "BATCH-33"
-        ]
+      [
+        "M002",
+        "BATCH-REPEAT",
+        "2023-09-17",
+        "80.87",
+        "Fahrenheit"
+      ],
+      [
+        "M003",
+        "BATCH-REPEAT",
+        "05/05/2023",
+        "74.15",
+        "Fahrenheit"
+      ],
+      [
+        "M004",
+        "BATCH-REPEAT",
+        "2023-11-04",
+        "63.6",
+        "Celsius"
+      ],
+      [
+        "M005",
+        "BATCH-REPEAT",
+        "25/04/2023",
+        "10.17",
+        "Fahrenheit"
+      ],
+      [
+        "M006",
+        "BATCH-REPEAT",
+        "2023-10-21",
+        "75.19",
+        "Celsius"
+      ],
+      [
+        "M007",
+        "BATCH-REPEAT",
+        "17/10/2023",
+        "56.72",
+        "Fahrenheit"
+      ],
+      [
+        "M008",
+        "BATCH-REPEAT",
+        "2023-08-13",
+        "45.75",
+        "Celsius"
+      ],
+      [
+        "M009",
+        "BATCH-REPEAT",
+        "2023-03-03",
+        "43.78",
+        "Fahrenheit"
+      ],
+      [
+        "M010",
+        "BATCH-REPEAT",
+        "2023-08-25",
+        "97.11",
+        "Celsius"
+      ],
+      [
+        "M011",
+        "BATCH-REPEAT",
+        "2023-07-24",
+        "3.07",
+        "Fahrenheit"
+      ],
+      [
+        "M012",
+        "BATCH-REPEAT",
+        "2023-05-29",
+        "1.06",
+        "Celsius"
+      ],
+      [
+        "M013",
+        "BATCH-REPEAT",
+        "2023-01-23",
+        "28.86",
+        "Celsius"
+      ],
+      [
+        "M014",
+        "BATCH-REPEAT",
+        "2023-07-26",
+        "40.77",
+        "Celsius"
+      ],
+      [
+        "M015",
+        "BATCH-REPEAT",
+        "2023-04-29",
+        "74.21",
+        "Fahrenheit"
+      ],
+      [
+        "M016",
+        "BATCH-REPEAT",
+        "2023-11-05",
+        "29.97",
+        "Fahrenheit"
+      ],
+      [
+        "M017",
+        "BATCH-REPEAT",
+        "2023-05-15",
+        "41.06",
+        "Celsius"
+      ],
+      [
+        "M018",
+        "BATCH-REPEAT",
+        "2023-09-18",
+        "92.25",
+        "Celsius"
+      ],
+      [
+        "M019",
+        "BATCH-REPEAT",
+        "2023-07-06",
+        "65.44",
+        "Fahrenheit"
+      ],
+      [
+        "M020",
+        "BATCH-REPEAT",
+        "2023-08-19",
+        "64.61",
+        "Fahrenheit"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "M021",
+        "BATCH-REPEAT",
+        "2023-10-22",
+        "4.1",
+        "Fahrenheit"
+      ],
+      [
+        "M022",
+        "BATCH-REPEAT",
+        "2023-09-06",
+        "49.32",
+        "Celsius"
+      ],
+      [
+        "M023",
+        "BATCH-REPEAT",
+        "2023-07-13",
+        "80.29",
+        "Fahrenheit"
+      ],
+      [
+        "M024",
+        "BATCH-REPEAT",
+        "2023-02-23",
+        "10.59",
+        "Fahrenheit"
+      ],
+      [
+        "M025",
+        "BATCH-REPEAT",
+        "2023-05-10",
+        "83.62",
+        "Fahrenheit"
+      ],
+      [
+        "M026",
+        "BATCH-026",
+        "2023-04-04",
+        "82.32",
+        "Fahrenheit"
+      ],
+      [
+        "M027",
+        "BATCH-027",
+        "2023-09-27",
+        "50.93",
+        "Fahrenheit"
+      ],
+      [
+        "M028",
+        "BATCH-028",
+        "2023-06-02",
+        "8.22",
+        "Celsius"
+      ],
+      [
+        "M029",
+        "BATCH-029",
+        "2023-06-25",
+        "63.95",
+        "Fahrenheit"
+      ],
+      [
+        "M030",
+        "BATCH-030",
+        "2023-08-16",
+        "66.52",
+        "Celsius"
+      ],
+      [
+        "M031",
+        "BATCH-031",
+        "2023-08-21",
+        "60.94",
+        "Fahrenheit"
+      ],
+      [
+        "M032",
+        "BATCH-032",
+        "2023-09-18",
+        "72.48",
+        "Celsius"
+      ],
+      [
+        "M033",
+        "BATCH-033",
+        "2023-03-26",
+        "88.89",
+        "Fahrenheit"
+      ],
+      [
+        "M034",
+        "BATCH-034",
+        "2023-09-06",
+        "42.14",
+        "Celsius"
+      ],
+      [
+        "M035",
+        "BATCH-035",
+        "2023-08-15",
+        "57.21",
+        "Fahrenheit"
+      ],
+      [
+        "M036",
+        "BATCH-036",
+        "2023-03-18",
+        "83.87",
+        "Fahrenheit"
+      ],
+      [
+        "M037",
+        "BATCH-037",
+        "2023-06-09",
+        "18.32",
+        "Fahrenheit"
+      ],
+      [
+        "M038",
+        "BATCH-038",
+        "2023-03-02",
+        "33.98",
+        "Celsius"
+      ],
+      [
+        "M039",
+        "BATCH-039",
+        "2023-04-01",
+        "30.14",
+        "Celsius"
+      ],
+      [
+        "M040",
+        "BATCH-040",
+        "2023-10-25",
+        "",
+        "Celsius"
       ]
+    ]
+  },
+  "expected_faults": [
+    {
+      "row": 0,
+      "column": "reading_date",
+      "issue": "mixed date format"
     },
-    "post_checks": {
-      "key_columns": [
-        "record_id"
-      ],
-      "date_columns": [
-        "event_date"
-      ],
-      "required_columns": [
-        "record_id",
-        "name",
-        "category",
-        "event_date",
-        "amount",
-        "status"
+    {
+      "row": 2,
+      "column": "reading_date",
+      "issue": "mixed date format"
+    },
+    {
+      "row": 4,
+      "column": "reading_date",
+      "issue": "mixed date format"
+    },
+    {
+      "row": 6,
+      "column": "reading_date",
+      "issue": "mixed date format"
+    },
+    {
+      "row": 0,
+      "column": "value",
+      "issue": "number contains thousands/decimal formatting"
+    },
+    {
+      "row": 2,
+      "column": "value",
+      "issue": "number contains thousands/decimal formatting"
+    },
+    {
+      "row": 4,
+      "column": "value",
+      "issue": "number contains thousands/decimal formatting"
+    },
+    {
+      "row": 40,
+      "column": "value",
+      "issue": "missing numeric value; gold replacement is 0"
+    },
+    {
+      "row": 20,
+      "column": "*",
+      "issue": "completely blank row"
+    }
+  ],
+  "reference_cleaning_plan": [
+    {
+      "operation": "drop_empty_rows"
+    },
+    {
+      "operation": "normalise_dates",
+      "column": "reading_date",
+      "output_format": "%Y-%m-%d"
+    },
+    {
+      "operation": "fill_missing",
+      "column": "value",
+      "value": "0"
+    },
+    {
+      "operation": "cast_number",
+      "column": "value"
+    },
+    {
+      "operation": "dedupe",
+      "keys": [
+        "sample_id"
       ]
     }
+  ],
+  "expected_gold_output": {
+    "columns": [
+      "sample_id",
+      "batch",
+      "reading_date",
+      "value",
+      "unit"
+    ],
+    "rows": [
+      [
+        "M001",
+        "BATCH-REPEAT",
+        "2023-03-24",
+        "72.91",
+        "Fahrenheit"
+      ],
+      [
+        "M002",
+        "BATCH-REPEAT",
+        "2023-09-17",
+        "80.87",
+        "Fahrenheit"
+      ],
+      [
+        "M003",
+        "BATCH-REPEAT",
+        "2023-05-05",
+        "74.15",
+        "Fahrenheit"
+      ],
+      [
+        "M004",
+        "BATCH-REPEAT",
+        "2023-11-04",
+        "63.6",
+        "Celsius"
+      ],
+      [
+        "M005",
+        "BATCH-REPEAT",
+        "2023-04-25",
+        "10.17",
+        "Fahrenheit"
+      ],
+      [
+        "M006",
+        "BATCH-REPEAT",
+        "2023-10-21",
+        "75.19",
+        "Celsius"
+      ],
+      [
+        "M007",
+        "BATCH-REPEAT",
+        "2023-10-17",
+        "56.72",
+        "Fahrenheit"
+      ],
+      [
+        "M008",
+        "BATCH-REPEAT",
+        "2023-08-13",
+        "45.75",
+        "Celsius"
+      ],
+      [
+        "M009",
+        "BATCH-REPEAT",
+        "2023-03-03",
+        "43.78",
+        "Fahrenheit"
+      ],
+      [
+        "M010",
+        "BATCH-REPEAT",
+        "2023-08-25",
+        "97.11",
+        "Celsius"
+      ],
+      [
+        "M011",
+        "BATCH-REPEAT",
+        "2023-07-24",
+        "3.07",
+        "Fahrenheit"
+      ],
+      [
+        "M012",
+        "BATCH-REPEAT",
+        "2023-05-29",
+        "1.06",
+        "Celsius"
+      ],
+      [
+        "M013",
+        "BATCH-REPEAT",
+        "2023-01-23",
+        "28.86",
+        "Celsius"
+      ],
+      [
+        "M014",
+        "BATCH-REPEAT",
+        "2023-07-26",
+        "40.77",
+        "Celsius"
+      ],
+      [
+        "M015",
+        "BATCH-REPEAT",
+        "2023-04-29",
+        "74.21",
+        "Fahrenheit"
+      ],
+      [
+        "M016",
+        "BATCH-REPEAT",
+        "2023-11-05",
+        "29.97",
+        "Fahrenheit"
+      ],
+      [
+        "M017",
+        "BATCH-REPEAT",
+        "2023-05-15",
+        "41.06",
+        "Celsius"
+      ],
+      [
+        "M018",
+        "BATCH-REPEAT",
+        "2023-09-18",
+        "92.25",
+        "Celsius"
+      ],
+      [
+        "M019",
+        "BATCH-REPEAT",
+        "2023-07-06",
+        "65.44",
+        "Fahrenheit"
+      ],
+      [
+        "M020",
+        "BATCH-REPEAT",
+        "2023-08-19",
+        "64.61",
+        "Fahrenheit"
+      ],
+      [
+        "M021",
+        "BATCH-REPEAT",
+        "2023-10-22",
+        "4.1",
+        "Fahrenheit"
+      ],
+      [
+        "M022",
+        "BATCH-REPEAT",
+        "2023-09-06",
+        "49.32",
+        "Celsius"
+      ],
+      [
+        "M023",
+        "BATCH-REPEAT",
+        "2023-07-13",
+        "80.29",
+        "Fahrenheit"
+      ],
+      [
+        "M024",
+        "BATCH-REPEAT",
+        "2023-02-23",
+        "10.59",
+        "Fahrenheit"
+      ],
+      [
+        "M025",
+        "BATCH-REPEAT",
+        "2023-05-10",
+        "83.62",
+        "Fahrenheit"
+      ],
+      [
+        "M026",
+        "BATCH-026",
+        "2023-04-04",
+        "82.32",
+        "Fahrenheit"
+      ],
+      [
+        "M027",
+        "BATCH-027",
+        "2023-09-27",
+        "50.93",
+        "Fahrenheit"
+      ],
+      [
+        "M028",
+        "BATCH-028",
+        "2023-06-02",
+        "8.22",
+        "Celsius"
+      ],
+      [
+        "M029",
+        "BATCH-029",
+        "2023-06-25",
+        "63.95",
+        "Fahrenheit"
+      ],
+      [
+        "M030",
+        "BATCH-030",
+        "2023-08-16",
+        "66.52",
+        "Celsius"
+      ],
+      [
+        "M031",
+        "BATCH-031",
+        "2023-08-21",
+        "60.94",
+        "Fahrenheit"
+      ],
+      [
+        "M032",
+        "BATCH-032",
+        "2023-09-18",
+        "72.48",
+        "Celsius"
+      ],
+      [
+        "M033",
+        "BATCH-033",
+        "2023-03-26",
+        "88.89",
+        "Fahrenheit"
+      ],
+      [
+        "M034",
+        "BATCH-034",
+        "2023-09-06",
+        "42.14",
+        "Celsius"
+      ],
+      [
+        "M035",
+        "BATCH-035",
+        "2023-08-15",
+        "57.21",
+        "Fahrenheit"
+      ],
+      [
+        "M036",
+        "BATCH-036",
+        "2023-03-18",
+        "83.87",
+        "Fahrenheit"
+      ],
+      [
+        "M037",
+        "BATCH-037",
+        "2023-06-09",
+        "18.32",
+        "Fahrenheit"
+      ],
+      [
+        "M038",
+        "BATCH-038",
+        "2023-03-02",
+        "33.98",
+        "Celsius"
+      ],
+      [
+        "M039",
+        "BATCH-039",
+        "2023-04-01",
+        "30.14",
+        "Celsius"
+      ],
+      [
+        "M040",
+        "BATCH-040",
+        "2023-10-25",
+        "0.0",
+        "Celsius"
+      ]
+    ]
+  },
+  "post_checks": {
+    "key_columns": [
+      "sample_id"
+    ],
+    "date_columns": [
+      "reading_date"
+    ],
+    "required_columns": [
+      "sample_id",
+      "batch",
+      "reading_date",
+      "value",
+      "unit"
+    ]
   }
-  
+}

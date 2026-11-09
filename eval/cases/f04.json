@@ -1,306 +1,135 @@
 {
   "case_id": "f04",
-  "description": "Products dataset with deterministic whitespace, casing, date, number, missing-value and duplicate faults.",
+  "description": "Deterministic books dataset with documented injected cleaning faults.",
   "input_data": {
     "columns": [
-      "record_id",
-      "name",
+      "book_id",
+      "title",
       "category",
-      "event_date",
-      "amount",
-      "status"
+      "price",
+      "available"
     ],
     "rows": [
       [
-        "PRO001",
-        " Product 01",
+        "B001",
+        "  Book 1  ",
         "Electronics",
-        "13/01/2025",
-        "1200.5",
-        "Available"
+        "781.51",
+        "Yes"
       ],
       [
-        "PRO002",
-        "Product 02",
-        "furniture",
-        "14/01/2025",
-        "1217.75",
-        "Out of Stock"
+        "B002",
+        "Book 2",
+        "FURNITURE",
+        "775.1",
+        "Yes"
       ],
       [
-        "PRO003",
-        "Product 03",
-        "Stationery",
-        "15-01-2025",
-        "1235",
-        "Available"
-      ],
-      [
-        "PRO004",
-        "Product 04",
-        "Kitchen",
-        "16/01/2025",
-        "1,252.25",
-        "Out of Stock"
-      ],
-      [
-        "PRO005",
-        " Product 05",
+        "B003",
+        "  Book 3  ",
         "Electronics",
-        "17/01/2025",
-        "1269.5",
-        "Available"
+        "429.54",
+        "Yes"
       ],
       [
-        "PRO006",
-        "Product 06",
-        "furniture",
-        "18/01/2025",
-        "1286.75",
-        "Out of Stock"
+        "B004",
+        "Book 4",
+        "Furniture",
+        "729.14",
+        "No"
       ],
       [
-        "PRO007",
-        "Product 07",
-        "Stationery",
-        "19/01/2025",
-        "1304",
-        "AVAILABLE"
+        "B005",
+        "  Book 5  ",
+        "CLOTHING",
+        "131.79",
+        "No"
       ],
       [
-        "PRO008",
-        "Product 08",
-        "Kitchen",
-        "20-01-2025",
-        "1321.25",
-        "Out of Stock"
+        "B006",
+        "Book 6",
+        "Clothing",
+        "214.61",
+        "No"
       ],
       [
-        "PRO009",
-        "Product 09",
+        "B007",
+        "  Book 7  ",
         "Electronics",
-        "21/01/2025",
-        "1,338.50",
-        "Available"
+        "612.38",
+        "Yes"
       ],
       [
-        "PRO010",
-        " Product 10 ",
+        "B008",
+        "Book 8",
+        "FURNITURE",
+        "451.22",
+        "No"
+      ],
+      [
+        "B009",
+        "Book 9",
         "Furniture",
-        "22/01/2025",
-        "1355.75",
-        "Out of Stock"
+        "149.81",
+        "No"
       ],
       [
-        "PRO011",
-        "Product 11",
-        "Stationery",
-        "23/01/2025",
-        "",
-        "Available"
+        "B010",
+        "Book 10",
+        "Clothing",
+        "613.44",
+        "No"
       ],
       [
-        "PRO012",
-        "Product 12",
-        "Kitchen",
-        "24/01/2025",
-        "1390.25",
-        "Out of Stock"
+        "B011",
+        "Book 11",
+        "Books",
+        "405.48",
+        "No"
       ],
       [
-        "PRO013",
-        "Product 13",
-        "electronics",
-        "25/01/2025",
-        "1407.5",
-        "Available"
-      ],
-      [
-        "PRO014",
-        "Product 14",
-        "Furniture",
-        "26/01/2025",
-        "1424.75",
-        "Out of Stock"
-      ],
-      [
-        "PRO015",
-        "Product 15",
-        "Stationery",
-        "27-01-2025",
-        "1442",
-        "Available"
-      ],
-      [
-        "PRO016",
-        "Product 16",
-        "Kitchen",
-        "28/01/2025",
-        "1459.25",
-        "OUT OF STOCK"
-      ],
-      [
-        "PRO017",
-        "Product 17",
+        "B012",
+        "Book 12",
         "Electronics",
-        "13/02/2025",
-        "1,476.50",
-        "Available"
+        "774.52",
+        "Yes"
       ],
       [
-        "PRO018",
-        " Product 18",
-        "Furniture",
-        "14/02/2025",
-        "1493.75",
-        "Out of Stock"
-      ],
-      [
-        "PRO019",
-        "Product 19",
-        "Stationery",
-        "15/02/2025",
-        "1511",
-        "Available"
-      ],
-      [
-        "PRO020",
-        "Product 20",
-        "Kitchen",
-        "16/02/2025",
-        "1528.25",
-        "Out of Stock"
-      ],
-      [
-        "PRO021",
-        "Product 21",
-        "electronics",
-        "17/02/2025",
-        "1545.5",
-        "Available"
-      ],
-      [
-        "PRO022",
-        "Product 22",
-        "Furniture",
-        "18/02/2025",
-        "1562.75",
-        "Out of Stock"
-      ],
-      [
-        "PRO023",
-        "Product 23",
-        "Stationery",
-        "19/02/2025",
-        "1580",
-        "Available"
-      ],
-      [
-        "PRO024",
-        "Product 24",
-        "Kitchen",
-        "20/02/2025",
-        "1597.25",
-        "Out of Stock"
-      ],
-      [
-        "PRO025",
-        "Product 25",
+        "B013",
+        "Book 13",
         "Electronics",
-        "21/02/2025",
-        "1614.5",
-        "Available"
+        "382.15",
+        "Yes"
       ],
       [
-        "PRO026",
-        "Product 26",
+        "B014",
+        "Book 14",
         "Furniture",
-        "22-02-2025",
-        "1631.75",
-        "Out of Stock"
+        "489.52",
+        "Yes"
       ],
       [
-        "PRO027",
-        "Product 27",
-        "Stationery",
-        "23/02/2025",
-        "1649",
-        "Available"
-      ],
-      [
-        "PRO028",
-        "Product 28",
-        "Kitchen",
-        "24/02/2025",
-        "1,666.25",
-        "Out of Stock"
-      ],
-      [
-        "PRO029",
-        "Product 29",
-        "Electronics",
-        "25/02/2025",
-        "1683.5",
-        "Available"
-      ],
-      [
-        "PRO030",
-        "Product 30",
+        "B015",
+        "Book 15",
         "Furniture",
-        "26/02/2025",
-        "1700.75",
-        "Out of Stock"
+        "96.26",
+        "No"
       ],
       [
-        "PRO031",
-        "Product 31",
-        "Stationery",
-        "27/02/2025",
-        "1718",
-        "Available"
+        "B016",
+        "Book 16",
+        "Clothing",
+        "238.36",
+        "Yes"
       ],
       [
-        "PRO032",
-        "Product 32",
-        "Kitchen",
-        "28/02/2025",
-        "1735.25",
-        "Out of Stock"
+        "B017",
+        "Book 17",
+        "Clothing",
+        "539.74",
+        "Yes"
       ],
       [
-        "PRO033",
-        "Product 33",
-        "Electronics",
-        "13/03/2025",
-        "1752.5",
-        "Available"
-      ],
-      [
-        "PRO034",
-        "Product 34",
-        "Furniture",
-        "14/03/2025",
-        "1769.75",
-        "Out of Stock"
-      ],
-      [
-        "PRO035",
-        "Product 35",
-        "Stationery",
-        "15/03/2025",
-        "1787",
-        "Available"
-      ],
-      [
-        "PRO036",
-        "Product 36",
-        "Kitchen",
-        "16/03/2025",
-        "1804.25",
-        "Out of Stock"
-      ],
-      [
-        "",
         "",
         "",
         "",
@@ -308,129 +137,212 @@
         ""
       ],
       [
-        "PRO001",
-        " Product 01",
+        "B018",
+        "Book 18",
         "Electronics",
-        "13/01/2025",
-        "1200.5",
-        "Available"
+        "268.97",
+        "Yes"
+      ],
+      [
+        "B019",
+        "Book 19",
+        "Electronics",
+        "109.3",
+        "No"
+      ],
+      [
+        "B020",
+        "Book 20",
+        "Furniture",
+        "187.94",
+        "No"
+      ],
+      [
+        "B021",
+        "Book 21",
+        "Clothing",
+        "877.28",
+        "No"
+      ],
+      [
+        "B022",
+        "Book 22",
+        "Furniture",
+        "512.53",
+        "No"
+      ],
+      [
+        "B023",
+        "Book 23",
+        "Furniture",
+        "508.83",
+        "Yes"
+      ],
+      [
+        "B024",
+        "Book 24",
+        "Electronics",
+        "271.07",
+        "Yes"
+      ],
+      [
+        "B025",
+        "Book 25",
+        "Clothing",
+        "373.13",
+        "No"
+      ],
+      [
+        "B026",
+        "Book 26",
+        "Books",
+        "334.18",
+        "No"
+      ],
+      [
+        "B027",
+        "Book 27",
+        "Books",
+        "411.52",
+        "No"
+      ],
+      [
+        "B028",
+        "Book 28",
+        "Electronics",
+        "326.23",
+        "Yes"
+      ],
+      [
+        "B029",
+        "Book 29",
+        "Books",
+        "366.88",
+        "Yes"
+      ],
+      [
+        "B030",
+        "Book 30",
+        "Books",
+        "90.16",
+        "No"
+      ],
+      [
+        "B031",
+        "Book 31",
+        "Books",
+        "727.96",
+        "Yes"
+      ],
+      [
+        "B032",
+        "Book 32",
+        "Furniture",
+        "865.37",
+        "Yes"
+      ],
+      [
+        "B033",
+        "Book 33",
+        "Clothing",
+        "397.24",
+        "Yes"
+      ],
+      [
+        "B034",
+        "Book 34",
+        "Electronics",
+        "",
+        "No"
+      ],
+      [
+        "B003",
+        "  Book 3  ",
+        "Electronics",
+        "429.54",
+        "Yes"
       ]
     ]
   },
   "expected_faults": [
     {
       "row": 0,
-      "column": "name",
+      "column": "title",
+      "issue": "leading/trailing whitespace"
+    },
+    {
+      "row": 2,
+      "column": "title",
       "issue": "leading/trailing whitespace"
     },
     {
       "row": 4,
-      "column": "name",
+      "column": "title",
       "issue": "leading/trailing whitespace"
     },
     {
-      "row": 9,
-      "column": "name",
-      "issue": "leading/trailing whitespace"
-    },
-    {
-      "row": 17,
-      "column": "name",
+      "row": 6,
+      "column": "title",
       "issue": "leading/trailing whitespace"
     },
     {
       "row": 1,
       "column": "category",
-      "issue": "inconsistent capitalization"
+      "issue": "inconsistent categorical casing"
     },
     {
-      "row": 5,
+      "row": 4,
       "column": "category",
-      "issue": "inconsistent capitalization"
-    },
-    {
-      "row": 12,
-      "column": "category",
-      "issue": "inconsistent capitalization"
-    },
-    {
-      "row": 20,
-      "column": "category",
-      "issue": "inconsistent capitalization"
-    },
-    {
-      "row": 2,
-      "column": "event_date",
-      "issue": "mixed date format (DD-MM-YYYY)"
+      "issue": "inconsistent categorical casing"
     },
     {
       "row": 7,
-      "column": "event_date",
-      "issue": "mixed date format (DD-MM-YYYY)"
+      "column": "category",
+      "issue": "inconsistent categorical casing"
     },
     {
-      "row": 14,
-      "column": "event_date",
-      "issue": "mixed date format (DD-MM-YYYY)"
+      "row": 0,
+      "column": "price",
+      "issue": "number contains thousands/decimal formatting"
     },
     {
-      "row": 25,
-      "column": "event_date",
-      "issue": "mixed date format (DD-MM-YYYY)"
+      "row": 2,
+      "column": "price",
+      "issue": "number contains thousands/decimal formatting"
     },
     {
-      "row": 3,
-      "column": "amount",
-      "issue": "thousands separator in numeric value"
+      "row": 4,
+      "column": "price",
+      "issue": "number contains thousands/decimal formatting"
     },
     {
-      "row": 8,
-      "column": "amount",
-      "issue": "thousands separator in numeric value"
+      "row": 34,
+      "column": "price",
+      "issue": "missing numeric value; gold replacement is 0"
     },
     {
-      "row": 16,
-      "column": "amount",
-      "issue": "thousands separator in numeric value"
-    },
-    {
-      "row": 27,
-      "column": "amount",
-      "issue": "thousands separator in numeric value"
-    },
-    {
-      "row": 6,
-      "column": "status",
-      "issue": "inconsistent capitalization"
-    },
-    {
-      "row": 15,
-      "column": "status",
-      "issue": "inconsistent capitalization"
-    },
-    {
-      "row": 10,
-      "column": "amount",
-      "issue": "missing value"
-    },
-    {
-      "row": 36,
+      "row": 35,
       "column": "*",
-      "issue": "empty row"
+      "issue": "duplicate row"
     },
     {
-      "row": 37,
+      "row": 17,
       "column": "*",
-      "issue": "duplicate record"
+      "issue": "completely blank row"
     }
   ],
   "reference_cleaning_plan": [
     {
       "operation": "trim",
       "columns": [
-        "name",
+        "title"
+      ]
+    },
+    {
+      "operation": "lowercase",
+      "columns": [
         "category",
-        "status"
+        "available"
       ]
     },
     {
@@ -439,358 +351,300 @@
       "mapping": {
         "electronics": "Electronics",
         "furniture": "Furniture",
-        "stationery": "Stationery",
-        "kitchen": "Kitchen"
+        "clothing": "Clothing",
+        "books": "Books",
+        "wildlife": "Wildlife",
+        "forest": "Forest",
+        "illegal logging": "Illegal Logging"
       }
     },
     {
       "operation": "map_values",
-      "column": "status",
+      "column": "available",
       "mapping": {
-        "AVAILABLE": "Available",
-        "OUT OF STOCK": "Out of Stock",
-        "available": "Available",
-        "out of stock": "Out of Stock"
+        "yes": "Yes",
+        "no": "No"
       }
     },
     {
       "operation": "drop_empty_rows"
     },
     {
-      "operation": "normalise_dates",
-      "column": "event_date",
-      "output_format": "%Y-%m-%d"
-    },
-    {
       "operation": "fill_missing",
-      "column": "amount",
+      "column": "price",
       "value": "0"
     },
     {
       "operation": "cast_number",
-      "column": "amount"
+      "column": "price"
     },
     {
       "operation": "dedupe",
       "keys": [
-        "record_id"
+        "book_id"
       ]
     }
   ],
   "expected_gold_output": {
     "columns": [
-      "record_id",
-      "name",
+      "book_id",
+      "title",
       "category",
-      "event_date",
-      "amount",
-      "status"
+      "price",
+      "available"
     ],
     "rows": [
       [
-        "PRO001",
-        "Product 01",
+        "B001",
+        "Book 1",
         "Electronics",
-        "2025-01-13",
-        "1200.5",
-        "Available"
+        "781.51",
+        "Yes"
       ],
       [
-        "PRO002",
-        "Product 02",
+        "B002",
+        "Book 2",
         "Furniture",
-        "2025-01-14",
-        "1217.75",
-        "Out of Stock"
+        "775.1",
+        "Yes"
       ],
       [
-        "PRO003",
-        "Product 03",
-        "Stationery",
-        "2025-01-15",
-        "1235",
-        "Available"
-      ],
-      [
-        "PRO004",
-        "Product 04",
-        "Kitchen",
-        "2025-01-16",
-        "1252.25",
-        "Out of Stock"
-      ],
-      [
-        "PRO005",
-        "Product 05",
+        "B003",
+        "Book 3",
         "Electronics",
-        "2025-01-17",
-        "1269.5",
-        "Available"
+        "429.54",
+        "Yes"
       ],
       [
-        "PRO006",
-        "Product 06",
+        "B004",
+        "Book 4",
         "Furniture",
-        "2025-01-18",
-        "1286.75",
-        "Out of Stock"
+        "729.14",
+        "No"
       ],
       [
-        "PRO007",
-        "Product 07",
-        "Stationery",
-        "2025-01-19",
-        "1304",
-        "Available"
+        "B005",
+        "Book 5",
+        "Clothing",
+        "131.79",
+        "No"
       ],
       [
-        "PRO008",
-        "Product 08",
-        "Kitchen",
-        "2025-01-20",
-        "1321.25",
-        "Out of Stock"
+        "B006",
+        "Book 6",
+        "Clothing",
+        "214.61",
+        "No"
       ],
       [
-        "PRO009",
-        "Product 09",
+        "B007",
+        "Book 7",
         "Electronics",
-        "2025-01-21",
-        "1338.5",
-        "Available"
+        "612.38",
+        "Yes"
       ],
       [
-        "PRO010",
-        "Product 10",
+        "B008",
+        "Book 8",
         "Furniture",
-        "2025-01-22",
-        "1355.75",
-        "Out of Stock"
+        "451.22",
+        "No"
       ],
       [
-        "PRO011",
-        "Product 11",
-        "Stationery",
-        "2025-01-23",
-        "0",
-        "Available"
+        "B009",
+        "Book 9",
+        "Furniture",
+        "149.81",
+        "No"
       ],
       [
-        "PRO012",
-        "Product 12",
-        "Kitchen",
-        "2025-01-24",
-        "1390.25",
-        "Out of Stock"
+        "B010",
+        "Book 10",
+        "Clothing",
+        "613.44",
+        "No"
       ],
       [
-        "PRO013",
-        "Product 13",
+        "B011",
+        "Book 11",
+        "Books",
+        "405.48",
+        "No"
+      ],
+      [
+        "B012",
+        "Book 12",
         "Electronics",
-        "2025-01-25",
-        "1407.5",
-        "Available"
+        "774.52",
+        "Yes"
       ],
       [
-        "PRO014",
-        "Product 14",
-        "Furniture",
-        "2025-01-26",
-        "1424.75",
-        "Out of Stock"
-      ],
-      [
-        "PRO015",
-        "Product 15",
-        "Stationery",
-        "2025-01-27",
-        "1442",
-        "Available"
-      ],
-      [
-        "PRO016",
-        "Product 16",
-        "Kitchen",
-        "2025-01-28",
-        "1459.25",
-        "Out of Stock"
-      ],
-      [
-        "PRO017",
-        "Product 17",
+        "B013",
+        "Book 13",
         "Electronics",
-        "2025-02-13",
-        "1476.5",
-        "Available"
+        "382.15",
+        "Yes"
       ],
       [
-        "PRO018",
-        "Product 18",
+        "B014",
+        "Book 14",
         "Furniture",
-        "2025-02-14",
-        "1493.75",
-        "Out of Stock"
+        "489.52",
+        "Yes"
       ],
       [
-        "PRO019",
-        "Product 19",
-        "Stationery",
-        "2025-02-15",
-        "1511",
-        "Available"
+        "B015",
+        "Book 15",
+        "Furniture",
+        "96.26",
+        "No"
       ],
       [
-        "PRO020",
-        "Product 20",
-        "Kitchen",
-        "2025-02-16",
-        "1528.25",
-        "Out of Stock"
+        "B016",
+        "Book 16",
+        "Clothing",
+        "238.36",
+        "Yes"
       ],
       [
-        "PRO021",
-        "Product 21",
+        "B017",
+        "Book 17",
+        "Clothing",
+        "539.74",
+        "Yes"
+      ],
+      [
+        "B018",
+        "Book 18",
         "Electronics",
-        "2025-02-17",
-        "1545.5",
-        "Available"
+        "268.97",
+        "Yes"
       ],
       [
-        "PRO022",
-        "Product 22",
-        "Furniture",
-        "2025-02-18",
-        "1562.75",
-        "Out of Stock"
-      ],
-      [
-        "PRO023",
-        "Product 23",
-        "Stationery",
-        "2025-02-19",
-        "1580",
-        "Available"
-      ],
-      [
-        "PRO024",
-        "Product 24",
-        "Kitchen",
-        "2025-02-20",
-        "1597.25",
-        "Out of Stock"
-      ],
-      [
-        "PRO025",
-        "Product 25",
+        "B019",
+        "Book 19",
         "Electronics",
-        "2025-02-21",
-        "1614.5",
-        "Available"
+        "109.3",
+        "No"
       ],
       [
-        "PRO026",
-        "Product 26",
+        "B020",
+        "Book 20",
         "Furniture",
-        "2025-02-22",
-        "1631.75",
-        "Out of Stock"
+        "187.94",
+        "No"
       ],
       [
-        "PRO027",
-        "Product 27",
-        "Stationery",
-        "2025-02-23",
-        "1649",
-        "Available"
+        "B021",
+        "Book 21",
+        "Clothing",
+        "877.28",
+        "No"
       ],
       [
-        "PRO028",
-        "Product 28",
-        "Kitchen",
-        "2025-02-24",
-        "1666.25",
-        "Out of Stock"
+        "B022",
+        "Book 22",
+        "Furniture",
+        "512.53",
+        "No"
       ],
       [
-        "PRO029",
-        "Product 29",
+        "B023",
+        "Book 23",
+        "Furniture",
+        "508.83",
+        "Yes"
+      ],
+      [
+        "B024",
+        "Book 24",
         "Electronics",
-        "2025-02-25",
-        "1683.5",
-        "Available"
+        "271.07",
+        "Yes"
       ],
       [
-        "PRO030",
-        "Product 30",
-        "Furniture",
-        "2025-02-26",
-        "1700.75",
-        "Out of Stock"
+        "B025",
+        "Book 25",
+        "Clothing",
+        "373.13",
+        "No"
       ],
       [
-        "PRO031",
-        "Product 31",
-        "Stationery",
-        "2025-02-27",
-        "1718",
-        "Available"
+        "B026",
+        "Book 26",
+        "Books",
+        "334.18",
+        "No"
       ],
       [
-        "PRO032",
-        "Product 32",
-        "Kitchen",
-        "2025-02-28",
-        "1735.25",
-        "Out of Stock"
+        "B027",
+        "Book 27",
+        "Books",
+        "411.52",
+        "No"
       ],
       [
-        "PRO033",
-        "Product 33",
+        "B028",
+        "Book 28",
         "Electronics",
-        "2025-03-13",
-        "1752.5",
-        "Available"
+        "326.23",
+        "Yes"
       ],
       [
-        "PRO034",
-        "Product 34",
+        "B029",
+        "Book 29",
+        "Books",
+        "366.88",
+        "Yes"
+      ],
+      [
+        "B030",
+        "Book 30",
+        "Books",
+        "90.16",
+        "No"
+      ],
+      [
+        "B031",
+        "Book 31",
+        "Books",
+        "727.96",
+        "Yes"
+      ],
+      [
+        "B032",
+        "Book 32",
         "Furniture",
-        "2025-03-14",
-        "1769.75",
-        "Out of Stock"
+        "865.37",
+        "Yes"
       ],
       [
-        "PRO035",
-        "Product 35",
-        "Stationery",
-        "2025-03-15",
-        "1787",
-        "Available"
+        "B033",
+        "Book 33",
+        "Clothing",
+        "397.24",
+        "Yes"
       ],
       [
-        "PRO036",
-        "Product 36",
-        "Kitchen",
-        "2025-03-16",
-        "1804.25",
-        "Out of Stock"
+        "B034",
+        "Book 34",
+        "Electronics",
+        "0.0",
+        "No"
       ]
     ]
   },
   "post_checks": {
     "key_columns": [
-      "record_id"
+      "book_id"
     ],
-    "date_columns": [
-      "event_date"
-    ],
+    "date_columns": [],
     "required_columns": [
-      "record_id",
-      "name",
+      "book_id",
+      "title",
       "category",
-      "event_date",
-      "amount",
-      "status"
+      "price",
+      "available"
     ]
   }
 }
