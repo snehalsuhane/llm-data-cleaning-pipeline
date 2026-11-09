@@ -1,35 +1,53 @@
-record_id,name,category,event_date,amount,status
-LIB001,Book 01,Fiction,2025-01-13,1200.5,Available
-LIB002,Book 02,Science,2025-01-14,1217.75,Borrowed
-LIB003,Book 03,History,2025-01-15,1235,Available
-LIB004,Book 04,Romance,2025-01-16,1252.25,Borrowed
-LIB005,Book 05,Fiction,2025-01-17,1269.5,Available
-LIB006,Book 06,Science,2025-01-18,1286.75,Borrowed
-LIB007,Book 07,History,2025-01-19,1304,Available
-LIB008,Book 08,Romance,2025-01-20,1321.25,Borrowed
-LIB009,Book 09,Fiction,2025-01-21,1338.5,Available
-LIB010,Book 10,Science,2025-01-22,1355.75,Borrowed
-LIB011,Book 11,History,2025-01-23,0,Available
-LIB012,Book 12,Romance,2025-01-24,1390.25,Borrowed
-LIB013,Book 13,Fiction,2025-01-25,1407.5,Available
-LIB014,Book 14,Science,2025-01-26,1424.75,Borrowed
-LIB015,Book 15,History,2025-01-27,1442,Available
-LIB016,Book 16,Romance,2025-01-28,1459.25,Borrowed
-LIB017,Book 17,Fiction,2025-02-13,1476.5,Available
-LIB018,Book 18,Science,2025-02-14,1493.75,Borrowed
-LIB019,Book 19,History,2025-02-15,1511,Available
-LIB020,Book 20,Romance,2025-02-16,1528.25,Borrowed
-LIB021,Book 21,Fiction,2025-02-17,1545.5,Available
-LIB022,Book 22,Science,2025-02-18,1562.75,Borrowed
-LIB023,Book 23,History,2025-02-19,1580,Available
-LIB024,Book 24,Romance,2025-02-20,1597.25,Borrowed
-LIB025,Book 25,Fiction,2025-02-21,1614.5,Available
-LIB026,Book 26,Science,2025-02-22,1631.75,Borrowed
-LIB027,Book 27,History,2025-02-23,1649,Available
-LIB028,Book 28,Romance,2025-02-24,1666.25,Borrowed
-LIB029,Book 29,Fiction,2025-02-25,1683.5,Available
-LIB030,Book 30,Science,2025-02-26,1700.75,Borrowed
-LIB031,Book 31,History,2025-02-27,1718,Available
-LIB032,Book 32,Romance,2025-02-28,1735.25,Borrowed
-LIB033,Book 33,Fiction,2025-03-13,1752.5,Available
-LIB034,Book 34,Science,2025-03-14,1769.75,Borrowed
+employee_id,name,department,hire_date,salary
+E001,Diya,Mathematics,2023-02-14,78613.34
+E002,Arjun,Physics,2023-11-01,88473.89
+E003,Diya,Mathematics,2023-07-29,9363.34
+E004,Asha,Computer Science,2023-08-15,2605.11
+E005,Neel,Mathematics,2023-05-28,4032.72
+E006,Diya,Computer Science,2023-06-23,42386.46
+E007,Arjun,Physics,2023-10-07,43109.05
+E008,Arjun,Mathematics,2023-01-30,61799.5
+E009,Kabir,Computer Science,2023-07-07,8418.82
+E010,Arjun,Computer Science,2023-03-18,63374.22
+E011,Diya,Mathematics,2023-11-05,44918.59
+E012,Kabir,Mathematics,2023-03-03,58680.0
+E013,Neel,Mathematics,2023-05-04,20979.38
+E014,Arjun,Mathematics,2023-08-14,50536.24
+E015,Isha,Physics,2023-05-15,9229.3
+E016,Isha,Mathematics,2023-09-17,68850.17
+E017,Kabir,Mathematics,2023-05-26,21615.23
+E018,Diya,Physics,2023-04-29,44969.62
+E019,Meera,Physics,2023-10-25,5048.49
+E020,Ravi,Computer Science,2023-04-10,47085.43
+E021,Neel,Physics,2023-10-01,63833.91
+E022,Isha,Mathematics,2023-01-29,89232.57
+E023,Arjun,Computer Science,2023-09-11,43271.91
+E024,Arjun,Physics,2023-05-01,33372.76
+E025,Neel,Computer Science,2023-04-13,23954.08
+E026,Meera,Mathematics,2023-03-04,60222.85
+E027,Diya,Computer Science,2023-10-10,47272.54
+E028,Asha,Mathematics,2023-08-28,23031.25
+E029,Ravi,Physics,2023-08-13,5976.5
+E030,Asha,Computer Science,2023-05-28,32896.82
+E031,Neel,Computer Science,2023-10-01,85496.01
+E032,Neel,Mathematics,2023-10-10,4175.59
+E033,Meera,Computer Science,2023-02-19,59264.47
+E034,Kabir,Mathematics,2023-02-05,12773.55
+E035,Ravi,Computer Science,2023-07-25,17362.72
+E036,Asha,Mathematics,2023-06-16,54117.7
+E037,Meera,Mathematics,2023-05-15,48328.74
+E038,Ravi,Mathematics,2023-11-01,84918.74
+E039,Asha,Computer Science,2023-07-07,71870.07
+E040,Arjun,Physics,2023-08-14,84583.39
+E041,Ravi,Mathematics,2023-03-25,22140.48
+E042,Neel,Computer Science,2023-09-06,75410.91
+E043,Ravi,Physics,2023-10-28,84742.29
+E044,Ravi,Computer Science,2023-09-27,61587.51
+E045,Meera,Physics,2023-07-01,6290.65
+E046,Neel,Physics,2023-03-04,48937.13
+E047,Asha,Mathematics,2023-10-18,34256.81
+E048,Asha,Physics,2023-06-08,83480.77
+E049,Ravi,Mathematics,2023-07-28,20792.98
+E050,Neel,Mathematics,2023-10-06,63227.24
+E051,Isha,Physics,2023-11-05,36871.45
+E052,Ravi,Mathematics,2023-02-28,0.0
