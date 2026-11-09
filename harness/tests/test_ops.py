@@ -39,9 +39,9 @@ class TestOps(unittest.TestCase):
         expected_with_none = [{'name': None, 'city': 'new york'}, {'name': 'bob', 'city': None}]
         self.assertEqual(lowercase(['name', 'city'], rows_with_none), expected_with_none)
 
-        rows_with_missing_column = [{'name': 'Alice'}, {'name': 'Bob'}]
-        expected_with_missing_column = [{'name': 'alice'}, {'name': 'bob'}]
-        self.assertEqual(lowercase(['city'], rows_with_missing_column), expected_with_missing_column)
+        rows_with_missing_column = [{'age': 30}, {'age': 40}]
+        expected_with_missing_column = [{'age': 30}, {'age': 40}]
+        self.assertEqual(lowercase(['name'], rows_with_missing_column), expected_with_missing_column)
 
         # Input immutability
         original_rows = [{'name': 'Alice', 'city': 'NEW YORK'}, {'name': 'Bob', 'city': 'Los Angeles'}]
@@ -125,6 +125,10 @@ class TestOps(unittest.TestCase):
         expected_with_missing_column = [{'name': 'Alice'}, {'name': 'Bob'}]
         self.assertEqual(fill_missing('age', 30, rows_with_missing_column), expected_with_missing_column)
 
+        rows_with_whitespace = [{'name': 'Alice', 'age': '   '}, {'name': 'Bob', 'age': '   '}]
+        expected_with_whitespace = [{'name': 'Alice', 'age': 30}, {'name': 'Bob', 'age': 30}]
+        self.assertEqual(fill_missing('age', 30, rows_with_whitespace), expected_with_whitespace)
+
         # Input immutability
         original_rows = [{'name': 'Alice', 'age': None}, {'name': 'Bob', 'age': ''}]
         fill_missing('age', 30, original_rows)
@@ -151,7 +155,7 @@ class TestOps(unittest.TestCase):
         self.assertEqual(cast_number('amount', rows_with_none), expected_with_none)
 
         rows_with_malformed_numbers = [{'amount': '1,000,000.50'}, {'amount': 'abc'}]
-        expected_with_malformed_numbers = [{'amount': '1,000,000.50'}, {'amount': 'abc'}]
+        expected_with_malformed_numbers = [{'amount': 1000000.5}, {'amount': 'abc'}]
         self.assertEqual(cast_number('amount', rows_with_malformed_numbers), expected_with_malformed_numbers)
 
         rows_with_missing_column = [{'name': 'Alice'}, {'name': 'Bob'}]
@@ -191,6 +195,10 @@ class TestOps(unittest.TestCase):
         expected_with_no_empty = [{'name': 'Alice', 'age': 30}, {'name': 'Bob', 'age': 40}]
         self.assertEqual(drop_empty_rows(rows_with_no_empty), expected_with_no_empty)
 
+        rows_with_whitespace = [{'name': '   ', 'age': '   '}, {'name': 'Bob', 'age': 40}]
+        expected_with_whitespace = [{'name': 'Bob', 'age': 40}]
+        self.assertEqual(drop_empty_rows(rows_with_whitespace), expected_with_whitespace)
+
         # Input immutability
         original_rows = [
             {'name': 'Alice', 'age': 30},
@@ -223,7 +231,8 @@ class TestOps(unittest.TestCase):
             {'id': 1, 'name': 'Alice'},
             {'id': 1, 'name': 'Bob'},
             {'id': 2, 'name': 'Alice'},
-            {'id': 2, 'name': 'Bob'}
+            {'id': 2, 'name': 'Bob'},
+            {'id': 1, 'name': 'Alice'}
         ]
         expected_with_multiple_keys = [
             {'id': 1, 'name': 'Alice'},
@@ -250,12 +259,8 @@ class TestOps(unittest.TestCase):
             {'name': 'Bob'},
             {'name': 'Alice'}
         ]
-        expected_with_missing_key = [
-            {'name': 'Alice'},
-            {'name': 'Bob'},
-            {'name': 'Alice'}
-        ]
-        self.assertEqual(dedupe(['id'], rows_with_missing_key), expected_with_missing_key)
+        with self.assertRaises(KeyError):
+            dedupe(['id'], rows_with_missing_key)
 
         # Row order preservation
         rows_with_order = [
