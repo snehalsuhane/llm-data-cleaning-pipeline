@@ -71,3 +71,25 @@ def fill_missing(column, value, rows):
                 filled_row[col] = row[col]
         filled_rows.append(filled_row)
     return filled_rows
+
+def cast_number(column, rows):
+    casted_rows = []
+    for row in rows:
+        casted_row = {}
+        for col in row:
+            if col == column and isinstance(row[col], str):
+                original_value = row[col].strip()
+                if original_value.replace(',', '', 1).replace('.', '', 1).isdigit():
+                    try:
+                        # Try to convert to float first to handle decimal numbers
+                        casted_row[col] = float(original_value.replace(',', ''))
+                    except ValueError:
+                        # Fallback to int if conversion to float fails
+                        casted_row[col] = int(original_value.replace(',', ''))
+                else:
+                    # Preserve the original value if it's not a valid number
+                    casted_row[col] = original_value
+            else:
+                casted_row[col] = row[col]
+        casted_rows.append(casted_row)
+    return casted_rows
