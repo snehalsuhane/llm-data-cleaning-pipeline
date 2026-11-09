@@ -99,7 +99,7 @@ def cast_number(column, rows):
 def drop_empty_rows(rows):
     dropped_rows = []
     for row in rows:
-        if any(value is not None and value.strip() != "" for value in row.values()):
+        if not all(value is None or value == "" or (isinstance(value, str) and value.strip() == "") for value in row.values()):
             dropped_rows.append(row)
     return dropped_rows
 
