@@ -6,9 +6,8 @@ from harness.runner import _execute_step
 class TestReferencePlans(unittest.TestCase):
 
     def _convert_step(self, step):
-        """Convert step format from {'operation': '...', ...} to {'op': '...', 'args': {...}}."""
-        op = step.pop('operation')
-        return {'op': op, 'args': step}
+        """Convert step format from {'operation': '...', ...} to {'op': '...', 'args': {...}} without mutating the original step."""
+        return {'op': step['operation'], 'args': {k: v for k, v in step.items() if k != 'operation'}}
 
     def _load_case(self, case_path):
         """Load a case from a JSON file."""
@@ -22,23 +21,32 @@ class TestReferencePlans(unittest.TestCase):
             rows = _execute_step(step, rows)
         return rows
 
+    def _rows_to_dict(self, rows, columns):
+        """Convert list of rows to list of dictionaries using the given columns."""
+        return [dict(zip(columns, row)) for row in rows]
+
     def test_reference_plans(self):
         """Test all reference plans in eval/cases/."""
         cases_dir = Path('eval/cases/')
-        for case_file in cases_dir.glob('*.json'):
+        case_files = sorted(cases_dir.glob('*.json'))  # Sort case files for deterministic test order
+        for case_file in case_files:
             with self.subTest(case=case_file.stem):
                 case_data = self._load_case(case_file)
                 input_data = case_data['input_data']
                 expected_output = case_data['expected_output']
 
+                # Convert input_data.rows and expected_output.rows into dictionaries using their respective columns
+                input_rows = self._rows_to_dict(input_data['rows'], input_data['columns'])
+                expected_rows = self._rows_to_dict(expected_output['rows'], expected_output['columns'])
+
                 # Convert reference plan steps to the required format
                 steps = [self._convert_step(step) for step in case_data['reference_plan']]
 
                 # Execute the plan
-                result = self._execute_plan(steps, input_data['rows'])
+                result = self._execute_plan(steps, input_rows)
 
                 # Compare the result with the expected output
-                self.assertEqual(result, expected_output['rows'], f"Case {case_file.stem} failed")
+                self.assertEqual(result, expected_rows, f"Case {case_file.stem} failed")
 
 if __name__ == '__main__':
     unittest.main()
