@@ -47,3 +47,15 @@ def normalise_dates(column, rows):
                 normalised_row[col] = row[col]
         normalised_rows.append(normalised_row)
     return normalised_rows
+
+def map_values(column, mapping, rows):
+    mapped_rows = []
+    for row in rows:
+        mapped_row = {}
+        for col in row:
+            if col == column and row[col] in mapping:
+                mapped_row[col] = mapping[row[col]]
+            else:
+                mapped_row[col] = row[col]
+        mapped_rows.append(mapped_row)
+    return mapped_rows
