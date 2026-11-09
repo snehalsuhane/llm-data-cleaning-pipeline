@@ -1,63 +1,37 @@
-order_id,customer,status,order_date,amount
-1, Ivan ,cancelled,26/12/2023,"7,772.13"
-2, Charlie ,COMPLETED,26/04/2023,"2,677.16"
-3, David ,pending,19/10/2023,178.37
-4, Charlie ,cancelled,19/12/2023,"8,906.49"
-5,,cancelled,27/07/2023,"6,918.25"
-6, Frank ,COMPLETED,07/02/2023,"3,115.51"
-7, Eve ,cancelled,23/03/2023,"1,096.89"
-8, Bob ,cancelled,18/02/2023,
-9, Frank ,pending,17/11/2023,"7,414.26"
-10, Eve ,pending,26/06/2023,"3,534.32"
-11, Heidi ,COMPLETED,08/04/2023,"1,778.48"
-12,Eve,,2023-05-07,7011.39
-13,Alice,Cancelled,2023-12-15,3983.65
-14,Alice,Cancelled,2024-01-01,6282.98
-15,Frank,Completed,2023-08-30,5711.97
-16,Judy,Cancelled,2023-03-19,2176.03
-17,Heidi,Cancelled,2023-12-17,8955.68
-18,Judy,Cancelled,2023-01-23,2573.93
-19,Alice,Pending,2023-01-08,5262.34
-20,Judy,Cancelled,2023-10-12,4934.50
-21,Frank,Cancelled,2023-04-12,3700.33
-22,Frank,Completed,2023-02-27,7558.70
-23,Judy,Cancelled,2023-01-31,8990.37
-24,Alice,Cancelled,2023-11-16,4318.11
-25,Charlie,Pending,2023-11-25,6642.90
-26,Alice,Cancelled,2023-11-29,2713.92
-27,Bob,Completed,2023-02-08,159.98
-28,Eve,Pending,2023-12-19,4760.93
-29,David,Pending,2023-05-24,4399.99
-30,Eve,Pending,2023-09-20,6784.54
-,,,,
-31,Judy,Completed,2023-10-07,7199.09
-32,Bob,Completed,2023-09-09,2768.93
-33,Grace,Completed,2023-10-08,7955.49
-34,Heidi,Pending,2023-06-12,2344.11
-35,Charlie,Cancelled,2023-03-09,761.80
-36,Heidi,Completed,,3172.28
-37,Heidi,Pending,2023-05-21,8130.41
-38,Charlie,Completed,2023-10-01,4578.12
-39,Frank,Pending,2023-01-18,6341.94
-40,Ivan,Completed,2023-02-07,4588.99
-41,Grace,Cancelled,2023-03-13,8903.69
-42,Heidi,Completed,2023-03-09,2162.56
-43,Judy,Completed,2023-09-28,1104.44
-44,Frank,Completed,2023-03-16,8192.35
-45,Bob,Completed,2023-11-22,6181.47
-46,Grace,Completed,2023-10-22,8667.45
-47,Ivan,Completed,2023-04-23,2064.05
-48,Charlie,Cancelled,2023-01-03,3070.43
-49,Alice,Cancelled,2023-12-23,1985.64
-50,Charlie,Pending,2023-04-07,4938.28
-51,Bob,Pending,2023-02-18,3583.25
-52,Ivan,Pending,2023-11-23,7940.79
-53,Grace,Pending,2023-05-24,8289.58
-54,Charlie,Cancelled,2023-11-14,6232.55
-55,Frank,Cancelled,2023-10-31,8440.09
-56,Judy,Completed,2023-01-09,404.27
-14,Alice,Cancelled,2024-01-01,6282.98
-8,Bob,Cancelled,2023-02-18,2503.01
-13,Alice,Cancelled,2023-12-15,3983.65
-2,Charlie,Completed,2023-04-26,2677.16
-11,Heidi,Completed,2023-04-08,1778.48
+record_id,name,category,event_date,amount,status
+ORD001, Order 01,Electronics,13/01/2025,1200.5,Paid
+ORD002,Order 02,books,14/01/2025,1217.75,Pending
+ORD003,Order 03,Clothing,15-01-2025,1235,Paid
+ORD004,Order 04,Grocery,16/01/2025,"1,252.25",Pending
+ORD005, Order 05,Electronics,17/01/2025,1269.5,Paid
+ORD006,Order 06,books,18/01/2025,1286.75,Pending
+ORD007,Order 07,Clothing,19/01/2025,1304,PAID
+ORD008,Order 08,Grocery,20-01-2025,1321.25,Pending
+ORD009,Order 09,Electronics,21/01/2025,"1,338.50",Paid
+ORD010, Order 10 ,Books,22/01/2025,1355.75,Pending
+ORD011,Order 11,Clothing,23/01/2025,,Paid
+ORD012,Order 12,Grocery,24/01/2025,1390.25,Pending
+ORD013,Order 13,electronics,25/01/2025,1407.5,Paid
+ORD014,Order 14,Books,26/01/2025,1424.75,Pending
+ORD015,Order 15,Clothing,27-01-2025,1442,Paid
+ORD016,Order 16,Grocery,28/01/2025,1459.25,PENDING
+ORD017,Order 17,Electronics,13/02/2025,"1,476.50",Paid
+ORD018, Order 18,Books,14/02/2025,1493.75,Pending
+ORD019,Order 19,Clothing,15/02/2025,1511,Paid
+ORD020,Order 20,Grocery,16/02/2025,1528.25,Pending
+ORD021,Order 21,electronics,17/02/2025,1545.5,Paid
+ORD022,Order 22,Books,18/02/2025,1562.75,Pending
+ORD023,Order 23,Clothing,19/02/2025,1580,Paid
+ORD024,Order 24,Grocery,20/02/2025,1597.25,Pending
+ORD025,Order 25,Electronics,21/02/2025,1614.5,Paid
+ORD026,Order 26,Books,22-02-2025,1631.75,Pending
+ORD027,Order 27,Clothing,23/02/2025,1649,Paid
+ORD028,Order 28,Grocery,24/02/2025,"1,666.25",Pending
+ORD029,Order 29,Electronics,25/02/2025,1683.5,Paid
+ORD030,Order 30,Books,26/02/2025,1700.75,Pending
+ORD031,Order 31,Clothing,27/02/2025,1718,Paid
+ORD032,Order 32,Grocery,28/02/2025,1735.25,Pending
+ORD033,Order 33,Electronics,13/03/2025,1752.5,Paid
+ORD034,Order 34,Books,14/03/2025,1769.75,Pending
+,,,,,
+ORD001, Order 01,Electronics,13/01/2025,1200.5,Paid

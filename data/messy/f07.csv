@@ -1,39 +1,37 @@
-visitor_id,name,visit_date,location,age
-1,,31/07/2023, Delhi ,38
-2, Ivan ,19/09/2023, Delhi ,61
-3, Alice ,22/05/2023,,47
-4, Alice ,19/11/2023, Mumbai ,56
-5, Eve ,21/10/2023, Bhilai ,43
-6, Alice ,08/05/2023, Mumbai ,24
-7,Grace,2023-07-12,Bhilai,67
-8,Frank,2023-05-18,Raipur,57
-9,Judy,2023-01-27,Raipur,62
-10,Ivan,2023-11-11,Mumbai,59
-11,Bob,2023-10-16,Bhilai,52
-12,Judy,2023-09-30,Bhilai,26
-13,Heidi,2023-04-24,Bhilai,34
-14,Judy,2023-08-12,Raipur,62
-15,Heidi,,Bhilai,67
-16,Ivan,2023-01-12,Mumbai,18
-17,David,2023-02-13,Bhilai,22
-18,Alice,2023-12-21,Bhilai,62
-,,,,
-19,Alice,2023-08-12,Bhilai,22
-20,Heidi,2023-04-09,Raipur,37
-21,Heidi,2023-03-23,Bhilai,
-22,Frank,2023-02-23,Delhi,63
-23,Grace,2023-09-10,Raipur,59
-24,Bob,2023-12-11,Delhi,59
-25,David,2023-05-05,Raipur,39
-26,Ivan,2023-10-16,Delhi,60
-27,Charlie,2023-07-10,Bhilai,24
-28,Judy,2023-03-01,Mumbai,55
-29,Eve,2023-11-02,Raipur,23
-30,Eve,2023-07-04,Mumbai,47
-31,Bob,2023-10-17,Raipur,54
-32,Charlie,2023-12-05,Raipur,57
-33,Alice,2023-05-11,Delhi,39
-34,Judy,2023-10-17,Bhilai,45
-34,Judy,2023-10-17,Bhilai,45
-34,Judy,2023-10-17,Bhilai,45
-16,Ivan,2023-01-12,Mumbai,18
+record_id,name,category,event_date,amount,status
+PAT001, Client 01,General,13/01/2025,1200.5,Open
+PAT002,Client 02,dental,14/01/2025,1217.75,Closed
+PAT003,Client 03,Vision,15-01-2025,1235,Open
+PAT004,Client 04,Wellness,16/01/2025,"1,252.25",Closed
+PAT005, Client 05,General,17/01/2025,1269.5,Open
+PAT006,Client 06,dental,18/01/2025,1286.75,Closed
+PAT007,Client 07,Vision,19/01/2025,1304,OPEN
+PAT008,Client 08,Wellness,20-01-2025,1321.25,Closed
+PAT009,Client 09,General,21/01/2025,"1,338.50",Open
+PAT010, Client 10 ,Dental,22/01/2025,1355.75,Closed
+PAT011,Client 11,Vision,23/01/2025,,Open
+PAT012,Client 12,Wellness,24/01/2025,1390.25,Closed
+PAT013,Client 13,general,25/01/2025,1407.5,Open
+PAT014,Client 14,Dental,26/01/2025,1424.75,Closed
+PAT015,Client 15,Vision,27-01-2025,1442,Open
+PAT016,Client 16,Wellness,28/01/2025,1459.25,CLOSED
+PAT017,Client 17,General,13/02/2025,"1,476.50",Open
+PAT018, Client 18,Dental,14/02/2025,1493.75,Closed
+PAT019,Client 19,Vision,15/02/2025,1511,Open
+PAT020,Client 20,Wellness,16/02/2025,1528.25,Closed
+PAT021,Client 21,general,17/02/2025,1545.5,Open
+PAT022,Client 22,Dental,18/02/2025,1562.75,Closed
+PAT023,Client 23,Vision,19/02/2025,1580,Open
+PAT024,Client 24,Wellness,20/02/2025,1597.25,Closed
+PAT025,Client 25,General,21/02/2025,1614.5,Open
+PAT026,Client 26,Dental,22-02-2025,1631.75,Closed
+PAT027,Client 27,Vision,23/02/2025,1649,Open
+PAT028,Client 28,Wellness,24/02/2025,"1,666.25",Closed
+PAT029,Client 29,General,25/02/2025,1683.5,Open
+PAT030,Client 30,Dental,26/02/2025,1700.75,Closed
+PAT031,Client 31,Vision,27/02/2025,1718,Open
+PAT032,Client 32,Wellness,28/02/2025,1735.25,Closed
+PAT033,Client 33,General,13/03/2025,1752.5,Open
+PAT034,Client 34,Dental,14/03/2025,1769.75,Closed
+,,,,,
+PAT001, Client 01,General,13/01/2025,1200.5,Open

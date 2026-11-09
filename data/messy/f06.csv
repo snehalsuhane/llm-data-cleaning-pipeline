@@ -1,73 +1,37 @@
-item_id,item,category,quantity,unit_price
-1, Item-1 ,clothing,68,"2,788.96"
-2, Item-2 ,clothing,407,"4,692.24"
-3, Item-3 ,FURNITURE,366,"3,812.31"
-4, Item-4 ,FURNITURE,80,"4,830.77"
-5, Item-5 ,electronics,253,"3,250.09"
-6, Item-6 ,FURNITURE,391,"2,562.89"
-7, Item-7 ,FURNITURE,242,"1,093.35"
-8, Item-8 ,electronics,217,326.89
-9, Item-9 ,BOOKS,345,823.54
-10, Item-10 ,FURNITURE,29,"3,493.74"
-11, Item-11 ,clothing,480,"1,702.05"
-12, Item-12 ,clothing,49,"4,209.70"
-13, Item-13 ,clothing,136,"3,243.80"
-14,Item-14,Clothing,324,
-15,Item-15,Books,90,1007.78
-16,Item-16,Clothing,14,1838.08
-17,Item-17,Clothing,294,1463.97
-18,Item-18,Books,357,591.06
-19,,Electronics,116,743.05
-20,Item-20,Clothing,242,2679.53
-21,Item-21,Clothing,401,2157.62
-22,Item-22,Electronics,401,1843.74
-23,Item-23,Books,454,1589.44
-24,Item-24,Books,241,2144.88
-25,Item-25,Clothing,80,3833.20
-26,Item-26,Furniture,239,2825.70
-27,Item-27,Furniture,425,3168.99
-28,Item-28,Furniture,115,784.21
-29,Item-29,Clothing,480,4135.42
-30,Item-30,Books,292,2643.56
-31,Item-31,Books,296,2153.36
-32,Item-32,Electronics,463,2277.78
-33,Item-33,Clothing,22,3184.48
-34,Item-34,Electronics,15,3709.97
-35,Item-35,Clothing,189,4487.89
-,,,,
-36,Item-36,Books,262,4318.54
-37,Item-37,Books,50,4637.74
-38,Item-38,Electronics,248,806.95
-39,Item-39,Electronics,439,4434.20
-40,Item-40,Furniture,437,1221.08
-41,Item-41,Electronics,203,4923.88
-42,Item-42,Books,19,1367.66
-43,Item-43,Electronics,384,1578.11
-44,Item-44,Books,342,2115.72
-45,Item-45,Furniture,489,4696.15
-46,Item-46,Clothing,443,3844.95
-47,Item-47,Electronics,36,969.12
-48,Item-48,Furniture,,1058.02
-49,Item-49,Electronics,70,1195.75
-50,Item-50,Clothing,100,4101.96
-51,Item-51,Books,398,232.64
-52,Item-52,Electronics,200,4107.69
-53,Item-53,Electronics,377,1398.19
-54,Item-54,Furniture,426,4636.64
-55,Item-55,Furniture,423,466.65
-56,Item-56,Books,276,3865.43
-57,Item-57,Books,294,3391.54
-58,Item-58,Books,205,3305.34
-59,Item-59,Clothing,246,4856.99
-60,Item-60,Furniture,8,3293.85
-61,Item-61,Books,113,2907.65
-62,Item-62,Electronics,102,184.73
-63,Item-63,Books,49,1685.90
-64,Item-64,,20,1801.31
-65,Item-65,Furniture,111,4261.60
-44,Item-44,Books,342,2115.72
-19,Item-19,Electronics,116,743.05
-25,Item-25,Clothing,80,3833.20
-6,Item-6,Furniture,391,2562.89
-7,Item-7,Furniture,242,1093.35
-57,Item-57,Books,294,3391.54
+record_id,name,category,event_date,amount,status
+EVE001, Attendee 01,Technology,13/01/2025,1200.5,Registered
+EVE002,Attendee 02,arts,14/01/2025,1217.75,Waitlisted
+EVE003,Attendee 03,Music,15-01-2025,1235,Registered
+EVE004,Attendee 04,Sports,16/01/2025,"1,252.25",Waitlisted
+EVE005, Attendee 05,Technology,17/01/2025,1269.5,Registered
+EVE006,Attendee 06,arts,18/01/2025,1286.75,Waitlisted
+EVE007,Attendee 07,Music,19/01/2025,1304,REGISTERED
+EVE008,Attendee 08,Sports,20-01-2025,1321.25,Waitlisted
+EVE009,Attendee 09,Technology,21/01/2025,"1,338.50",Registered
+EVE010, Attendee 10 ,Arts,22/01/2025,1355.75,Waitlisted
+EVE011,Attendee 11,Music,23/01/2025,,Registered
+EVE012,Attendee 12,Sports,24/01/2025,1390.25,Waitlisted
+EVE013,Attendee 13,technology,25/01/2025,1407.5,Registered
+EVE014,Attendee 14,Arts,26/01/2025,1424.75,Waitlisted
+EVE015,Attendee 15,Music,27-01-2025,1442,Registered
+EVE016,Attendee 16,Sports,28/01/2025,1459.25,WAITLISTED
+EVE017,Attendee 17,Technology,13/02/2025,"1,476.50",Registered
+EVE018, Attendee 18,Arts,14/02/2025,1493.75,Waitlisted
+EVE019,Attendee 19,Music,15/02/2025,1511,Registered
+EVE020,Attendee 20,Sports,16/02/2025,1528.25,Waitlisted
+EVE021,Attendee 21,technology,17/02/2025,1545.5,Registered
+EVE022,Attendee 22,Arts,18/02/2025,1562.75,Waitlisted
+EVE023,Attendee 23,Music,19/02/2025,1580,Registered
+EVE024,Attendee 24,Sports,20/02/2025,1597.25,Waitlisted
+EVE025,Attendee 25,Technology,21/02/2025,1614.5,Registered
+EVE026,Attendee 26,Arts,22-02-2025,1631.75,Waitlisted
+EVE027,Attendee 27,Music,23/02/2025,1649,Registered
+EVE028,Attendee 28,Sports,24/02/2025,"1,666.25",Waitlisted
+EVE029,Attendee 29,Technology,25/02/2025,1683.5,Registered
+EVE030,Attendee 30,Arts,26/02/2025,1700.75,Waitlisted
+EVE031,Attendee 31,Music,27/02/2025,1718,Registered
+EVE032,Attendee 32,Sports,28/02/2025,1735.25,Waitlisted
+EVE033,Attendee 33,Technology,13/03/2025,1752.5,Registered
+EVE034,Attendee 34,Arts,14/03/2025,1769.75,Waitlisted
+,,,,,
+EVE001, Attendee 01,Technology,13/01/2025,1200.5,Registered

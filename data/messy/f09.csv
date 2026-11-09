@@ -1,51 +1,37 @@
-vehicle_id,model,fuel_type,service_date,mileage
-1,City,petrol,29/04/2023,145789
-2,Creta,DIESEL,08/10/2023,122535
-3,Creta,electric,05/12/2023,95429
-4,Nexon,DIESEL,26/07/2023,2993
-5,Swift,petrol,03/10/2023,
-6,Swift,DIESEL,13/12/2023,47565
-7,Creta,electric,03/06/2023,97261
-8,Nexon,electric,09/04/2023,8726
-9,Nexon,petrol,29/08/2023,4358
-10,Swift,Petrol,2023-10-31,29217
-11,City,Electric,2023-08-26,5246
-12,Nexon,Diesel,2023-04-13,97945
-13,Swift,Diesel,2023-10-09,47822
-14,Creta,Diesel,2023-09-11,31831
-15,Nexon,Electric,2023-01-06,114791
-16,Swift,Diesel,2023-09-20,142364
-17,Swift,Electric,2023-06-07,140316
-18,Nexon,Electric,2023-01-15,86869
-19,Nexon,Electric,2023-02-14,108129
-20,Creta,Petrol,2023-08-29,127935
-21,City,Electric,2023-01-28,85581
-22,Nexon,Diesel,2023-10-02,117220
-23,City,Electric,2023-06-30,78193
-24,Creta,Diesel,2023-03-17,145171
-,,,,
-25,Nexon,Petrol,2023-02-27,79145
-26,Nexon,Electric,,42101
-27,Nexon,Electric,2023-02-09,147114
-28,Creta,Electric,2023-12-27,115695
-29,Nexon,Diesel,2023-07-15,5405
-30,,,2023-12-18,106018
-31,Nexon,Electric,2023-07-17,84176
-32,Creta,Diesel,2023-10-20,87401
-33,Nexon,Diesel,2023-09-19,86048
-34,Nexon,Electric,2023-03-05,2431
-35,City,Diesel,2023-04-21,109189
-36,Creta,Petrol,2023-07-20,148102
-37,Creta,Petrol,2023-09-28,72806
-38,Swift,Diesel,2023-01-02,76881
-39,Nexon,Petrol,2023-11-03,127923
-40,City,Diesel,2023-05-21,21846
-41,Nexon,Electric,2023-10-30,1484
-42,City,Electric,2023-08-11,49732
-43,Swift,Electric,2023-11-26,3761
-44,City,Electric,2023-09-02,36294
-45,City,Electric,2023-10-03,108313
-27,Nexon,Electric,2023-02-09,147114
-14,Creta,Diesel,2023-09-11,31831
-32,Creta,Diesel,2023-10-20,87401
-4,Nexon,Diesel,2023-07-26,2993
+record_id,name,category,event_date,amount,status
+SEN001, Sensor 01,Temperature,13/01/2025,1200.5,Normal
+SEN002,Sensor 02,humidity,14/01/2025,1217.75,Warning
+SEN003,Sensor 03,Pressure,15-01-2025,1235,Normal
+SEN004,Sensor 04,Light,16/01/2025,"1,252.25",Warning
+SEN005, Sensor 05,Temperature,17/01/2025,1269.5,Normal
+SEN006,Sensor 06,humidity,18/01/2025,1286.75,Warning
+SEN007,Sensor 07,Pressure,19/01/2025,1304,NORMAL
+SEN008,Sensor 08,Light,20-01-2025,1321.25,Warning
+SEN009,Sensor 09,Temperature,21/01/2025,"1,338.50",Normal
+SEN010, Sensor 10 ,Humidity,22/01/2025,1355.75,Warning
+SEN011,Sensor 11,Pressure,23/01/2025,,Normal
+SEN012,Sensor 12,Light,24/01/2025,1390.25,Warning
+SEN013,Sensor 13,temperature,25/01/2025,1407.5,Normal
+SEN014,Sensor 14,Humidity,26/01/2025,1424.75,Warning
+SEN015,Sensor 15,Pressure,27-01-2025,1442,Normal
+SEN016,Sensor 16,Light,28/01/2025,1459.25,WARNING
+SEN017,Sensor 17,Temperature,13/02/2025,"1,476.50",Normal
+SEN018, Sensor 18,Humidity,14/02/2025,1493.75,Warning
+SEN019,Sensor 19,Pressure,15/02/2025,1511,Normal
+SEN020,Sensor 20,Light,16/02/2025,1528.25,Warning
+SEN021,Sensor 21,temperature,17/02/2025,1545.5,Normal
+SEN022,Sensor 22,Humidity,18/02/2025,1562.75,Warning
+SEN023,Sensor 23,Pressure,19/02/2025,1580,Normal
+SEN024,Sensor 24,Light,20/02/2025,1597.25,Warning
+SEN025,Sensor 25,Temperature,21/02/2025,1614.5,Normal
+SEN026,Sensor 26,Humidity,22-02-2025,1631.75,Warning
+SEN027,Sensor 27,Pressure,23/02/2025,1649,Normal
+SEN028,Sensor 28,Light,24/02/2025,"1,666.25",Warning
+SEN029,Sensor 29,Temperature,25/02/2025,1683.5,Normal
+SEN030,Sensor 30,Humidity,26/02/2025,1700.75,Warning
+SEN031,Sensor 31,Pressure,27/02/2025,1718,Normal
+SEN032,Sensor 32,Light,28/02/2025,1735.25,Warning
+SEN033,Sensor 33,Temperature,13/03/2025,1752.5,Normal
+SEN034,Sensor 34,Humidity,14/03/2025,1769.75,Warning
+,,,,,
+SEN001, Sensor 01,Temperature,13/01/2025,1200.5,Normal
