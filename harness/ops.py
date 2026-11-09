@@ -93,3 +93,10 @@ def cast_number(column, rows):
                 casted_row[col] = row[col]
         casted_rows.append(casted_row)
     return casted_rows
+
+def drop_empty_rows(rows):
+    dropped_rows = []
+    for row in rows:
+        if any(value is not None and value.strip() != "" for value in row.values()):
+            dropped_rows.append(row)
+    return dropped_rows
