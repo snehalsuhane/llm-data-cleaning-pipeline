@@ -1,37 +1,59 @@
-record_id,name,category,event_date,amount,status
-ORD001, Order 01,Electronics,13/01/2025,1200.5,Paid
-ORD002,Order 02,books,14/01/2025,1217.75,Pending
-ORD003,Order 03,Clothing,15-01-2025,1235,Paid
-ORD004,Order 04,Grocery,16/01/2025,"1,252.25",Pending
-ORD005, Order 05,Electronics,17/01/2025,1269.5,Paid
-ORD006,Order 06,books,18/01/2025,1286.75,Pending
-ORD007,Order 07,Clothing,19/01/2025,1304,PAID
-ORD008,Order 08,Grocery,20-01-2025,1321.25,Pending
-ORD009,Order 09,Electronics,21/01/2025,"1,338.50",Paid
-ORD010, Order 10 ,Books,22/01/2025,1355.75,Pending
-ORD011,Order 11,Clothing,23/01/2025,,Paid
-ORD012,Order 12,Grocery,24/01/2025,1390.25,Pending
-ORD013,Order 13,electronics,25/01/2025,1407.5,Paid
-ORD014,Order 14,Books,26/01/2025,1424.75,Pending
-ORD015,Order 15,Clothing,27-01-2025,1442,Paid
-ORD016,Order 16,Grocery,28/01/2025,1459.25,PENDING
-ORD017,Order 17,Electronics,13/02/2025,"1,476.50",Paid
-ORD018, Order 18,Books,14/02/2025,1493.75,Pending
-ORD019,Order 19,Clothing,15/02/2025,1511,Paid
-ORD020,Order 20,Grocery,16/02/2025,1528.25,Pending
-ORD021,Order 21,electronics,17/02/2025,1545.5,Paid
-ORD022,Order 22,Books,18/02/2025,1562.75,Pending
-ORD023,Order 23,Clothing,19/02/2025,1580,Paid
-ORD024,Order 24,Grocery,20/02/2025,1597.25,Pending
-ORD025,Order 25,Electronics,21/02/2025,1614.5,Paid
-ORD026,Order 26,Books,22-02-2025,1631.75,Pending
-ORD027,Order 27,Clothing,23/02/2025,1649,Paid
-ORD028,Order 28,Grocery,24/02/2025,"1,666.25",Pending
-ORD029,Order 29,Electronics,25/02/2025,1683.5,Paid
-ORD030,Order 30,Books,26/02/2025,1700.75,Pending
-ORD031,Order 31,Clothing,27/02/2025,1718,Paid
-ORD032,Order 32,Grocery,28/02/2025,1735.25,Pending
-ORD033,Order 33,Electronics,13/03/2025,1752.5,Paid
-ORD034,Order 34,Books,14/03/2025,1769.75,Pending
-,,,,,
-ORD001, Order 01,Electronics,13/01/2025,1200.5,Paid
+order_id,customer,status,order_date,amount
+O001,  Ravi  ,Pending,06/10/2023,"4,080.06"
+O002,Isha,PENDING,2023-05-08,2456.0
+O003,  Asha  ,Pending,13/03/2023,"1,743.01"
+O004,Isha,Cancelled,2023-10-03,6748.11
+O005,  Diya  ,CANCELLED,25/07/2023,"7,125.81"
+O006,Arjun,Pending,2023-06-28,3652.79
+O007,  Meera  ,Pending,06/06/2023,5458.37
+O008,Ravi,COMPLETED,2023-02-17,3407.5
+O009,Isha,Pending,2023-03-09,3712.87
+O010,Ravi,Completed,2023-07-29,5092.33
+O011,Kabir,Pending,2023-04-20,2808.96
+O012,Asha,Pending,2023-05-19,7164.43
+O013,Asha,Cancelled,2023-08-24,7582.42
+O014,Arjun,Completed,2023-06-30,6711.88
+O015,Meera,Pending,2023-09-02,5169.34
+O016,Arjun,Cancelled,2023-09-03,8694.27
+O017,Isha,Pending,2023-02-04,197.41
+O018,Asha,Cancelled,2023-05-07,8000.55
+O019,Isha,Completed,2023-10-24,6008.49
+O020,Diya,Pending,2023-04-24,3884.76
+O021,Ravi,Pending,2023-07-06,6461.99
+O022,Diya,Pending,2023-02-12,7186.98
+O023,Ravi,Pending,2023-09-12,1981.56
+O024,Isha,Cancelled,2023-01-15,761.23
+O025,Ravi,Pending,2023-06-01,4663.92
+O026,Meera,Cancelled,2023-06-02,5591.39
+O027,Asha,Completed,2023-04-21,5166.14
+O028,Ravi,Cancelled,2023-05-27,7975.55
+,,,,
+O029,Neel,Pending,2023-06-30,3079.4
+O030,Isha,Completed,2023-09-21,4326.66
+O031,Neel,Pending,2023-06-16,3428.14
+O032,Meera,Pending,2023-05-22,6992.31
+O033,Ravi,Completed,2023-03-21,4251.81
+O034,Neel,Pending,2023-07-08,2973.55
+O035,Meera,Completed,2023-11-03,7919.43
+O036,Arjun,Pending,2023-10-13,463.48
+O037,Neel,Pending,2023-05-12,5388.81
+O038,Diya,Cancelled,2023-06-01,1563.39
+O039,Isha,Pending,2023-09-01,2530.06
+O040,Ravi,Completed,2023-07-19,3512.38
+O041,Meera,Pending,2023-09-24,928.07
+O042,Diya,Completed,2023-08-08,6131.21
+O043,Neel,Pending,2023-09-29,2413.99
+O044,Meera,Cancelled,2023-04-03,153.49
+O045,Isha,Pending,2023-07-02,5717.12
+O046,Meera,Pending,2023-05-01,2070.84
+O047,Asha,Pending,2023-10-18,1364.87
+O048,Diya,Cancelled,2023-03-02,5357.9
+O049,Isha,Completed,2023-02-08,1444.39
+O050,Meera,Cancelled,2023-06-05,6592.73
+O051,Arjun,Cancelled,2023-02-16,6325.54
+O052,Isha,Pending,2023-06-25,458.48
+O053,Ravi,Pending,2023-04-28,268.83
+O054,Ravi,Pending,2023-04-07,5997.1
+O055,Meera,Completed,2023-03-13,7419.06
+O056,Diya,Completed,2023-06-01,
+O003,  Asha  ,Pending,13/03/2023,"1,743.01"

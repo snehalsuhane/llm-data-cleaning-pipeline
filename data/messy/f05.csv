@@ -1,37 +1,55 @@
-record_id,name,category,event_date,amount,status
-LIB001, Book 01,Fiction,13/01/2025,1200.5,Available
-LIB002,Book 02,science,14/01/2025,1217.75,Borrowed
-LIB003,Book 03,History,15-01-2025,1235,Available
-LIB004,Book 04,Romance,16/01/2025,"1,252.25",Borrowed
-LIB005, Book 05,Fiction,17/01/2025,1269.5,Available
-LIB006,Book 06,science,18/01/2025,1286.75,Borrowed
-LIB007,Book 07,History,19/01/2025,1304,AVAILABLE
-LIB008,Book 08,Romance,20-01-2025,1321.25,Borrowed
-LIB009,Book 09,Fiction,21/01/2025,"1,338.50",Available
-LIB010, Book 10 ,Science,22/01/2025,1355.75,Borrowed
-LIB011,Book 11,History,23/01/2025,,Available
-LIB012,Book 12,Romance,24/01/2025,1390.25,Borrowed
-LIB013,Book 13,fiction,25/01/2025,1407.5,Available
-LIB014,Book 14,Science,26/01/2025,1424.75,Borrowed
-LIB015,Book 15,History,27-01-2025,1442,Available
-LIB016,Book 16,Romance,28/01/2025,1459.25,BORROWED
-LIB017,Book 17,Fiction,13/02/2025,"1,476.50",Available
-LIB018, Book 18,Science,14/02/2025,1493.75,Borrowed
-LIB019,Book 19,History,15/02/2025,1511,Available
-LIB020,Book 20,Romance,16/02/2025,1528.25,Borrowed
-LIB021,Book 21,fiction,17/02/2025,1545.5,Available
-LIB022,Book 22,Science,18/02/2025,1562.75,Borrowed
-LIB023,Book 23,History,19/02/2025,1580,Available
-LIB024,Book 24,Romance,20/02/2025,1597.25,Borrowed
-LIB025,Book 25,Fiction,21/02/2025,1614.5,Available
-LIB026,Book 26,Science,22-02-2025,1631.75,Borrowed
-LIB027,Book 27,History,23/02/2025,1649,Available
-LIB028,Book 28,Romance,24/02/2025,"1,666.25",Borrowed
-LIB029,Book 29,Fiction,25/02/2025,1683.5,Available
-LIB030,Book 30,Science,26/02/2025,1700.75,Borrowed
-LIB031,Book 31,History,27/02/2025,1718,Available
-LIB032,Book 32,Romance,28/02/2025,1735.25,Borrowed
-LIB033,Book 33,Fiction,13/03/2025,1752.5,Available
-LIB034,Book 34,Science,14/03/2025,1769.75,Borrowed
-,,,,,
-LIB001, Book 01,Fiction,13/01/2025,1200.5,Available
+employee_id,name,department,hire_date,salary
+E001,  Diya  ,Mathematics,14/02/2023,"78,613.34"
+E002,Arjun,Physics,2023-11-01,88473.89
+E003,  Diya  ,Mathematics,29/07/2023,"9,363.34"
+E004,Asha,Computer Science,2023-08-15,2605.11
+E005,  Neel  ,Mathematics,28/05/2023,"4,032.72"
+E006,Diya,Computer Science,2023-06-23,42386.46
+E007,  Arjun  ,Physics,07/10/2023,43109.05
+E008,Arjun,Mathematics,2023-01-30,61799.5
+E009,Kabir,Computer Science,2023-07-07,8418.82
+E010,Arjun,Computer Science,2023-03-18,63374.22
+E011,Diya,Mathematics,2023-11-05,44918.59
+E012,Kabir,Mathematics,2023-03-03,58680.0
+E013,Neel,Mathematics,2023-05-04,20979.38
+E014,Arjun,Mathematics,2023-08-14,50536.24
+E015,Isha,Physics,2023-05-15,9229.3
+E016,Isha,Mathematics,2023-09-17,68850.17
+E017,Kabir,Mathematics,2023-05-26,21615.23
+E018,Diya,Physics,2023-04-29,44969.62
+E019,Meera,Physics,2023-10-25,5048.49
+E020,Ravi,Computer Science,2023-04-10,47085.43
+E021,Neel,Physics,2023-10-01,63833.91
+E022,Isha,Mathematics,2023-01-29,89232.57
+E023,Arjun,Computer Science,2023-09-11,43271.91
+E024,Arjun,Physics,2023-05-01,33372.76
+E025,Neel,Computer Science,2023-04-13,23954.08
+E026,Meera,Mathematics,2023-03-04,60222.85
+,,,,
+E027,Diya,Computer Science,2023-10-10,47272.54
+E028,Asha,Mathematics,2023-08-28,23031.25
+E029,Ravi,Physics,2023-08-13,5976.5
+E030,Asha,Computer Science,2023-05-28,32896.82
+E031,Neel,Computer Science,2023-10-01,85496.01
+E032,Neel,Mathematics,2023-10-10,4175.59
+E033,Meera,Computer Science,2023-02-19,59264.47
+E034,Kabir,Mathematics,2023-02-05,12773.55
+E035,Ravi,Computer Science,2023-07-25,17362.72
+E036,Asha,Mathematics,2023-06-16,54117.7
+E037,Meera,Mathematics,2023-05-15,48328.74
+E038,Ravi,Mathematics,2023-11-01,84918.74
+E039,Asha,Computer Science,2023-07-07,71870.07
+E040,Arjun,Physics,2023-08-14,84583.39
+E041,Ravi,Mathematics,2023-03-25,22140.48
+E042,Neel,Computer Science,2023-09-06,75410.91
+E043,Ravi,Physics,2023-10-28,84742.29
+E044,Ravi,Computer Science,2023-09-27,61587.51
+E045,Meera,Physics,2023-07-01,6290.65
+E046,Neel,Physics,2023-03-04,48937.13
+E047,Asha,Mathematics,2023-10-18,34256.81
+E048,Asha,Physics,2023-06-08,83480.77
+E049,Ravi,Mathematics,2023-07-28,20792.98
+E050,Neel,Mathematics,2023-10-06,63227.24
+E051,Isha,Physics,2023-11-05,36871.45
+E052,Ravi,Mathematics,2023-02-28,
+E003,  Diya  ,Mathematics,29/07/2023,"9,363.34"

@@ -1,37 +1,50 @@
-record_id,name,category,event_date,amount,status
-PAY001, Payment 01,Card,13/01/2025,1200.5,Settled
-PAY002,Payment 02,cash,14/01/2025,1217.75,Pending
-PAY003,Payment 03,Transfer,15-01-2025,1235,Settled
-PAY004,Payment 04,Wallet,16/01/2025,"1,252.25",Pending
-PAY005, Payment 05,Card,17/01/2025,1269.5,Settled
-PAY006,Payment 06,cash,18/01/2025,1286.75,Pending
-PAY007,Payment 07,Transfer,19/01/2025,1304,SETTLED
-PAY008,Payment 08,Wallet,20-01-2025,1321.25,Pending
-PAY009,Payment 09,Card,21/01/2025,"1,338.50",Settled
-PAY010, Payment 10 ,Cash,22/01/2025,1355.75,Pending
-PAY011,Payment 11,Transfer,23/01/2025,,Settled
-PAY012,Payment 12,Wallet,24/01/2025,1390.25,Pending
-PAY013,Payment 13,card,25/01/2025,1407.5,Settled
-PAY014,Payment 14,Cash,26/01/2025,1424.75,Pending
-PAY015,Payment 15,Transfer,27-01-2025,1442,Settled
-PAY016,Payment 16,Wallet,28/01/2025,1459.25,PENDING
-PAY017,Payment 17,Card,13/02/2025,"1,476.50",Settled
-PAY018, Payment 18,Cash,14/02/2025,1493.75,Pending
-PAY019,Payment 19,Transfer,15/02/2025,1511,Settled
-PAY020,Payment 20,Wallet,16/02/2025,1528.25,Pending
-PAY021,Payment 21,card,17/02/2025,1545.5,Settled
-PAY022,Payment 22,Cash,18/02/2025,1562.75,Pending
-PAY023,Payment 23,Transfer,19/02/2025,1580,Settled
-PAY024,Payment 24,Wallet,20/02/2025,1597.25,Pending
-PAY025,Payment 25,Card,21/02/2025,1614.5,Settled
-PAY026,Payment 26,Cash,22-02-2025,1631.75,Pending
-PAY027,Payment 27,Transfer,23/02/2025,1649,Settled
-PAY028,Payment 28,Wallet,24/02/2025,"1,666.25",Pending
-PAY029,Payment 29,Card,25/02/2025,1683.5,Settled
-PAY030,Payment 30,Cash,26/02/2025,1700.75,Pending
-PAY031,Payment 31,Transfer,27/02/2025,1718,Settled
-PAY032,Payment 32,Wallet,28/02/2025,1735.25,Pending
-PAY033,Payment 33,Card,13/03/2025,1752.5,Settled
-PAY034,Payment 34,Cash,14/03/2025,1769.75,Pending
-,,,,,
-PAY001, Payment 01,Card,13/01/2025,1200.5,Settled
+record_id,student_name,attendance_date,status,class
+A001,  Neel  ,09/02/2023,Absent,B
+A002,Meera,2023-01-30,PRESENT,B
+A003,  Arjun  ,16/04/2023,Absent,C
+A004,Asha,2023-01-13,Absent,B
+A005,  Kabir  ,18/01/2023,PRESENT,A
+A006,Neel,2023-04-10,Present,C
+A007,  Neel  ,02/06/2023,Absent,B
+A008,Asha,2023-03-16,ABSENT,A
+A009,Diya,2023-11-03,Absent,C
+A010,Meera,2023-03-21,Absent,C
+A011,Meera,2023-10-11,Absent,A
+A012,Meera,2023-06-26,Absent,C
+A013,Asha,2023-08-19,Present,A
+A014,Neel,2023-04-27,Absent,A
+A015,Ravi,2023-04-10,Present,A
+A016,Kabir,2023-03-19,Absent,A
+A017,Diya,2023-10-24,Present,C
+A018,Kabir,2023-04-09,Present,C
+A019,Neel,2023-05-11,Present,A
+A020,Diya,2023-10-09,Present,A
+A021,Asha,2023-03-28,Present,B
+A022,Ravi,2023-05-27,Absent,A
+A023,Meera,2023-03-19,Present,C
+A024,Asha,2023-07-24,Present,B
+,,,,
+A025,Asha,2023-09-04,Present,C
+A026,Meera,2023-04-01,Present,A
+A027,Arjun,2023-05-19,Present,B
+A028,Kabir,2023-05-22,Present,A
+A029,Asha,2023-05-26,Present,C
+A030,Kabir,2023-04-21,Absent,B
+A031,Arjun,2023-07-17,Absent,A
+A032,Diya,2023-04-09,Absent,A
+A033,Kabir,2023-09-17,Present,B
+A034,Isha,2023-04-17,Absent,B
+A035,Neel,2023-08-21,Present,C
+A036,Isha,2023-09-16,Present,C
+A037,Ravi,2023-02-13,Absent,B
+A038,Ravi,2023-04-30,Absent,C
+A039,Isha,2023-02-11,Absent,C
+A040,Asha,2023-04-10,Absent,C
+A041,Kabir,2023-05-17,Present,C
+A042,Neel,2023-07-07,Present,A
+A043,Meera,2023-07-15,Present,A
+A044,Meera,2023-10-10,Present,B
+A045,Isha,2023-10-11,Absent,B
+A046,Neel,2023-02-23,Present,C
+A047,Arjun,2023-01-25,Present,B
+A003,  Arjun  ,16/04/2023,Absent,C

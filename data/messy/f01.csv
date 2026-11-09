@@ -1,37 +1,35 @@
-record_id,name,category,event_date,amount,status
-STU001, Student 01,Computer Science,13/01/2025,1200.5,Active
-STU002,Student 02,mathematics,14/01/2025,1217.75,Inactive
-STU003,Student 03,Physics,15-01-2025,1235,Active
-STU004,Student 04,Biology,16/01/2025,"1,252.25",Inactive
-STU005, Student 05,Computer Science,17/01/2025,1269.5,Active
-STU006,Student 06,mathematics,18/01/2025,1286.75,Inactive
-STU007,Student 07,Physics,19/01/2025,1304,ACTIVE
-STU008,Student 08,Biology,20-01-2025,1321.25,Inactive
-STU009,Student 09,Computer Science,21/01/2025,"1,338.50",Active
-STU010, Student 10 ,Mathematics,22/01/2025,1355.75,Inactive
-STU011,Student 11,Physics,23/01/2025,,Active
-STU012,Student 12,Biology,24/01/2025,1390.25,Inactive
-STU013,Student 13,computer science,25/01/2025,1407.5,Active
-STU014,Student 14,Mathematics,26/01/2025,1424.75,Inactive
-STU015,Student 15,Physics,27-01-2025,1442,Active
-STU016,Student 16,Biology,28/01/2025,1459.25,INACTIVE
-STU017,Student 17,Computer Science,13/02/2025,"1,476.50",Active
-STU018, Student 18,Mathematics,14/02/2025,1493.75,Inactive
-STU019,Student 19,Physics,15/02/2025,1511,Active
-STU020,Student 20,Biology,16/02/2025,1528.25,Inactive
-STU021,Student 21,computer science,17/02/2025,1545.5,Active
-STU022,Student 22,Mathematics,18/02/2025,1562.75,Inactive
-STU023,Student 23,Physics,19/02/2025,1580,Active
-STU024,Student 24,Biology,20/02/2025,1597.25,Inactive
-STU025,Student 25,Computer Science,21/02/2025,1614.5,Active
-STU026,Student 26,Mathematics,22-02-2025,1631.75,Inactive
-STU027,Student 27,Physics,23/02/2025,1649,Active
-STU028,Student 28,Biology,24/02/2025,"1,666.25",Inactive
-STU029,Student 29,Computer Science,25/02/2025,1683.5,Active
-STU030,Student 30,Mathematics,26/02/2025,1700.75,Inactive
-STU031,Student 31,Physics,27/02/2025,1718,Active
-STU032,Student 32,Biology,28/02/2025,1735.25,Inactive
-STU033,Student 33,Computer Science,13/03/2025,1752.5,Active
-STU034,Student 34,Mathematics,14/03/2025,1769.75,Inactive
-,,,,,
-STU001, Student 01,Computer Science,13/01/2025,1200.5,Active
+student_id,name,gender,department,joined
+S001,  Meera  ,Female,Physics,08/06/2023
+S002,Neel,FEMALE,Mathematics,2023-03-03
+S003,  Diya  ,Female,Mathematics,22/01/2023
+S004,Diya,Female,Computer Science,2023-10-20
+S005,  Ravi  ,MALE,Physics,11/02/2023
+S006,Ravi,Male,Mathematics,2023-04-01
+S007,  Meera  ,Female,Mathematics,23/09/2023
+S008,Isha,MALE,Physics,2023-09-29
+S009,Asha,Male,Computer Science,2023-02-14
+S010,Meera,Female,Physics,2023-02-13
+S011,Ravi,Male,Computer Science,2023-02-21
+S012,Arjun,Female,Mathematics,2023-09-04
+S013,Meera,Male,Computer Science,2023-08-25
+S014,Asha,Female,Physics,2023-06-25
+S015,Ravi,Male,Physics,2023-04-18
+S016,Arjun,Female,Computer Science,2023-09-23
+,,,,
+S017,Diya,Male,Physics,2023-09-12
+S018,Ravi,Male,Mathematics,2023-03-19
+S019,Ravi,Female,Physics,2023-06-19
+S020,Meera,Male,Computer Science,2023-02-01
+S021,Meera,Male,Physics,2023-03-17
+S022,Neel,Female,Mathematics,2023-03-14
+S023,Arjun,Female,Computer Science,2023-09-03
+S024,Ravi,Male,Mathematics,2023-01-30
+S025,Kabir,Female,Physics,2023-08-08
+S026,Arjun,Female,Physics,2023-08-10
+S027,Meera,Male,Computer Science,2023-02-08
+S028,Kabir,Female,Computer Science,2023-02-08
+S029,Kabir,Male,Physics,2023-07-08
+S030,Kabir,Male,Physics,2023-07-31
+S031,Asha,Male,Computer Science,2023-09-26
+S032,Ravi,Female,Physics,2023-01-25
+S003,  Diya  ,Female,Mathematics,22/01/2023

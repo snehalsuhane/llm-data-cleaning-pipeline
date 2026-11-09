@@ -1,37 +1,37 @@
-record_id,name,category,event_date,amount,status
-PRO001, Product 01,Electronics,13/01/2025,1200.5,Available
-PRO002,Product 02,furniture,14/01/2025,1217.75,Out of Stock
-PRO003,Product 03,Stationery,15-01-2025,1235,Available
-PRO004,Product 04,Kitchen,16/01/2025,"1,252.25",Out of Stock
-PRO005, Product 05,Electronics,17/01/2025,1269.5,Available
-PRO006,Product 06,furniture,18/01/2025,1286.75,Out of Stock
-PRO007,Product 07,Stationery,19/01/2025,1304,AVAILABLE
-PRO008,Product 08,Kitchen,20-01-2025,1321.25,Out of Stock
-PRO009,Product 09,Electronics,21/01/2025,"1,338.50",Available
-PRO010, Product 10 ,Furniture,22/01/2025,1355.75,Out of Stock
-PRO011,Product 11,Stationery,23/01/2025,,Available
-PRO012,Product 12,Kitchen,24/01/2025,1390.25,Out of Stock
-PRO013,Product 13,electronics,25/01/2025,1407.5,Available
-PRO014,Product 14,Furniture,26/01/2025,1424.75,Out of Stock
-PRO015,Product 15,Stationery,27-01-2025,1442,Available
-PRO016,Product 16,Kitchen,28/01/2025,1459.25,OUT OF STOCK
-PRO017,Product 17,Electronics,13/02/2025,"1,476.50",Available
-PRO018, Product 18,Furniture,14/02/2025,1493.75,Out of Stock
-PRO019,Product 19,Stationery,15/02/2025,1511,Available
-PRO020,Product 20,Kitchen,16/02/2025,1528.25,Out of Stock
-PRO021,Product 21,electronics,17/02/2025,1545.5,Available
-PRO022,Product 22,Furniture,18/02/2025,1562.75,Out of Stock
-PRO023,Product 23,Stationery,19/02/2025,1580,Available
-PRO024,Product 24,Kitchen,20/02/2025,1597.25,Out of Stock
-PRO025,Product 25,Electronics,21/02/2025,1614.5,Available
-PRO026,Product 26,Furniture,22-02-2025,1631.75,Out of Stock
-PRO027,Product 27,Stationery,23/02/2025,1649,Available
-PRO028,Product 28,Kitchen,24/02/2025,"1,666.25",Out of Stock
-PRO029,Product 29,Electronics,25/02/2025,1683.5,Available
-PRO030,Product 30,Furniture,26/02/2025,1700.75,Out of Stock
-PRO031,Product 31,Stationery,27/02/2025,1718,Available
-PRO032,Product 32,Kitchen,28/02/2025,1735.25,Out of Stock
-PRO033,Product 33,Electronics,13/03/2025,1752.5,Available
-PRO034,Product 34,Furniture,14/03/2025,1769.75,Out of Stock
-,,,,,
-PRO001, Product 01,Electronics,13/01/2025,1200.5,Available
+book_id,title,category,price,available
+B001,  Book 1  ,Electronics,781.51,Yes
+B002,Book 2,FURNITURE,775.1,Yes
+B003,  Book 3  ,Electronics,429.54,Yes
+B004,Book 4,Furniture,729.14,No
+B005,  Book 5  ,CLOTHING,131.79,No
+B006,Book 6,Clothing,214.61,No
+B007,  Book 7  ,Electronics,612.38,Yes
+B008,Book 8,FURNITURE,451.22,No
+B009,Book 9,Furniture,149.81,No
+B010,Book 10,Clothing,613.44,No
+B011,Book 11,Books,405.48,No
+B012,Book 12,Electronics,774.52,Yes
+B013,Book 13,Electronics,382.15,Yes
+B014,Book 14,Furniture,489.52,Yes
+B015,Book 15,Furniture,96.26,No
+B016,Book 16,Clothing,238.36,Yes
+B017,Book 17,Clothing,539.74,Yes
+,,,,
+B018,Book 18,Electronics,268.97,Yes
+B019,Book 19,Electronics,109.3,No
+B020,Book 20,Furniture,187.94,No
+B021,Book 21,Clothing,877.28,No
+B022,Book 22,Furniture,512.53,No
+B023,Book 23,Furniture,508.83,Yes
+B024,Book 24,Electronics,271.07,Yes
+B025,Book 25,Clothing,373.13,No
+B026,Book 26,Books,334.18,No
+B027,Book 27,Books,411.52,No
+B028,Book 28,Electronics,326.23,Yes
+B029,Book 29,Books,366.88,Yes
+B030,Book 30,Books,90.16,No
+B031,Book 31,Books,727.96,Yes
+B032,Book 32,Furniture,865.37,Yes
+B033,Book 33,Clothing,397.24,Yes
+B034,Book 34,Electronics,,No
+B003,  Book 3  ,Electronics,429.54,Yes

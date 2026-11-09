@@ -1,37 +1,48 @@
-record_id,name,category,event_date,amount,status
-SEN001, Sensor 01,Temperature,13/01/2025,1200.5,Normal
-SEN002,Sensor 02,humidity,14/01/2025,1217.75,Warning
-SEN003,Sensor 03,Pressure,15-01-2025,1235,Normal
-SEN004,Sensor 04,Light,16/01/2025,"1,252.25",Warning
-SEN005, Sensor 05,Temperature,17/01/2025,1269.5,Normal
-SEN006,Sensor 06,humidity,18/01/2025,1286.75,Warning
-SEN007,Sensor 07,Pressure,19/01/2025,1304,NORMAL
-SEN008,Sensor 08,Light,20-01-2025,1321.25,Warning
-SEN009,Sensor 09,Temperature,21/01/2025,"1,338.50",Normal
-SEN010, Sensor 10 ,Humidity,22/01/2025,1355.75,Warning
-SEN011,Sensor 11,Pressure,23/01/2025,,Normal
-SEN012,Sensor 12,Light,24/01/2025,1390.25,Warning
-SEN013,Sensor 13,temperature,25/01/2025,1407.5,Normal
-SEN014,Sensor 14,Humidity,26/01/2025,1424.75,Warning
-SEN015,Sensor 15,Pressure,27-01-2025,1442,Normal
-SEN016,Sensor 16,Light,28/01/2025,1459.25,WARNING
-SEN017,Sensor 17,Temperature,13/02/2025,"1,476.50",Normal
-SEN018, Sensor 18,Humidity,14/02/2025,1493.75,Warning
-SEN019,Sensor 19,Pressure,15/02/2025,1511,Normal
-SEN020,Sensor 20,Light,16/02/2025,1528.25,Warning
-SEN021,Sensor 21,temperature,17/02/2025,1545.5,Normal
-SEN022,Sensor 22,Humidity,18/02/2025,1562.75,Warning
-SEN023,Sensor 23,Pressure,19/02/2025,1580,Normal
-SEN024,Sensor 24,Light,20/02/2025,1597.25,Warning
-SEN025,Sensor 25,Temperature,21/02/2025,1614.5,Normal
-SEN026,Sensor 26,Humidity,22-02-2025,1631.75,Warning
-SEN027,Sensor 27,Pressure,23/02/2025,1649,Normal
-SEN028,Sensor 28,Light,24/02/2025,"1,666.25",Warning
-SEN029,Sensor 29,Temperature,25/02/2025,1683.5,Normal
-SEN030,Sensor 30,Humidity,26/02/2025,1700.75,Warning
-SEN031,Sensor 31,Pressure,27/02/2025,1718,Normal
-SEN032,Sensor 32,Light,28/02/2025,1735.25,Warning
-SEN033,Sensor 33,Temperature,13/03/2025,1752.5,Normal
-SEN034,Sensor 34,Humidity,14/03/2025,1769.75,Warning
-,,,,,
-SEN001, Sensor 01,Temperature,13/01/2025,1200.5,Normal
+vehicle_id,model,fuel_type,service_date,mileage
+C001,City,Petrol,27/09/2023,61659
+C002,Creta,DIESEL,2023-10-22,144730
+C003,Creta,Electric,07/09/2023,95429
+C004,Creta,Diesel,2023-07-30,2993
+C005,Swift,ELECTRIC,12/03/2023,68686
+C006,Nexon,Electric,2023-01-29,47565
+C007,Creta,Diesel,09/07/2023,118714
+C008,Swift,DIESEL,2023-04-21,45035
+C009,Swift,Petrol,2023-09-10,28851
+C010,City,Electric,2023-03-09,122681
+C011,Nexon,Diesel,2023-01-21,53656
+C012,Swift,Diesel,2023-07-21,145116
+C013,Creta,Diesel,2023-04-14,130832
+C014,Nexon,Electric,2023-03-14,3708
+C015,Swift,Diesel,2023-08-23,135347
+C016,Swift,Electric,2023-10-16,81477
+C017,Nexon,Electric,2023-10-12,8176
+C018,Nexon,Electric,2023-06-29,23865
+C019,Nexon,Electric,2023-11-08,73951
+C020,Nexon,Electric,2023-05-08,127935
+C021,Swift,Diesel,2023-05-02,122867
+C022,Nexon,Petrol,2023-06-19,145566
+C023,Creta,Diesel,2023-07-12,127202
+,,,,
+C024,Nexon,Petrol,2023-03-29,30475
+C025,Nexon,Electric,2023-06-14,3951
+C026,Nexon,Electric,2023-04-03,21275
+C027,Creta,Electric,2023-10-25,115695
+C028,Nexon,Diesel,2023-08-29,5405
+C029,City,Electric,2023-06-04,106018
+C030,Nexon,Diesel,2023-08-07,84884
+C031,Creta,Electric,2023-08-06,120976
+C032,Creta,Diesel,2023-08-10,33658
+C033,City,Diesel,2023-01-15,57495
+C034,Creta,Petrol,2023-08-12,103479
+C035,Creta,Petrol,2023-10-27,139747
+C036,Swift,Diesel,2023-06-02,1801
+C037,Nexon,Petrol,2023-06-10,127923
+C038,City,Diesel,2023-10-13,72869
+C039,Nexon,Electric,2023-02-22,1484
+C040,Nexon,Petrol,2023-05-16,29148
+C041,Swift,Electric,2023-10-30,139965
+C042,Nexon,Electric,2023-04-04,36294
+C043,Nexon,Diesel,2023-04-02,54914
+C044,Swift,Diesel,2023-09-20,121311
+C045,Swift,Electric,2023-08-08,13051
+C003,Creta,Electric,07/09/2023,95429

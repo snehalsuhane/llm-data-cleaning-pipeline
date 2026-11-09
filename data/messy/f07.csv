@@ -1,37 +1,37 @@
-record_id,name,category,event_date,amount,status
-PAT001, Client 01,General,13/01/2025,1200.5,Open
-PAT002,Client 02,dental,14/01/2025,1217.75,Closed
-PAT003,Client 03,Vision,15-01-2025,1235,Open
-PAT004,Client 04,Wellness,16/01/2025,"1,252.25",Closed
-PAT005, Client 05,General,17/01/2025,1269.5,Open
-PAT006,Client 06,dental,18/01/2025,1286.75,Closed
-PAT007,Client 07,Vision,19/01/2025,1304,OPEN
-PAT008,Client 08,Wellness,20-01-2025,1321.25,Closed
-PAT009,Client 09,General,21/01/2025,"1,338.50",Open
-PAT010, Client 10 ,Dental,22/01/2025,1355.75,Closed
-PAT011,Client 11,Vision,23/01/2025,,Open
-PAT012,Client 12,Wellness,24/01/2025,1390.25,Closed
-PAT013,Client 13,general,25/01/2025,1407.5,Open
-PAT014,Client 14,Dental,26/01/2025,1424.75,Closed
-PAT015,Client 15,Vision,27-01-2025,1442,Open
-PAT016,Client 16,Wellness,28/01/2025,1459.25,CLOSED
-PAT017,Client 17,General,13/02/2025,"1,476.50",Open
-PAT018, Client 18,Dental,14/02/2025,1493.75,Closed
-PAT019,Client 19,Vision,15/02/2025,1511,Open
-PAT020,Client 20,Wellness,16/02/2025,1528.25,Closed
-PAT021,Client 21,general,17/02/2025,1545.5,Open
-PAT022,Client 22,Dental,18/02/2025,1562.75,Closed
-PAT023,Client 23,Vision,19/02/2025,1580,Open
-PAT024,Client 24,Wellness,20/02/2025,1597.25,Closed
-PAT025,Client 25,General,21/02/2025,1614.5,Open
-PAT026,Client 26,Dental,22-02-2025,1631.75,Closed
-PAT027,Client 27,Vision,23/02/2025,1649,Open
-PAT028,Client 28,Wellness,24/02/2025,"1,666.25",Closed
-PAT029,Client 29,General,25/02/2025,1683.5,Open
-PAT030,Client 30,Dental,26/02/2025,1700.75,Closed
-PAT031,Client 31,Vision,27/02/2025,1718,Open
-PAT032,Client 32,Wellness,28/02/2025,1735.25,Closed
-PAT033,Client 33,General,13/03/2025,1752.5,Open
-PAT034,Client 34,Dental,14/03/2025,1769.75,Closed
-,,,,,
-PAT001, Client 01,General,13/01/2025,1200.5,Open
+visitor_id,name,visit_date,location,age
+V001,  Diya  ,08/07/2023,Delhi,38
+V002,Asha,2023-10-23,Delhi,66
+V003,  Meera  ,03/06/2023,Raipur,64
+V004,Kabir,2023-02-05,Bhilai,54
+V005,  Diya  ,22/07/2023,Delhi,33
+V006,Ravi,2023-03-24,Raipur,64
+V007,  Arjun  ,24/07/2023,Bhilai,35
+V008,Asha,2023-08-05,Raipur,62
+V009,Kabir,2023-10-18,Delhi,54
+V010,Arjun,2023-05-23,Mumbai,49
+V011,Arjun,2023-05-06,Bhilai,55
+V012,Neel,2023-08-24,Raipur,66
+V013,Isha,2023-07-26,Delhi,52
+V014,Asha,2023-03-30,Mumbai,23
+V015,Ravi,2023-06-17,Delhi,62
+V016,Asha,2023-07-23,Raipur,38
+V017,Neel,2023-02-19,Mumbai,66
+,,,,
+V018,Isha,2023-08-19,Raipur,28
+V019,Neel,2023-05-26,Bhilai,24
+V020,Diya,2023-03-06,Raipur,47
+V021,Ravi,2023-02-28,Mumbai,33
+V022,Arjun,2023-08-09,Delhi,60
+V023,Arjun,2023-04-14,Bhilai,24
+V024,Meera,2023-03-13,Bhilai,66
+V025,Ravi,2023-08-20,Bhilai,67
+V026,Meera,2023-07-16,Raipur,60
+V027,Neel,2023-03-16,Mumbai,65
+V028,Asha,2023-07-24,Bhilai,50
+V029,Arjun,2023-03-10,Bhilai,45
+V030,Kabir,2023-10-05,Delhi,32
+V031,Arjun,2023-01-30,Delhi,49
+V032,Isha,2023-08-31,Delhi,44
+V033,Isha,2023-10-04,Delhi,46
+V034,Asha,2023-05-05,Raipur,55
+V003,  Meera  ,03/06/2023,Raipur,64
