@@ -1,3 +1,5 @@
+from datetime import datetime
+
 def trim(columns, rows):
     trimmed_rows = []
     for row in rows:
@@ -21,3 +23,27 @@ def lowercase(columns, rows):
                 lowercased_row[col] = row[col]
         lowercased_rows.append(lowercased_row)
     return lowercased_rows
+
+def normalise_dates(column, rows):
+    date_formats = ['%Y-%m-%d', '%d/%m/%Y', '%m-%d-%Y']
+    normalised_rows = []
+    
+    for row in rows:
+        normalised_row = {}
+        for col in row:
+            if col == column and isinstance(row[col], str):
+                original_value = row[col]
+                for date_format in date_formats:
+                    try:
+                        date_obj = datetime.strptime(original_value, date_format)
+                        normalised_row[col] = date_obj.strftime('%Y-%m-%d')
+                        break
+                    except ValueError:
+                        continue
+                else:
+                    # If all formats failed, preserve the original value
+                    normalised_row[col] = original_value
+            else:
+                normalised_row[col] = row[col]
+        normalised_rows.append(normalised_row)
+    return normalised_rows
