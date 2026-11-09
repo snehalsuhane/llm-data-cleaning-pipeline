@@ -1,4 +1,5 @@
 from datetime import datetime
+import re
 
 def trim(columns, rows):
     trimmed_rows = []
@@ -27,7 +28,6 @@ def lowercase(columns, rows):
 def normalise_dates(column, rows):
     date_formats = ['%Y-%m-%d', '%d/%m/%Y', '%m-%d-%Y']
     normalised_rows = []
-    
     for row in rows:
         normalised_row = {}
         for col in row:
@@ -41,7 +41,6 @@ def normalise_dates(column, rows):
                     except ValueError:
                         continue
                 else:
-                    # If all formats failed, preserve the original value
                     normalised_row[col] = original_value
             else:
                 normalised_row[col] = row[col]
@@ -65,42 +64,36 @@ def fill_missing(column, value, rows):
     for row in rows:
         filled_row = {}
         for col in row:
-            if col == column and (row[col] is None or row[col] == "" or (isinstance(row[col], str) and row[col].strip() == "")):
+            if col == column and (row[col] is None or (isinstance(row[col], str) and row[col].strip() == '')):
                 filled_row[col] = value
             else:
                 filled_row[col] = row[col]
         filled_rows.append(filled_row)
     return filled_rows
 
+_NUMBER_PATTERN = re.compile(r'[+-]?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?\Z')
 def cast_number(column, rows):
     casted_rows = []
     for row in rows:
         casted_row = {}
         for col in row:
-            if col == column and isinstance(row[col], str):
-                original_value = row[col].strip()
-                # Handle comma-formatted numbers
-                original_value = original_value.replace(',', '')
-                if original_value.replace('.', '', 1).lstrip('-+').isdigit():
-                    try:
-                        # Try to convert to float first to handle decimal numbers
-                        casted_row[col] = float(original_value)
-                    except ValueError:
-                        # Fallback to int if conversion to float fails
-                        casted_row[col] = int(original_value)
+            original_value = row[col]
+            if col == column and isinstance(original_value, str):
+                candidate = original_value.strip()
+                if _NUMBER_PATTERN.fullmatch(candidate):
+                    casted_row[col] = float(candidate.replace(',', ''))
                 else:
-                    # Preserve the original value if it's not a valid number
                     casted_row[col] = original_value
             else:
-                casted_row[col] = row[col]
+                casted_row[col] = original_value
         casted_rows.append(casted_row)
     return casted_rows
 
 def drop_empty_rows(rows):
     dropped_rows = []
     for row in rows:
-        if not all(value is None or value == "" or (isinstance(value, str) and value.strip() == "") for value in row.values()):
-            dropped_rows.append(row)
+        if not all(value is None or (isinstance(value, str) and value.strip() == '') for value in row.values()):
+            dropped_rows.append(row.copy())
     return dropped_rows
 
 def dedupe(keys, rows):
@@ -110,5 +103,5 @@ def dedupe(keys, rows):
         key_tuple = tuple(row[key] for key in keys)
         if key_tuple not in seen:
             seen.add(key_tuple)
-            deduped_rows.append(row)
+            deduped_rows.append(row.copy())
     return deduped_rows
