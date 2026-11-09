@@ -65,7 +65,7 @@ def fill_missing(column, value, rows):
     for row in rows:
         filled_row = {}
         for col in row:
-            if col == column and (row[col] is None or row[col] == "" or row[col].strip() == ""):
+            if col == column and (row[col] is None or row[col] == "" or (isinstance(row[col], str) and row[col].strip() == "")):
                 filled_row[col] = value
             else:
                 filled_row[col] = row[col]
