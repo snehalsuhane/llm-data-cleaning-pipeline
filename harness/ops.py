@@ -79,13 +79,15 @@ def cast_number(column, rows):
         for col in row:
             if col == column and isinstance(row[col], str):
                 original_value = row[col].strip()
-                if original_value.replace(',', '', 1).replace('.', '', 1).isdigit():
+                # Handle comma-formatted numbers
+                original_value = original_value.replace(',', '')
+                if original_value.replace('.', '', 1).lstrip('-+').isdigit():
                     try:
                         # Try to convert to float first to handle decimal numbers
-                        casted_row[col] = float(original_value.replace(',', ''))
+                        casted_row[col] = float(original_value)
                     except ValueError:
                         # Fallback to int if conversion to float fails
-                        casted_row[col] = int(original_value.replace(',', ''))
+                        casted_row[col] = int(original_value)
                 else:
                     # Preserve the original value if it's not a valid number
                     casted_row[col] = original_value
