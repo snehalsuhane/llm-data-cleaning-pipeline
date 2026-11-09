@@ -33,14 +33,14 @@ class TestReferencePlans(unittest.TestCase):
             with self.subTest(case=case_file.stem):
                 case_data = self._load_case(case_file)
                 input_data = case_data['input_data']
-                expected_output = case_data['expected_output']
+                expected_output = case_data['expected_gold_output']
 
                 # Convert input_data.rows and expected_output.rows into dictionaries using their respective columns
                 input_rows = self._rows_to_dict(input_data['rows'], input_data['columns'])
                 expected_rows = self._rows_to_dict(expected_output['rows'], expected_output['columns'])
 
                 # Convert reference plan steps to the required format
-                steps = [self._convert_step(step) for step in case_data['reference_plan']]
+                steps = [self._convert_step(step) for step in case_data['reference_cleaning_plan']]
 
                 # Execute the plan
                 result = self._execute_plan(steps, input_rows)
