@@ -59,3 +59,15 @@ def map_values(column, mapping, rows):
                 mapped_row[col] = row[col]
         mapped_rows.append(mapped_row)
     return mapped_rows
+
+def fill_missing(column, value, rows):
+    filled_rows = []
+    for row in rows:
+        filled_row = {}
+        for col in row:
+            if col == column and (row[col] is None or row[col] == "" or row[col].strip() == ""):
+                filled_row[col] = value
+            else:
+                filled_row[col] = row[col]
+        filled_rows.append(filled_row)
+    return filled_rows
