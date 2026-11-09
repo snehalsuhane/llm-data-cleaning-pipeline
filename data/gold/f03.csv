@@ -1,48 +1,35 @@
-reading_id,sensor,reading_date,value,unit
-1,Sensor-7,2023-09-07,33.19,Fahrenheit
-2,Sensor-6,2023-01-12,16.51,Celsius
-3,Sensor-2,2023-05-26,82.69,Fahrenheit
-4,Sensor-1,2023-11-16,16.00,Fahrenheit
-5,Sensor-3,2023-04-19,99.33,Kelvin
-6,Sensor-7,2023-02-08,65.16,Celsius
-7,Sensor-1,2023-01-17,25.50,Fahrenheit
-8,Sensor-6,2023-06-13,18.44,Celsius
-9,Sensor-1,2023-06-18,38.53,Fahrenheit
-10,Sensor-5,2023-10-31,69.69,Fahrenheit
-11,Sensor-6,2023-04-18,41.62,Kelvin
-12,Sensor-1,2023-05-08,55.00,Kelvin
-13,Sensor-7,2023-05-31,28.89,Fahrenheit
-14,Sensor-7,2023-03-15,62.59,Kelvin
-15,Sensor-2,2023-10-14,44.60,Kelvin
-16,Sensor-1,2023-11-16,87.28,Kelvin
-17,Sensor-5,2023-06-12,37.08,Celsius
-18,Sensor-1,2023-11-15,35.16,Fahrenheit
-19,Sensor-2,2023-01-02,66.17,Kelvin
-20,Sensor-6,2023-11-14,35.05,Fahrenheit
-21,Sensor-4,2023-06-18,34.36,Celsius
-22,Sensor-4,2023-09-10,12.49,Celsius
-23,Sensor-5,2023-09-03,18.56,Kelvin
-24,Sensor-4,2023-02-02,90.48,Celsius
-25,Sensor-3,2023-07-20,81.53,Celsius
-26,Sensor-2,2023-12-07,72.62,Kelvin
-27,Sensor-8,2023-07-19,68.47,Fahrenheit
-28,Sensor-7,2023-07-25,89.61,Celsius
-29,Sensor-1,2023-02-06,38.90,Kelvin
-30,Sensor-7,2023-04-30,38.92,Fahrenheit
-31,Sensor-4,2023-07-20,93.02,Kelvin
-32,Sensor-1,2023-12-15,47.14,Celsius
-33,Sensor-8,2023-11-30,82.48,Kelvin
-34,Sensor-1,2023-04-30,91.78,Celsius
-35,Sensor-4,2023-02-01,14.43,Kelvin
-36,Sensor-6,2023-10-19,68.73,Fahrenheit
-37,Sensor-8,2023-09-27,85.47,Fahrenheit
-38,Sensor-1,2023-07-27,99.56,Fahrenheit
-39,Sensor-7,2023-10-17,13.92,Celsius
-40,Sensor-7,2023-02-01,17.50,Kelvin
-41,Sensor-5,2023-02-11,85.37,Celsius
-42,Sensor-7,2023-06-17,29.82,Fahrenheit
-43,Sensor-6,2023-03-10,70.32,Kelvin
-44,Sensor-7,2023-11-08,62.24,Celsius
-45,Sensor-3,2023-11-17,77.74,Celsius
-46,Sensor-2,2023-01-06,97.72,Kelvin
-47,Sensor-5,2023-05-23,67.90,Kelvin
+record_id,name,category,event_date,amount,status
+EMP001,Employee 01,Engineering,2025-01-13,1200.5,Present
+EMP002,Employee 02,Human Resources,2025-01-14,1217.75,Absent
+EMP003,Employee 03,Finance,2025-01-15,1235,Present
+EMP004,Employee 04,Sales,2025-01-16,1252.25,Absent
+EMP005,Employee 05,Engineering,2025-01-17,1269.5,Present
+EMP006,Employee 06,Human Resources,2025-01-18,1286.75,Absent
+EMP007,Employee 07,Finance,2025-01-19,1304,Present
+EMP008,Employee 08,Sales,2025-01-20,1321.25,Absent
+EMP009,Employee 09,Engineering,2025-01-21,1338.5,Present
+EMP010,Employee 10,Human Resources,2025-01-22,1355.75,Absent
+EMP011,Employee 11,Finance,2025-01-23,0,Present
+EMP012,Employee 12,Sales,2025-01-24,1390.25,Absent
+EMP013,Employee 13,Engineering,2025-01-25,1407.5,Present
+EMP014,Employee 14,Human Resources,2025-01-26,1424.75,Absent
+EMP015,Employee 15,Finance,2025-01-27,1442,Present
+EMP016,Employee 16,Sales,2025-01-28,1459.25,Absent
+EMP017,Employee 17,Engineering,2025-02-13,1476.5,Present
+EMP018,Employee 18,Human Resources,2025-02-14,1493.75,Absent
+EMP019,Employee 19,Finance,2025-02-15,1511,Present
+EMP020,Employee 20,Sales,2025-02-16,1528.25,Absent
+EMP021,Employee 21,Engineering,2025-02-17,1545.5,Present
+EMP022,Employee 22,Human Resources,2025-02-18,1562.75,Absent
+EMP023,Employee 23,Finance,2025-02-19,1580,Present
+EMP024,Employee 24,Sales,2025-02-20,1597.25,Absent
+EMP025,Employee 25,Engineering,2025-02-21,1614.5,Present
+EMP026,Employee 26,Human Resources,2025-02-22,1631.75,Absent
+EMP027,Employee 27,Finance,2025-02-23,1649,Present
+EMP028,Employee 28,Sales,2025-02-24,1666.25,Absent
+EMP029,Employee 29,Engineering,2025-02-25,1683.5,Present
+EMP030,Employee 30,Human Resources,2025-02-26,1700.75,Absent
+EMP031,Employee 31,Finance,2025-02-27,1718,Present
+EMP032,Employee 32,Sales,2025-02-28,1735.25,Absent
+EMP033,Employee 33,Engineering,2025-03-13,1752.5,Present
+EMP034,Employee 34,Human Resources,2025-03-14,1769.75,Absent

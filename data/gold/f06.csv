@@ -1,66 +1,35 @@
-item_id,item,category,quantity,unit_price
-1,Item-1,Clothing,68,2788.96
-2,Item-2,Clothing,407,4692.24
-3,Item-3,Furniture,366,3812.31
-4,Item-4,Furniture,80,4830.77
-5,Item-5,Electronics,253,3250.09
-6,Item-6,Furniture,391,2562.89
-7,Item-7,Furniture,242,1093.35
-8,Item-8,Electronics,217,326.89
-9,Item-9,Books,345,823.54
-10,Item-10,Furniture,29,3493.74
-11,Item-11,Clothing,480,1702.05
-12,Item-12,Clothing,49,4209.70
-13,Item-13,Clothing,136,3243.80
-14,Item-14,Clothing,324,699.54
-15,Item-15,Books,90,1007.78
-16,Item-16,Clothing,14,1838.08
-17,Item-17,Clothing,294,1463.97
-18,Item-18,Books,357,591.06
-19,Item-19,Electronics,116,743.05
-20,Item-20,Clothing,242,2679.53
-21,Item-21,Clothing,401,2157.62
-22,Item-22,Electronics,401,1843.74
-23,Item-23,Books,454,1589.44
-24,Item-24,Books,241,2144.88
-25,Item-25,Clothing,80,3833.20
-26,Item-26,Furniture,239,2825.70
-27,Item-27,Furniture,425,3168.99
-28,Item-28,Furniture,115,784.21
-29,Item-29,Clothing,480,4135.42
-30,Item-30,Books,292,2643.56
-31,Item-31,Books,296,2153.36
-32,Item-32,Electronics,463,2277.78
-33,Item-33,Clothing,22,3184.48
-34,Item-34,Electronics,15,3709.97
-35,Item-35,Clothing,189,4487.89
-36,Item-36,Books,262,4318.54
-37,Item-37,Books,50,4637.74
-38,Item-38,Electronics,248,806.95
-39,Item-39,Electronics,439,4434.20
-40,Item-40,Furniture,437,1221.08
-41,Item-41,Electronics,203,4923.88
-42,Item-42,Books,19,1367.66
-43,Item-43,Electronics,384,1578.11
-44,Item-44,Books,342,2115.72
-45,Item-45,Furniture,489,4696.15
-46,Item-46,Clothing,443,3844.95
-47,Item-47,Electronics,36,969.12
-48,Item-48,Furniture,431,1058.02
-49,Item-49,Electronics,70,1195.75
-50,Item-50,Clothing,100,4101.96
-51,Item-51,Books,398,232.64
-52,Item-52,Electronics,200,4107.69
-53,Item-53,Electronics,377,1398.19
-54,Item-54,Furniture,426,4636.64
-55,Item-55,Furniture,423,466.65
-56,Item-56,Books,276,3865.43
-57,Item-57,Books,294,3391.54
-58,Item-58,Books,205,3305.34
-59,Item-59,Clothing,246,4856.99
-60,Item-60,Furniture,8,3293.85
-61,Item-61,Books,113,2907.65
-62,Item-62,Electronics,102,184.73
-63,Item-63,Books,49,1685.90
-64,Item-64,Books,20,1801.31
-65,Item-65,Furniture,111,4261.60
+record_id,name,category,event_date,amount,status
+EVE001,Attendee 01,Technology,2025-01-13,1200.5,Registered
+EVE002,Attendee 02,Arts,2025-01-14,1217.75,Waitlisted
+EVE003,Attendee 03,Music,2025-01-15,1235,Registered
+EVE004,Attendee 04,Sports,2025-01-16,1252.25,Waitlisted
+EVE005,Attendee 05,Technology,2025-01-17,1269.5,Registered
+EVE006,Attendee 06,Arts,2025-01-18,1286.75,Waitlisted
+EVE007,Attendee 07,Music,2025-01-19,1304,Registered
+EVE008,Attendee 08,Sports,2025-01-20,1321.25,Waitlisted
+EVE009,Attendee 09,Technology,2025-01-21,1338.5,Registered
+EVE010,Attendee 10,Arts,2025-01-22,1355.75,Waitlisted
+EVE011,Attendee 11,Music,2025-01-23,0,Registered
+EVE012,Attendee 12,Sports,2025-01-24,1390.25,Waitlisted
+EVE013,Attendee 13,Technology,2025-01-25,1407.5,Registered
+EVE014,Attendee 14,Arts,2025-01-26,1424.75,Waitlisted
+EVE015,Attendee 15,Music,2025-01-27,1442,Registered
+EVE016,Attendee 16,Sports,2025-01-28,1459.25,Waitlisted
+EVE017,Attendee 17,Technology,2025-02-13,1476.5,Registered
+EVE018,Attendee 18,Arts,2025-02-14,1493.75,Waitlisted
+EVE019,Attendee 19,Music,2025-02-15,1511,Registered
+EVE020,Attendee 20,Sports,2025-02-16,1528.25,Waitlisted
+EVE021,Attendee 21,Technology,2025-02-17,1545.5,Registered
+EVE022,Attendee 22,Arts,2025-02-18,1562.75,Waitlisted
+EVE023,Attendee 23,Music,2025-02-19,1580,Registered
+EVE024,Attendee 24,Sports,2025-02-20,1597.25,Waitlisted
+EVE025,Attendee 25,Technology,2025-02-21,1614.5,Registered
+EVE026,Attendee 26,Arts,2025-02-22,1631.75,Waitlisted
+EVE027,Attendee 27,Music,2025-02-23,1649,Registered
+EVE028,Attendee 28,Sports,2025-02-24,1666.25,Waitlisted
+EVE029,Attendee 29,Technology,2025-02-25,1683.5,Registered
+EVE030,Attendee 30,Arts,2025-02-26,1700.75,Waitlisted
+EVE031,Attendee 31,Music,2025-02-27,1718,Registered
+EVE032,Attendee 32,Sports,2025-02-28,1735.25,Waitlisted
+EVE033,Attendee 33,Technology,2025-03-13,1752.5,Registered
+EVE034,Attendee 34,Arts,2025-03-14,1769.75,Waitlisted

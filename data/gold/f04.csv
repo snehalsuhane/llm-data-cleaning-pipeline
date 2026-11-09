@@ -1,35 +1,35 @@
-book_id,title,category,price,available
-1,Book-1,Books,175.93,Yes
-2,Book-2,Furniture,1209.09,Yes
-3,Book-3,Electronics,230.99,No
-4,Book-4,Electronics,1701.98,Yes
-5,Book-5,Clothing,1102.76,Yes
-6,Book-6,Books,1951.29,No
-7,Book-7,Clothing,396.61,No
-8,Book-8,Electronics,973.21,Yes
-9,Book-9,Books,530.08,No
-10,Book-10,Clothing,391.31,No
-11,Book-11,Electronics,1257.36,No
-12,Book-12,Books,449.11,No
-13,Book-13,Clothing,1569.06,Yes
-14,Book-14,Electronics,1208.25,No
-15,Book-15,Electronics,1536.82,Yes
-16,Book-16,Clothing,1164.19,No
-17,Book-17,Furniture,1468.07,Yes
-18,Book-18,Electronics,849.18,No
-19,Book-19,Furniture,1186.56,Yes
-20,Book-20,Clothing,867.91,Yes
-21,Book-21,Electronics,475.41,Yes
-22,Book-22,Clothing,1882.96,Yes
-23,Book-23,Books,937.31,Yes
-24,Book-24,Furniture,1544.61,No
-25,Book-25,Books,816.87,Yes
-26,Book-26,Books,1350.34,No
-27,Book-27,Furniture,823.10,Yes
-28,Book-28,Electronics,478.46,Yes
-29,Book-29,Books,1669.78,No
-30,Book-30,Clothing,208.31,Yes
-31,Book-31,Clothing,839.48,No
-32,Book-32,Clothing,1156.37,Yes
-33,Book-33,Electronics,1807.75,No
-34,Book-34,Books,617.33,Yes
+record_id,name,category,event_date,amount,status
+PRO001,Product 01,Electronics,2025-01-13,1200.5,Available
+PRO002,Product 02,Furniture,2025-01-14,1217.75,Out of Stock
+PRO003,Product 03,Stationery,2025-01-15,1235,Available
+PRO004,Product 04,Kitchen,2025-01-16,1252.25,Out of Stock
+PRO005,Product 05,Electronics,2025-01-17,1269.5,Available
+PRO006,Product 06,Furniture,2025-01-18,1286.75,Out of Stock
+PRO007,Product 07,Stationery,2025-01-19,1304,Available
+PRO008,Product 08,Kitchen,2025-01-20,1321.25,Out of Stock
+PRO009,Product 09,Electronics,2025-01-21,1338.5,Available
+PRO010,Product 10,Furniture,2025-01-22,1355.75,Out of Stock
+PRO011,Product 11,Stationery,2025-01-23,0,Available
+PRO012,Product 12,Kitchen,2025-01-24,1390.25,Out of Stock
+PRO013,Product 13,Electronics,2025-01-25,1407.5,Available
+PRO014,Product 14,Furniture,2025-01-26,1424.75,Out of Stock
+PRO015,Product 15,Stationery,2025-01-27,1442,Available
+PRO016,Product 16,Kitchen,2025-01-28,1459.25,Out of Stock
+PRO017,Product 17,Electronics,2025-02-13,1476.5,Available
+PRO018,Product 18,Furniture,2025-02-14,1493.75,Out of Stock
+PRO019,Product 19,Stationery,2025-02-15,1511,Available
+PRO020,Product 20,Kitchen,2025-02-16,1528.25,Out of Stock
+PRO021,Product 21,Electronics,2025-02-17,1545.5,Available
+PRO022,Product 22,Furniture,2025-02-18,1562.75,Out of Stock
+PRO023,Product 23,Stationery,2025-02-19,1580,Available
+PRO024,Product 24,Kitchen,2025-02-20,1597.25,Out of Stock
+PRO025,Product 25,Electronics,2025-02-21,1614.5,Available
+PRO026,Product 26,Furniture,2025-02-22,1631.75,Out of Stock
+PRO027,Product 27,Stationery,2025-02-23,1649,Available
+PRO028,Product 28,Kitchen,2025-02-24,1666.25,Out of Stock
+PRO029,Product 29,Electronics,2025-02-25,1683.5,Available
+PRO030,Product 30,Furniture,2025-02-26,1700.75,Out of Stock
+PRO031,Product 31,Stationery,2025-02-27,1718,Available
+PRO032,Product 32,Kitchen,2025-02-28,1735.25,Out of Stock
+PRO033,Product 33,Electronics,2025-03-13,1752.5,Available
+PRO034,Product 34,Furniture,2025-03-14,1769.75,Out of Stock
