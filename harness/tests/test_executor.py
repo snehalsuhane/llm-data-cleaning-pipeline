@@ -116,5 +116,38 @@ class TestExecutor(unittest.TestCase):
             rows = _execute_step(step, rows)
         self.assertEqual(rows, expected)
 
+    def test_deterministic_execution(self):
+        rows = [
+            {'name': '  Alice  ', 'age': None, 'city': 'NEW YORK'},
+            {'name': 'Bob', 'age': '', 'city': 'Los Angeles'},
+            {'name': '  Alice  ', 'age': '30', 'city': 'NEW YORK'}
+        ]
+        steps = [
+            {"op": "trim", "args": {"columns": ["name", "age", "city"]}},
+            {"op": "lowercase", "args": {"columns": ["name", "city"]}},
+            {"op": "fill_missing", "args": {"column": "age", "value": 30}},
+            {"op": "dedupe", "args": {"keys": ["name", "city"]}}
+        ]
+        expected = [
+            {'name': 'alice', 'age': 30, 'city': 'new york'},
+            {'name': 'bob', 'age': 30, 'city': 'los angeles'}
+        ]
+
+        # First execution
+        rows_copy_1 = [row.copy() for row in rows]
+        result_1 = rows_copy_1
+        for step in steps:
+            result_1 = _execute_step(step, result_1)
+
+        # Second execution
+        rows_copy_2 = [row.copy() for row in rows]
+        result_2 = rows_copy_2
+        for step in steps:
+            result_2 = _execute_step(step, result_2)
+
+        self.assertEqual(result_1, expected)
+        self.assertEqual(result_2, expected)
+        self.assertEqual(result_1, result_2)
+
 if __name__ == '__main__':
     unittest.main()
