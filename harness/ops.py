@@ -100,3 +100,13 @@ def drop_empty_rows(rows):
         if any(value is not None and value.strip() != "" for value in row.values()):
             dropped_rows.append(row)
     return dropped_rows
+
+def dedupe(keys, rows):
+    seen = set()
+    deduped_rows = []
+    for row in rows:
+        key_tuple = tuple(row[key] for key in keys)
+        if key_tuple not in seen:
+            seen.add(key_tuple)
+            deduped_rows.append(row)
+    return deduped_rows
