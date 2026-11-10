@@ -21,7 +21,7 @@ def post_check(rows: list[dict], case: dict) -> dict:
     if key_columns:
         seen_keys = set()
         for i, row in enumerate(rows, start=2):
-            key_tuple = tuple(row[col] for col in key_columns)
+            key_tuple = tuple(row.get(col, "") for col in key_columns)
             if key_tuple in seen_keys:
                 failures.append(f"Duplicate key at row {i}: {key_tuple}")
             seen_keys.add(key_tuple)
