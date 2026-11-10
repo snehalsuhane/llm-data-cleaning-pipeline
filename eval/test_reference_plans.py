@@ -25,6 +25,14 @@ class TestReferencePlans(unittest.TestCase):
         """Convert list of rows to list of dictionaries using the given columns."""
         return [dict(zip(columns, row)) for row in rows]
 
+    def _normalize_rows(self, rows):
+        """Normalize rows to CSV-style strings, treating None as empty strings."""
+        normalized_rows = []
+        for row in rows:
+            normalized_row = {col: str(value) if value is not None else "" for col, value in row.items()}
+            normalized_rows.append(normalized_row)
+        return normalized_rows
+
     def test_reference_plans(self):
         """Test all reference plans in eval/cases/."""
         cases_dir = Path('eval/cases/')
@@ -44,6 +52,10 @@ class TestReferencePlans(unittest.TestCase):
 
                 # Execute the plan
                 result = self._execute_plan(steps, input_rows)
+
+                # Normalize result and expected_rows to CSV-style strings
+                result = self._normalize_rows(result)
+                expected_rows = self._normalize_rows(expected_rows)
 
                 # Compare the result with the expected output
                 self.assertEqual(result, expected_rows, f"Case {case_file.stem} failed")
