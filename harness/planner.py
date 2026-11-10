@@ -51,6 +51,7 @@ IMPORTANT RULES:
 - Do not invent columns or values.
 - Do not include unnecessary operations.
 - Return valid JSON only, without explanations or markdown.
+- Return valid JSON only, without explanations or markdown.
 
 AVAILABLE OPERATIONS AND ARGUMENTS:
 
