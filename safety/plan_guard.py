@@ -23,6 +23,20 @@ def validate_plan(steps, headers, rows):
             errors.append(error_message)
             rejected.append({"index": index, "rule": rule, "error": error_message})
 
+    if not errors and rows:
+        try:
+            dry_run_rows = rows.copy()
+            for step in valid_steps:
+                dry_run_rows = _execute_step(step, dry_run_rows)
+            if len(dry_run_rows) < 0.7 * len(rows):
+                errors.append(f"Dry run removed too many rows: {len(rows)} -> {len(dry_run_rows)}.")
+                rejected.append({"index": None, "rule": "ROWS-1", "error": f"Dry run removed too many rows: {len(rows)} -> {len(dry_run_rows)}."})
+                valid_steps = []
+        except Exception as e:
+            errors.append(f"Error during dry run: {str(e)}.")
+            rejected.append({"index": None, "rule": "ARG-1", "error": f"Error during dry run: {str(e)}."})
+            valid_steps = []
+
     return {
         "ok": len(errors) == 0,
         "errors": errors,
@@ -96,3 +110,27 @@ def _check_step(step, headers, valid_operations):
             return "ARG-1", f"One or more keys in 'keys' for operation '{op}' do not exist in headers."
 
     return None
+
+
+def _execute_step(step, rows):
+    op = step["op"]
+    args = step["args"]
+
+    if op == "trim":
+        return trim(args["columns"], rows)
+    elif op == "lowercase":
+        return lowercase(args["columns"], rows)
+    elif op == "normalise_dates":
+        return normalise_dates(args["column"], rows)
+    elif op == "map_values":
+        return map_values(args["column"], args["mapping"], rows)
+    elif op == "fill_missing":
+        return fill_missing(args["column"], args["value"], rows)
+    elif op == "cast_number":
+        return cast_number(args["column"], rows)
+    elif op == "drop_empty_rows":
+        return drop_empty_rows(rows)
+    elif op == "dedupe":
+        return dedupe(args["keys"], rows)
+    else:
+        raise ValueError(f"Unknown operation '{op}'.")
