@@ -1,5 +1,6 @@
 import csv
 import hashlib
+import re
 
 def sha256_file(path):
     """Calculate the SHA-256 hash of a file."""
@@ -13,7 +14,7 @@ def score_cells(output_csv, gold_csv, key_columns):
     """Score the output CSV against the gold CSV based on key columns."""
     def parse_value(value):
         """Parse a value as a number if possible, otherwise return the value."""
-        if value.strip().replace('.', '', 1).isdigit():
+        if re.fullmatch(r"-?\d+(\.\d+)?", value):
             return float(value)
         return value
 
