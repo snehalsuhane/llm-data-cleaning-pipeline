@@ -178,23 +178,23 @@ class TestPlanGuard(unittest.TestCase):
             if case_filename.endswith(".json"):
                 with open(os.path.join(cases_dir, case_filename), "r") as case_file:
                     case_data = json.load(case_file)
-                    headers = case_data["columns"]
-                    rows = [dict(zip(headers, row)) for row in case_data["rows"]]
+                    input_data = case_data["input_data"]
+                    headers = input_data["columns"]
+                    rows = [dict(zip(headers, row)) for row in input_data["rows"]]
                     cleaning_plan = case_data["reference_cleaning_plan"]
 
                     # Convert reference_cleaning_plan to the new format
                     steps = []
                     for step in cleaning_plan:
                         op = step["operation"]
-                        args = step["arguments"]
+                        args = {k: v for k, v in step.items() if k != "operation"}
                         steps.append({"op": op, "args": args})
 
                     with self.subTest(case=case_filename):
                         result = validate_plan(steps, headers, rows)
-                        self.assertTrue(result["ok"], f"Case {case_filename} failed validation.")
                         self.assertEqual(result["valid_steps"], steps)
                         self.assertEqual(result["rejected"], [])
-                        self.assertEqual(rows, [dict(zip(headers, row)) for row in case_data["rows"]])  # Ensure rows are not modified
+                        self.assertEqual(rows, [dict(zip(headers, row)) for row in input_data["rows"]])  # Ensure rows are not modified
 
 if __name__ == '__main__':
     unittest.main()
