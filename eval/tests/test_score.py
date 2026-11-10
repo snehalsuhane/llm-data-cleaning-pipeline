@@ -2,6 +2,7 @@ import unittest
 import os
 import tempfile
 import json
+import csv
 from eval.score import score_cells, trace_metrics, sha256_file
 
 class TestScore(unittest.TestCase):
