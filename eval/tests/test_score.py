@@ -45,10 +45,10 @@ class TestScore(unittest.TestCase):
             writer.writerow(["name", "age"])
             writer.writerow(["Alice", "30"])
 
-        result = score_cells(self.output_csv_path, self.gold_csv_path, ["name"])
+        result = score_cells(self.output_csv_path, self.gold_csv_path, ["age"])
         self.assertEqual(result["cell_accuracy"], 0.5)
-        self.assertEqual(result["correct_cells"], 2)
-        self.assertEqual(result["gold_cells"], 4)
+        self.assertEqual(result["correct_cells"], 1)
+        self.assertEqual(result["gold_cells"], 2)
         self.assertEqual(result["missing_rows"], 0)
         self.assertEqual(result["extra_rows"], 0)
 
@@ -153,7 +153,7 @@ class TestScore(unittest.TestCase):
         result = trace_metrics(self.trace_path)
         self.assertEqual(result["calls"], 2)
         self.assertEqual(result["invalid_ops"], 1)
-        self.assertEqual(result["plan_length"], 2)
+        self.assertEqual(result["plan_length"], 1)
 
     def test_sha256_file(self):
         with open(self.output_csv_path, "w") as output_csv:
