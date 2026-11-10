@@ -27,7 +27,8 @@ def score_cells(output_csv, gold_csv, key_columns):
             for row in reader:
                 key = tuple(row[col] for col in key_columns)
                 if key not in result:
-                    result[key] = row
+                    result[key] = []
+                result[key].append(row)
             return result
 
     output_dict = read_csv_to_dict(output_csv, key_columns)
@@ -36,20 +37,28 @@ def score_cells(output_csv, gold_csv, key_columns):
     correct_cells = 0
     gold_cells = 0
     missing_rows = 0
-    extra_rows = set(output_dict.keys()) - set(gold_dict.keys())
+    extra_rows = 0
 
-    for key, gold_row in gold_dict.items():
-        output_row = output_dict.get(key)
-        if output_row:
-            for col in gold_row:
-                gold_value = parse_value(gold_row[col])
-                output_value = parse_value(output_row[col])
+    # Count extra rows
+    for key, output_rows in output_dict.items():
+        if key not in gold_dict:
+            extra_rows += len(output_rows)
+        else:
+            extra_rows += len(output_rows) - 1
+
+    for key, gold_rows in gold_dict.items():
+        output_rows = output_dict.get(key, [])
+        if output_rows:
+            output_row = output_rows[0]
+            for col in gold_rows[0]:
+                gold_value = parse_value(gold_rows[0][col])
+                output_value = parse_value(output_row.get(col, ""))
                 if gold_value == output_value:
                     correct_cells += 1
                 gold_cells += 1
         else:
             missing_rows += 1
-            gold_cells += len(gold_row)
+            gold_cells += len(gold_rows[0])
 
     cell_accuracy = correct_cells / gold_cells if gold_cells > 0 else 0
 
