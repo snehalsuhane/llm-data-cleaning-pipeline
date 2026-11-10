@@ -31,7 +31,7 @@ def post_check(rows: list[dict], case: dict) -> dict:
     date_formats = ("%Y-%m-%d", "%d/%m/%Y", "%m-%d-%Y")
     for i, row in enumerate(rows, start=2):
         for col in date_columns:
-            date_str = row.get(col, "")
+            date_str = str(row.get(col, "")).strip()
             if date_str:
                 valid_date = False
                 for fmt in date_formats:
@@ -49,7 +49,7 @@ def post_check(rows: list[dict], case: dict) -> dict:
     for i, row in enumerate(rows, start=2):
         for col in required_columns:
             value = row.get(col, "")
-            if value is None or value.strip() == "":
+            if value is None or str(value).strip() == "":
                 failures.append(f"Missing value at row {i}, column {col}")
 
     return {
