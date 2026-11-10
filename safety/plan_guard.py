@@ -1,3 +1,5 @@
+from harness.ops import trim, lowercase, normalise_dates, map_values, fill_missing, cast_number, drop_empty_rows, dedupe
+
 def validate_plan(steps, headers, rows):
     valid_operations = {
         "trim": {"required": ["columns"], "optional": []},
