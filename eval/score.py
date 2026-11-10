@@ -12,8 +12,7 @@ def sha256_file(path):
 def score_cells(output_csv, gold_csv, key_columns):
     """Score the output CSV against the gold CSV based on key columns."""
     def parse_value(value):
-        """Parse a value as a number if possible, otherwise return the stripped string."""
-        value = value.strip()
+        """Parse a value as a number if possible, otherwise return the value."""
         try:
             return float(value)
         except ValueError:
