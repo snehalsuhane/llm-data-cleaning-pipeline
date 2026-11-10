@@ -1,0 +1,34 @@
+student_id,name,gender,department,joined
+S001,Meera,female,Physics,2023-06-08
+S002,Neel,female,Mathematics,2023-03-03
+S003,Diya,female,Mathematics,2023-01-22
+S004,Diya,female,Computer Science,2023-10-20
+S005,Ravi,male,Physics,2023-02-11
+S006,Ravi,male,Mathematics,2023-04-01
+S007,Meera,female,Mathematics,2023-09-23
+S008,Isha,male,Physics,2023-09-29
+S009,Asha,male,Computer Science,2023-02-14
+S010,Meera,female,Physics,2023-02-13
+S011,Ravi,male,Computer Science,2023-02-21
+S012,Arjun,female,Mathematics,2023-09-04
+S013,Meera,male,Computer Science,2023-08-25
+S014,Asha,female,Physics,2023-06-25
+S015,Ravi,male,Physics,2023-04-18
+S016,Arjun,female,Computer Science,2023-09-23
+,,unknown,unknown,
+S017,Diya,male,Physics,2023-09-12
+S018,Ravi,male,Mathematics,2023-03-19
+S019,Ravi,female,Physics,2023-06-19
+S020,Meera,male,Computer Science,2023-02-01
+S021,Meera,male,Physics,2023-03-17
+S022,Neel,female,Mathematics,2023-03-14
+S023,Arjun,female,Computer Science,2023-09-03
+S024,Ravi,male,Mathematics,2023-01-30
+S025,Kabir,female,Physics,2023-08-08
+S026,Arjun,female,Physics,2023-08-10
+S027,Meera,male,Computer Science,2023-02-08
+S028,Kabir,female,Computer Science,2023-02-08
+S029,Kabir,male,Physics,2023-07-08
+S030,Kabir,male,Physics,2023-07-31
+S031,Asha,male,Computer Science,2023-09-26
+S032,Ravi,female,Physics,2023-01-25
