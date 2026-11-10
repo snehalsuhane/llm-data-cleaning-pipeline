@@ -1,5 +1,8 @@
 import unittest
-from plan_guard import validate_plan
+from safety.plan_guard import validate_plan
+import os
+import json
+from harness.ops import trim, lowercase, normalise_dates, map_values, fill_missing, cast_number, drop_empty_rows, dedupe
 
 class TestPlanGuard(unittest.TestCase):
 
@@ -170,30 +173,28 @@ class TestPlanGuard(unittest.TestCase):
         ])
 
     def test_eval_cases(self):
-        import os
-        import json
-        from harness.ops import trim, lowercase, normalise_dates, map_values, fill_missing, cast_number, drop_empty_rows, dedupe
-
         cases_dir = "eval/cases/"
-        for case_filename in os.listdir(cases_dir):
+        for case_filename in sorted(os.listdir(cases_dir)):
             if case_filename.endswith(".json"):
                 with open(os.path.join(cases_dir, case_filename), "r") as case_file:
                     case_data = json.load(case_file)
-                    headers = case_data["headers"]
-                    rows = case_data["rows"]
+                    headers = case_data["columns"]
+                    rows = [dict(zip(headers, row)) for row in case_data["rows"]]
                     cleaning_plan = case_data["reference_cleaning_plan"]
 
                     # Convert reference_cleaning_plan to the new format
                     steps = []
                     for step in cleaning_plan:
-                        op = step.pop("operation")
-                        steps.append({"op": op, "args": step})
+                        op = step["operation"]
+                        args = step["arguments"]
+                        steps.append({"op": op, "args": args})
 
-                    result = validate_plan(steps, headers, rows)
-                    self.assertTrue(result["ok"], f"Case {case_filename} failed validation.")
-                    self.assertEqual(result["valid_steps"], steps)
-                    self.assertEqual(result["rejected"], [])
-                    self.assertEqual(rows, case_data["rows"])  # Ensure rows are not modified
+                    with self.subTest(case=case_filename):
+                        result = validate_plan(steps, headers, rows)
+                        self.assertTrue(result["ok"], f"Case {case_filename} failed validation.")
+                        self.assertEqual(result["valid_steps"], steps)
+                        self.assertEqual(result["rejected"], [])
+                        self.assertEqual(rows, [dict(zip(headers, row)) for row in case_data["rows"]])  # Ensure rows are not modified
 
 if __name__ == '__main__':
     unittest.main()
