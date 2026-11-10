@@ -25,7 +25,7 @@ def validate_plan(steps, headers, rows):
             errors.append(error_message)
             rejected.append({"index": index, "rule": rule, "error": error_message})
 
-    if not errors and rows:
+    if rows and valid_steps:
         try:
             dry_run_rows = rows.copy()
             for step in valid_steps:
