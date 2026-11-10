@@ -78,13 +78,15 @@ def trace_metrics(trace_path):
 
     with open(trace_path, "r", encoding="utf-8") as trace_file:
         for line in trace_file:
+            line = line.strip()
+            if not line:
+                continue
             event = json.loads(line)
             if event["event"] == "planning":
                 calls += 1
-                plan_length += event.get("step_count", 0)
             elif event["event"] == "validation":
-                if not event.get("result", {}).get("ok", False):
-                    invalid_ops += len(event.get("result", {}).get("errors", []))
+                rejected = event.get("result", {}).get("rejected", [])
+                invalid_ops += sum(1 for entry in rejected if entry["index"] is not None)
             elif event["event"] == "execution":
                 plan_length += 1
 
