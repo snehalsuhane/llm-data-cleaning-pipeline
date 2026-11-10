@@ -166,7 +166,7 @@ class TestRunner(unittest.TestCase):
             expected_hash
         )
 
-        def test_invalid_step_is_dropped_and_valid_step_executes(self):
+    def test_invalid_step_is_dropped_and_valid_step_executes(self):
 
         def mock_validator(steps, headers, rows):
             return {
