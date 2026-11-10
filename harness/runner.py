@@ -319,26 +319,38 @@ def run_harness(
                 result=validation_result
             )
 
-            if not validation_result.get("ok", False):
-                errors = validation_result.get("errors", [])
+                        # 5. Execute only the steps accepted by the guard.
+            rejected_steps = validation_result.get("rejected", [])
+            valid_steps = validation_result.get("valid_steps")
 
+            # Support validators that return only {"ok": ...}.
+            if valid_steps is None:
+                valid_steps = (
+                    steps if validation_result.get("ok", False) else []
+                )
+
+            # Record every rejected step in the gate trace.
+            for rejected in rejected_steps:
                 _write_trace(
                     trace_path,
                     "gate",
                     response_id=response_id,
                     accepted=False,
-                    rule=validation_result.get("rule"),
-                    errors=errors
+                    step_index=rejected.get("index"),
+                    rule=rejected.get("rule"),
+                    error=rejected.get("error")
                 )
 
-                raise ValueError(
-                    f"Plan rejected by guard: {errors}"
-                )
+            # A plan-level rejection, such as ROWS-1, blocks all steps.
+            if any(item.get("index") is None for item in rejected_steps):
+                valid_steps = []
 
-            # 5. Execute each validated operation.
-            logging.info("Executing plan")
+            logging.info(
+                "Executing %d accepted steps",
+                len(valid_steps)
+            )
 
-            for index, step in enumerate(steps):
+            for index, step in enumerate(valid_steps):
                 operation = step["op"]
 
                 rows = _execute_step(step, rows)
@@ -352,6 +364,9 @@ def run_harness(
                     accepted=True,
                     row_count=len(rows)
                 )
+              
+
+            
 
             # 6. Run the post-check if M4's implementation is available
             #    and a case definition has been supplied.
