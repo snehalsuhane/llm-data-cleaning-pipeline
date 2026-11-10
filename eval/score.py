@@ -13,10 +13,9 @@ def score_cells(output_csv, gold_csv, key_columns):
     """Score the output CSV against the gold CSV based on key columns."""
     def parse_value(value):
         """Parse a value as a number if possible, otherwise return the value."""
-        try:
+        if value.strip().replace('.', '', 1).isdigit():
             return float(value)
-        except ValueError:
-            return value
+        return value
 
     def read_csv_to_dict(csv_file, key_columns):
         """Read a CSV file and convert it to a dictionary indexed by key columns."""
