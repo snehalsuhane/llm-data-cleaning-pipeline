@@ -166,16 +166,29 @@ class TestRunner(unittest.TestCase):
             expected_hash
         )
 
-    def test_rejected_plan(self):
+        def test_invalid_step_is_dropped_and_valid_step_executes(self):
 
         def mock_validator(steps, headers, rows):
             return {
                 "ok": False,
                 "errors": ["Unknown operation 'invalid_op'."],
-                "rule": "OP-1"
+                "rule": "OP-1",
+                "valid_steps": [
+                    {
+                        "op": "trim",
+                        "args": {"columns": ["name"]}
+                    }
+                ],
+                "rejected": [
+                    {
+                        "index": 1,
+                        "rule": "OP-1",
+                        "error": "Unknown operation 'invalid_op'."
+                    }
+                ]
             }
 
-        rejected_plan = {
+        mixed_plan = {
             "steps": [
                 {
                     "op": "trim",
@@ -186,49 +199,51 @@ class TestRunner(unittest.TestCase):
                     "args": {}
                 }
             ],
-            "response_id": "rejected_response_id"
+            "response_id": "mixed_response_id"
         }
 
         with patch(
             "harness.runner.plan",
-            return_value=rejected_plan
+            return_value=mixed_plan
         ), patch(
             "harness.runner._load_validator",
             return_value=mock_validator
         ):
-            with self.assertRaises(ValueError):
-                run_harness(
-                    self.input_csv,
-                    "rejected_test"
-                )
+            output_path = run_harness(
+                self.input_csv,
+                "mixed_plan_test"
+            )
 
-        expected_output = os.path.join(
-            "eval",
-            "results",
-            "out",
-            "rejected_test",
-            "output.csv"
+        self.assertTrue(os.path.exists(output_path))
+
+        self.assertEqual(
+            self.read_output(output_path),
+            [
+                {"name": "Alice", "age": " 30 "},
+                {"name": "Bob", "age": "40"}
+            ]
         )
 
-        self.assertFalse(os.path.exists(expected_output))
-
-        trace = self.read_trace("rejected_test")
+        trace = self.read_trace("mixed_plan_test")
 
         gate_records = [
             record for record in trace
             if record["event"] == "gate"
         ]
 
-        self.assertEqual(len(gate_records), 1)
-        self.assertFalse(gate_records[0]["accepted"])
-        self.assertEqual(gate_records[0]["rule"], "OP-1")
-
-        error_records = [
+        execution_records = [
             record for record in trace
-            if record["event"] == "error"
+            if record["event"] == "execution"
         ]
 
-        self.assertEqual(len(error_records), 1)
+        self.assertEqual(len(gate_records), 1)
+        self.assertEqual(gate_records[0]["rule"], "OP-1")
+
+        self.assertEqual(len(execution_records), 1)
+        self.assertEqual(
+            execution_records[0]["operation"],
+            "trim"
+        )
 
     def test_step_limit(self):
 
