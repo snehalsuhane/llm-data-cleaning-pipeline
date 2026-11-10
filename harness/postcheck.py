@@ -20,7 +20,7 @@ def post_check(rows: list[dict], case: dict) -> dict:
     key_columns = checks.get("key_columns", [])
     if key_columns:
         seen_keys = set()
-        for i, row in enumerate(rows):
+        for i, row in enumerate(rows, start=2):
             key_tuple = tuple(row[col] for col in key_columns)
             if key_tuple in seen_keys:
                 failures.append(f"Duplicate key at row {i}: {key_tuple}")
@@ -29,7 +29,7 @@ def post_check(rows: list[dict], case: dict) -> dict:
     # Validate dates
     date_columns = checks.get("date_columns", [])
     date_formats = ("%Y-%m-%d", "%d/%m/%Y", "%m-%d-%Y")
-    for i, row in enumerate(rows):
+    for i, row in enumerate(rows, start=2):
         for col in date_columns:
             date_str = row.get(col, "")
             if date_str:
@@ -46,7 +46,7 @@ def post_check(rows: list[dict], case: dict) -> dict:
 
     # Check for non-empty required columns
     required_columns = checks.get("required_columns", [])
-    for i, row in enumerate(rows):
+    for i, row in enumerate(rows, start=2):
         for col in required_columns:
             value = row.get(col, "")
             if value is None or value.strip() == "":
