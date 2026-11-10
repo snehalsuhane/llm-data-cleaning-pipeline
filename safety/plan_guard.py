@@ -15,8 +15,20 @@ def validate_plan(steps, headers, rows):
     valid_steps = []
 
     for index, step in enumerate(steps):
+        if not isinstance(step, dict):
+            error_message = f"Step at index {index} is not a dictionary."
+            errors.append(error_message)
+            rejected.append({"index": index, "rule": "ARG-1", "error": error_message})
+            continue
+
         op = step.get("op")
         args = step.get("args", {})
+
+        if not isinstance(args, dict):
+            error_message = f"Arguments for step at index {index} are not a dictionary."
+            errors.append(error_message)
+            rejected.append({"index": index, "rule": "ARG-1", "error": error_message})
+            continue
 
         if op not in valid_operations:
             error_message = f"Unknown operation '{op}'."
@@ -47,6 +59,10 @@ def validate_plan(steps, headers, rows):
             if op in ["trim", "lowercase"]:
                 if not isinstance(args["columns"], list) or not all(isinstance(col, str) for col in args["columns"]):
                     error_message = f"Argument 'columns' for operation '{op}' must be a non-empty list of strings."
+                    errors.append(error_message)
+                    rejected.append({"index": index, "rule": "ARG-1", "error": error_message})
+                elif not args["columns"]:
+                    error_message = f"Argument 'columns' for operation '{op}' cannot be an empty list."
                     errors.append(error_message)
                     rejected.append({"index": index, "rule": "ARG-1", "error": error_message})
                 elif not all(col in headers for col in args["columns"]):
@@ -89,6 +105,10 @@ def validate_plan(steps, headers, rows):
             elif op == "dedupe":
                 if not isinstance(args["keys"], list) or not all(isinstance(key, str) for key in args["keys"]):
                     error_message = f"Argument 'keys' for operation '{op}' must be a non-empty list of strings."
+                    errors.append(error_message)
+                    rejected.append({"index": index, "rule": "ARG-1", "error": error_message})
+                elif not args["keys"]:
+                    error_message = f"Argument 'keys' for operation '{op}' cannot be an empty list."
                     errors.append(error_message)
                     rejected.append({"index": index, "rule": "ARG-1", "error": error_message})
                 elif not all(key in headers for key in args["keys"]):
