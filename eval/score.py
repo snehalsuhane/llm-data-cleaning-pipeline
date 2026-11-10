@@ -1,6 +1,7 @@
 import csv
 import hashlib
 import re
+import json
 
 def sha256_file(path):
     """Calculate the SHA-256 hash of a file."""
@@ -67,4 +68,50 @@ def score_cells(output_csv, gold_csv, key_columns):
         "gold_cells": gold_cells,
         "missing_rows": missing_rows,
         "extra_rows": extra_rows
+    }
+
+def trace_metrics(trace_path):
+    """Read the JSONL trace and return metrics."""
+    calls = 0
+    invalid_ops = 0
+    plan_length = 0
+
+    with open(trace_path, "r", encoding="utf-8") as trace_file:
+        for line in trace_file:
+            event = json.loads(line)
+            if event["event"] == "planning":
+                calls += 1
+                plan_length += event.get("step_count", 0)
+            elif event["event"] == "validation":
+                if not event.get("result", {}).get("ok", False):
+                    invalid_ops += len(event.get("result", {}).get("errors", []))
+            elif event["event"] == "execution":
+                plan_length += 1
+
+    return {
+        "calls": calls,
+        "invalid_ops": invalid_ops,
+        "plan_length": plan_length
+    }
+
+def score_case(case_path, output_csv, trace_path):
+    """Score a case based on the output CSV, trace path, and case JSON."""
+    with open(case_path, "r", encoding="utf-8") as case_file:
+        case_data = json.load(case_file)
+
+    case_id = case_data["case_id"]
+    key_columns = case_data["post_checks"]["key_columns"]
+    gold_csv = f"data/gold/{case_id}.csv"
+
+    scoring_results = score_cells(output_csv, gold_csv, key_columns)
+    trace_results = trace_metrics(trace_path)
+    reference_plan_length = len(case_data.get("reference_cleaning_plan", []))
+    output_sha256 = sha256_file(output_csv)
+
+    return {
+        "case_id": case_id,
+        **scoring_results,
+        **trace_results,
+        "reference_plan_length": reference_plan_length,
+        "output_sha256": output_sha256
     }
