@@ -82,7 +82,7 @@ class TestRunner(unittest.TestCase):
         ), patch(
             "harness.runner.trim",
             side_effect=lambda columns, rows: [
-                {col: row[col].strip() for col in columns}
+                {**row, col: row[col].strip() for col in columns}
                 for row in rows
             ]
         ), patch(
@@ -217,7 +217,7 @@ class TestRunner(unittest.TestCase):
         ), patch(
             "harness.runner.trim",
             side_effect=lambda columns, rows: [
-                {**row, "name": row["name"].strip()}
+                {**row, col: row[col].strip() for col in columns}
                 for row in rows
             ]
         ):
@@ -314,7 +314,7 @@ class TestRunner(unittest.TestCase):
         ), patch(
             "harness.runner.trim",
             side_effect=lambda columns, rows: [
-                {col: row[col].strip() for col in columns}
+                {**row, col: row[col].strip() for col in columns}
                 for row in rows
             ]
         ), patch(
@@ -410,7 +410,7 @@ class TestRunner(unittest.TestCase):
         ), patch(
             "harness.runner.trim",
             side_effect=lambda columns, rows: [
-                {col: row[col].strip() for col in columns}
+                {**row, col: row[col].strip() for col in columns}
                 for row in rows
             ]
         ), patch(
@@ -479,7 +479,7 @@ class TestRunner(unittest.TestCase):
         ), patch(
             "harness.runner.trim",
             side_effect=lambda columns, rows: [
-                {col: row[col].strip() for col in columns}
+                {**row, col: row[col].strip() for col in columns}
                 for row in rows
             ]
         ), patch(
@@ -584,7 +584,7 @@ class TestRunner(unittest.TestCase):
         ), patch(
             "harness.runner.trim",
             side_effect=lambda columns, rows: [
-                {col: row[col].strip() for col in columns}
+                {**row, col: row[col].strip() for col in columns}
                 for row in rows
             ]
         ), patch(
@@ -747,7 +747,7 @@ class TestRunner(unittest.TestCase):
         ), patch(
             "harness.runner.trim",
             side_effect=lambda columns, rows: [
-                {col: row[col].strip() for col in columns}
+                {**row, col: row[col].strip() for col in columns}
                 for row in rows
             ]
         ), patch(
