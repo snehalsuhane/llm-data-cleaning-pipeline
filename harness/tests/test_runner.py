@@ -29,7 +29,6 @@ class TestRunner(unittest.TestCase):
                 csvfile,
                 fieldnames=["name", "age"]
             )
-
             writer.writeheader()
             writer.writerow({"name": " Alice ", "age": " 30 "})
             writer.writerow({"name": "Bob", "age": "40"})
@@ -123,10 +122,8 @@ class TestRunner(unittest.TestCase):
 
         self.assertTrue(os.path.exists(output_path))
 
-        rows = self.read_output(output_path)
-
         self.assertEqual(
-            rows,
+            self.read_output(output_path),
             [
                 {"name": "Alice", "age": "30.0"},
                 {"name": "Bob", "age": "40.0"}
@@ -167,7 +164,7 @@ class TestRunner(unittest.TestCase):
             expected_hash
         )
 
-    def test_invalid_step_is_dropped_and_valid_step_executes(self):
+    def test_rejected_plan_never_reaches_executor(self):
 
         def mock_validator(steps, headers, rows):
             return {
@@ -206,32 +203,25 @@ class TestRunner(unittest.TestCase):
         with patch(
             "harness.runner.plan",
             return_value=mixed_plan
-        ), patch(
+        ) as planner_mock, patch(
             "harness.runner._load_validator",
             return_value=mock_validator
         ), patch(
-            "harness.runner.trim",
-            side_effect=lambda columns, rows: [
-                {**row, **{col: row[col].strip() for col in columns}}
-                for row in rows
-            ]
-        ):
+            "harness.runner.trim"
+        ) as trim_mock:
+
             output_path = run_harness(
                 self.input_csv,
-                "mixed_plan_test"
+                "rejected_plan_test"
             )
 
-        self.assertTrue(os.path.exists(output_path))
+        planner_mock.assert_called_once()
+        self.assertIsNone(output_path)
 
-        self.assertEqual(
-            self.read_output(output_path),
-            [
-                {"name": "Alice", "age": " 30 "},
-                {"name": "Bob", "age": "40"}
-            ]
-        )
+        # No part of a rejected plan may execute.
+        trim_mock.assert_not_called()
 
-        trace = self.read_trace("mixed_plan_test")
+        trace = self.read_trace("rejected_plan_test")
 
         gate_records = [
             record for record in trace
@@ -245,12 +235,7 @@ class TestRunner(unittest.TestCase):
 
         self.assertEqual(len(gate_records), 1)
         self.assertEqual(gate_records[0]["rule"], "OP-1")
-
-        self.assertEqual(len(execution_records), 1)
-        self.assertEqual(
-            execution_records[0]["operation"],
-            "trim"
-        )
+        self.assertEqual(len(execution_records), 0)
 
     def test_step_limit(self):
 
@@ -325,10 +310,8 @@ class TestRunner(unittest.TestCase):
                 improved_mode=True
             )
 
-            # Improved mode must call the planner three times.
+            # Initial call + maximum two retries.
             self.assertEqual(planner_mock.call_count, 3)
-
-            # No output path should be returned
             self.assertIsNone(output_path)
 
         trace = self.read_trace("max_retries_test")
@@ -388,10 +371,8 @@ class TestRunner(unittest.TestCase):
                 improved_mode=False
             )
 
-            # Baseline mode must call the planner exactly once.
+            # Baseline must call the planner exactly once.
             planner_mock.assert_called_once()
-
-            # No output path should be returned
             self.assertIsNone(output_path)
 
         trace = self.read_trace("baseline_retry_test")
@@ -414,26 +395,11 @@ class TestRunner(unittest.TestCase):
     def test_improved_mode_post_check_replanning(self):
 
         def mock_validator(steps, headers, rows):
-            if steps[0]["op"] == "invalid_op":
-                return {
-                    "ok": False,
-                    "errors": ["Unknown operation 'invalid_op'."],
-                    "rule": "OP-1",
-                    "valid_steps": [],
-                    "rejected": [
-                        {
-                            "index": 0,
-                            "rule": "OP-1",
-                            "error": "Unknown operation 'invalid_op'."
-                        }
-                    ]
-                }
-            else:
-                return {
-                    "ok": True,
-                    "errors": [],
-                    "rule": None
-                }
+            return {
+                "ok": True,
+                "errors": [],
+                "rule": None
+            }
 
         initial_plan = {
             "steps": [
@@ -469,7 +435,10 @@ class TestRunner(unittest.TestCase):
 
         def mock_post_checker(rows, case):
             if rows[0]["name"] == "Alice":
-                return {"ok": False, "failures": ["Name should be lowercase"]}
+                return {
+                    "ok": False,
+                    "failures": ["Name should be lowercase"]
+                }
             return {"ok": True}
 
         def mock_lowercase(columns, rows):
@@ -490,7 +459,13 @@ class TestRunner(unittest.TestCase):
         ), patch(
             "harness.runner.trim",
             side_effect=lambda columns, rows: [
-                {**row, **{col: row[col].strip() for col in columns}}
+                {
+                    **row,
+                    **{
+                        col: row[col].strip()
+                        for col in columns
+                    }
+                }
                 for row in rows
             ]
         ), patch(
@@ -499,7 +474,12 @@ class TestRunner(unittest.TestCase):
         ), patch(
             "harness.runner.cast_number",
             side_effect=lambda column, rows: [
-                {**row, column: float(str(row[column]).replace(",", ""))}
+                {
+                    **row,
+                    column: float(
+                        str(row[column]).replace(",", "")
+                    )
+                }
                 for row in rows
             ]
         ):
@@ -510,7 +490,7 @@ class TestRunner(unittest.TestCase):
                 case={}
             )
 
-        # Improved mode must call the planner twice.
+        # Initial plan + exactly one replan.
         self.assertEqual(planner_mock.call_count, 2)
 
         self.assertTrue(os.path.exists(output_path))
@@ -555,7 +535,13 @@ class TestRunner(unittest.TestCase):
         self.assertEqual(len(execution_records), 5)
         self.assertEqual(
             [record["operation"] for record in execution_records],
-            ["trim", "cast_number", "trim", "lowercase", "cast_number"]
+            [
+                "trim",
+                "cast_number",
+                "trim",
+                "lowercase",
+                "cast_number"
+            ]
         )
 
         self.assertEqual(len(post_check_records), 2)
@@ -574,40 +560,35 @@ class TestRunner(unittest.TestCase):
     def test_improved_mode_post_check_replanning_fails_validation(self):
 
         def mock_validator(steps, headers, rows):
-            if steps[0]["op"] == "invalid_op":
+            self.assertEqual(headers, ["name", "age"])
+            self.assertEqual(len(rows), 2)
+
+            # Reject the revised plan's lowercase operation at index 1.
+            if len(steps) > 1 and steps[1]["op"] == "lowercase":
                 return {
                     "ok": False,
-                    "errors": ["Unknown operation 'invalid_op'."],
-                    "rule": "OP-1",
+                    "errors": [
+                        "Lowercase operation not allowed at index 1."
+                    ],
+                    "rule": "OP-INDEX-1",
                     "valid_steps": [],
                     "rejected": [
                         {
-                            "index": 0,
-                            "rule": "OP-1",
-                            "error": "Unknown operation 'invalid_op'."
+                            "index": 1,
+                            "rule": "OP-INDEX-1",
+                            "error": (
+                                "Lowercase operation not allowed "
+                                "at index 1."
+                            )
                         }
                     ]
                 }
-            elif steps[0]["op"] == "lowercase":
-                return {
-                    "ok": False,
-                    "errors": ["Invalid operation 'lowercase'."],
-                    "rule": "OP-2",
-                    "valid_steps": [],
-                    "rejected": [
-                        {
-                            "index": 0,
-                            "rule": "OP-2",
-                            "error": "Invalid operation 'lowercase'."
-                        }
-                    ]
-                }
-            else:
-                return {
-                    "ok": True,
-                    "errors": [],
-                    "rule": None
-                }
+
+            return {
+                "ok": True,
+                "errors": [],
+                "rule": None
+            }
 
         initial_plan = {
             "steps": [
@@ -643,7 +624,10 @@ class TestRunner(unittest.TestCase):
 
         def mock_post_checker(rows, case):
             if rows[0]["name"] == "Alice":
-                return {"ok": False, "failures": ["Name should be lowercase"]}
+                return {
+                    "ok": False,
+                    "failures": ["Name should be lowercase"]
+                }
             return {"ok": True}
 
         with patch(
@@ -658,19 +642,24 @@ class TestRunner(unittest.TestCase):
         ), patch(
             "harness.runner.trim",
             side_effect=lambda columns, rows: [
-                {**row, **{col: row[col].strip() for col in columns}}
-                for row in rows
-            ]
-        ), patch(
-            "harness.runner.lowercase",
-            side_effect=lambda columns, rows: [
-                {**row, **{col: str(row[col]).lower() for col in columns}}
+                {
+                    **row,
+                    **{
+                        col: row[col].strip()
+                        for col in columns
+                    }
+                }
                 for row in rows
             ]
         ), patch(
             "harness.runner.cast_number",
             side_effect=lambda column, rows: [
-                {**row, column: float(str(row[column]).replace(",", ""))}
+                {
+                    **row,
+                    column: float(
+                        str(row[column]).replace(",", "")
+                    )
+                }
                 for row in rows
             ]
         ):
@@ -681,9 +670,10 @@ class TestRunner(unittest.TestCase):
                 case={}
             )
 
-        # Improved mode must call the planner twice.
+        # The revised plan is rejected; no third planner call is allowed.
         self.assertEqual(planner_mock.call_count, 2)
 
+        # The original valid plan's output remains available.
         self.assertTrue(os.path.exists(output_path))
 
         self.assertEqual(
@@ -694,7 +684,9 @@ class TestRunner(unittest.TestCase):
             ]
         )
 
-        trace = self.read_trace("post_check_replanning_fail_validation_test")
+        trace = self.read_trace(
+            "post_check_replanning_fail_validation_test"
+        )
 
         gate_records = [
             record for record in trace
@@ -727,8 +719,9 @@ class TestRunner(unittest.TestCase):
         ]
 
         self.assertEqual(len(gate_records), 1)
-        self.assertEqual(gate_records[0]["rule"], "OP-2")
+        self.assertEqual(gate_records[0]["rule"], "OP-INDEX-1")
 
+        # Only the original plan was executed.
         self.assertEqual(len(execution_records), 2)
         self.assertEqual(
             [record["operation"] for record in execution_records],

@@ -1,4 +1,3 @@
-
 import csv
 import copy
 import hashlib
@@ -263,7 +262,6 @@ def _validate_steps(validator, steps, headers, rows):
             and item.get("index") is not None
         }
 
-        # A plan-level rejection blocks the complete plan.
         has_plan_level_rejection = any(
             isinstance(item, dict) and item.get("index") is None
             for item in rejected
@@ -282,7 +280,7 @@ def _validate_steps(validator, steps, headers, rows):
         valid_steps = []
 
     return result, valid_steps
-   
+
 
 def _record_validation_gates(
     trace_path,
@@ -425,10 +423,11 @@ def run_harness(
             if validator is None:
                 validator = _load_validator()
 
-            # 3. Plan and validate, allowing two retries in improved mode.
+            # 3. Plan and validate.
             feedback = None
             valid_steps = None
             accepted = False
+
             total_attempts = 1 + (
                 MAX_VALIDATION_RETRIES if improved_mode else 0
             )
@@ -454,7 +453,11 @@ def run_harness(
                         "Planner did not return a valid response_id."
                     )
 
-                _check_plan_size(steps,trace_path=trace_path, response_id=response_id)
+                _check_plan_size(
+                    steps,
+                    trace_path=trace_path,
+                    response_id=response_id
+                )
 
                 _write_trace(
                     trace_path,
@@ -490,25 +493,7 @@ def run_harness(
                     accepted = True
                     break
 
-                # In baseline mode, execute individually valid steps even if
-                # some other steps were rejected by the validator.
-                rejected = validation_result.get("rejected", [])
-
-                if (
-                    not improved_mode
-                    and isinstance(valid_steps, list)
-                    and rejected
-                    and all(
-                        isinstance(item, dict) and item.get("index") is not None
-                        for item in rejected
-                    )
-                ):
-                    accepted = True
-                    logging.warning(
-                        "Some plan steps were rejected. Executing valid steps only."
-                    )
-                    break
-
+                # A rejected plan is never partially executed.
                 if attempt < total_attempts - 1:
                     feedback = validation_result.get("errors", [])
 
@@ -544,7 +529,7 @@ def run_harness(
                 logging.error("No plan passed validation.")
                 return None
 
-            # 5. Execute the accepted plan on a fresh copy of original rows.
+            # 5. Execute the accepted plan on original rows.
             rows = _execute_steps(
                 valid_steps,
                 copy.deepcopy(original_rows),
@@ -578,7 +563,6 @@ def run_harness(
 
                     failures = post_result.get("failures", [])
 
-                    # Also support implementations using "errors".
                     if not failures:
                         failures = post_result.get("errors", [])
 
@@ -619,7 +603,11 @@ def run_harness(
                             "Replanner did not return a valid response_id."
                         )
 
-                    _check_plan_size(new_steps, trace_path=trace_path, response_id=new_response_id)
+                    _check_plan_size(
+                        new_steps,
+                        trace_path=trace_path,
+                        response_id=new_response_id
+                    )
 
                     _write_trace(
                         trace_path,
@@ -654,7 +642,7 @@ def run_harness(
 
                     if revalidation_result.get("ok", False):
 
-                        # Execute the revised complete plan on original data.
+                        # Execute the revised plan on original data.
                         rows = _execute_steps(
                             revised_valid_steps,
                             copy.deepcopy(original_rows),
