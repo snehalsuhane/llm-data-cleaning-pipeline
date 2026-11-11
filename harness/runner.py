@@ -1,4 +1,3 @@
-
 import csv
 import copy
 import hashlib
@@ -98,7 +97,7 @@ def _execute_step(step, rows):
         return lowercase(args["columns"], rows)
     if op == "normalise_dates":
         # Compatible with M2's shared two-argument API.
-        return normalise_dates(args["column"], rows)
+        return normalise_dates(args["column"], rows, args.get("output_format", "%Y-%m-%d"))
     if op == "map_values":
         return map_values(args["column"], args["mapping"], rows)
     if op == "fill_missing":
