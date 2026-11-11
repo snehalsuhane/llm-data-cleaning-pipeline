@@ -27,19 +27,8 @@ def infer_column_type(values):
 
 
 def build_profile(csv_file_path):
-    """
-    Build a compact profile of a CSV file for the cleaning planner.
+    """Build a compact CSV profile for the cleaning planner."""
 
-    Returns a dictionary containing:
-    - headers: CSV column names
-    - column_types: inferred type of each column
-    - sample_rows: at most 15 sample rows
-    - distinct_values: distinct values for short columns
-    - missing_value_counts: count of missing values per column
-    - empty_row_count: count of rows where all values are missing
-    - duplicate_id_stats: statistics about duplicate IDs (assuming 'id' or '*_id' columns exist)
-    - problematic_rows: up to 5 rows with issues (missing values, empty rows, duplicate IDs)
-    """
     with open(
         csv_file_path,
         mode="r",
@@ -48,7 +37,6 @@ def build_profile(csv_file_path):
     ) as csvfile:
 
         reader = csv.DictReader(csvfile)
-
         headers = reader.fieldnames
 
         if not headers:
@@ -59,25 +47,41 @@ def build_profile(csv_file_path):
 
         column_values = {header: [] for header in headers}
         distinct_values = {header: set() for header in headers}
-        sample_rows = []
-        problematic_rows = []
         missing_value_counts = {header: 0 for header in headers}
+
+        sample_rows = []
         empty_row_count = 0
+
+        id_columns = [
+            header for header in headers
+            if header == "id" or header.endswith("_id")
+        ]
+
         id_counts = defaultdict(lambda: defaultdict(int))
-        seen_ids = defaultdict(set)
+
+        issue_examples = {
+            "empty": [],
+            "missing": [],
+            "duplicate": []
+        }
 
         for row_number, row in enumerate(reader, start=1):
             if None in row:
-                raise ValueError("CSV row contains more values than the header.")
+                raise ValueError(
+                    "CSV row contains more values than the header."
+                )
+
+            cleaned_row = {
+                header: row.get(header) or ""
+                for header in headers
+            }
 
             row_has_missing = False
             row_is_empty = True
+            row_has_duplicate = False
 
             for header in headers:
-                value = row.get(header)
-
-                if value is None:
-                    value = ""
+                value = cleaned_row[header]
 
                 column_values[header].append(value)
                 distinct_values[header].add(value)
@@ -88,25 +92,36 @@ def build_profile(csv_file_path):
                 else:
                     row_is_empty = False
 
-                if header.endswith('_id'):
-                    if value.strip() != "":
-                        id_counts[header][value] += 1
-                        if id_counts[header][value] > 1:
-                            seen_ids[header].add(value)
+                if header in id_columns and value.strip():
+                    identifier = value.strip()
+
+                    id_counts[header][identifier] += 1
+
+                    if id_counts[header][identifier] > 1:
+                        row_has_duplicate = True
 
             if row_is_empty:
                 empty_row_count += 1
 
             if len(sample_rows) < MAX_SAMPLE_ROWS:
-                sample_rows.append({
-                    header: row.get(header) or ""
-                    for header in headers
-                })
-            elif (row_has_missing or row_is_empty or any(seen_ids[header] for header in seen_ids)) and len(problematic_rows) < MAX_PROBLEMATIC_ROWS:
-                problematic_rows.append({
-                    "row_number": row_number,
-                    **{header: row.get(header) or "" for header in headers}
-                })
+                sample_rows.append(cleaned_row)
+
+            example = {
+                "row_number": row_number,
+                **cleaned_row
+            }
+
+            if row_is_empty:
+                category = "empty"
+            elif row_has_duplicate:
+                category = "duplicate"
+            elif row_has_missing:
+                category = "missing"
+            else:
+                category = None
+
+            if category and len(issue_examples[category]) < MAX_PROBLEMATIC_ROWS:
+                issue_examples[category].append(example)
 
         column_types = {
             header: infer_column_type(values)
@@ -120,9 +135,39 @@ def build_profile(csv_file_path):
         }
 
         duplicate_id_stats = {
-            header: {value: count for value, count in counts.items() if count > 1}
+            header: {
+                value: count
+                for value, count in counts.items()
+                if count > 1
+            }
             for header, counts in id_counts.items()
         }
+
+        # Select examples across different issue categories.
+        problematic_rows = []
+        selected_rows = set()
+
+        for category in ("empty", "missing", "duplicate"):
+            for example in issue_examples[category][:1]:
+                row_number = example["row_number"]
+
+                if row_number not in selected_rows:
+                    problematic_rows.append(example)
+                    selected_rows.add(row_number)
+
+        # Fill remaining slots with other problematic examples.
+        for category in ("empty", "missing", "duplicate"):
+            for example in issue_examples[category]:
+                if len(problematic_rows) >= MAX_PROBLEMATIC_ROWS:
+                    break
+
+                row_number = example["row_number"]
+
+                if row_number not in selected_rows:
+                    problematic_rows.append(example)
+                    selected_rows.add(row_number)
+
+        problematic_rows.sort(key=lambda row: row["row_number"])
 
         return {
             "headers": headers,
