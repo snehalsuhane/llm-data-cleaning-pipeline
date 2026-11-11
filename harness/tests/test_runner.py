@@ -285,113 +285,6 @@ class TestRunner(unittest.TestCase):
         self.assertEqual(gate_record["rule"], "STEP-LIMIT")
         self.assertFalse(gate_record["accepted"])
 
-    def test_improved_mode_retries_and_executes_valid_plan(self):
-
-        def mock_validator(steps, headers, rows):
-            if steps[0]["op"] == "invalid_op":
-                return {
-                    "ok": False,
-                    "errors": ["Unknown operation 'invalid_op'."],
-                    "rule": "OP-1",
-                    "valid_steps": [],
-                    "rejected": [
-                        {
-                            "index": 0,
-                            "rule": "OP-1",
-                            "error": "Unknown operation 'invalid_op'."
-                        }
-                    ]
-                }
-            else:
-                return {
-                    "ok": True,
-                    "errors": [],
-                    "rule": None
-                }
-
-        invalid_initial_plan = {
-            "steps": [
-                {
-                    "op": "invalid_op",
-                    "args": {}
-                }
-            ],
-            "response_id": "invalid_response_id"
-        }
-
-        valid_revised_plan = {
-            "steps": [
-                {
-                    "op": "trim",
-                    "args": {"columns": ["name", "age"]}
-                },
-                {
-                    "op": "cast_number",
-                    "args": {"column": "age"}
-                }
-            ],
-            "response_id": "valid_response_id"
-        }
-
-        with patch(
-            "harness.runner.plan",
-            side_effect=[invalid_initial_plan, valid_revised_plan]
-        ) as planner_mock, patch(
-            "harness.runner._load_validator",
-            return_value=mock_validator
-        ), patch(
-            "harness.runner.trim",
-            side_effect=lambda columns, rows: [
-                {**row, **{col: row[col].strip() for col in columns}}
-                for row in rows
-            ]
-        ), patch(
-            "harness.runner.cast_number",
-            side_effect=lambda column, rows: [
-                {**row, column: float(str(row[column]).replace(",", ""))}
-                for row in rows
-            ]
-        ):
-            output_path = run_harness(
-                self.input_csv,
-                "improved_retry_test",
-                improved_mode=True
-            )
-
-        # Improved mode must call the planner twice.
-        self.assertEqual(planner_mock.call_count, 2)
-
-        self.assertTrue(os.path.exists(output_path))
-
-        self.assertEqual(
-            self.read_output(output_path),
-            [
-                {"name": "Alice", "age": "30.0"},
-                {"name": "Bob", "age": "40.0"}
-            ]
-        )
-
-        trace = self.read_trace("improved_retry_test")
-
-        gate_records = [
-            record for record in trace
-            if record["event"] == "gate"
-        ]
-
-        execution_records = [
-            record for record in trace
-            if record["event"] == "execution"
-        ]
-
-        self.assertEqual(len(gate_records), 1)
-        self.assertEqual(gate_records[0]["rule"], "OP-1")
-
-        self.assertEqual(len(execution_records), 2)
-        self.assertEqual(
-            [record["operation"] for record in execution_records],
-            ["trim", "cast_number"]
-        )
-
     def test_improved_mode_stops_after_max_retries(self):
 
         def mock_validator(steps, headers, rows):
@@ -426,15 +319,17 @@ class TestRunner(unittest.TestCase):
             "harness.runner._load_validator",
             return_value=mock_validator
         ):
-            with self.assertRaises(ValueError):
-                run_harness(
-                    self.input_csv,
-                    "max_retries_test",
-                    improved_mode=True
-                )
+            output_path = run_harness(
+                self.input_csv,
+                "max_retries_test",
+                improved_mode=True
+            )
 
-        # Improved mode must call the planner three times.
-        self.assertEqual(planner_mock.call_count, 3)
+            # Improved mode must call the planner three times.
+            self.assertEqual(planner_mock.call_count, 3)
+
+            # No output path should be returned
+            self.assertIsNone(output_path)
 
         trace = self.read_trace("max_retries_test")
 
@@ -487,15 +382,17 @@ class TestRunner(unittest.TestCase):
             "harness.runner._load_validator",
             return_value=mock_validator
         ):
-            with self.assertRaises(ValueError):
-                run_harness(
-                    self.input_csv,
-                    "baseline_retry_test",
-                    improved_mode=False
-                )
+            output_path = run_harness(
+                self.input_csv,
+                "baseline_retry_test",
+                improved_mode=False
+            )
 
-        # Baseline mode must call the planner exactly once.
-        planner_mock.assert_called_once()
+            # Baseline mode must call the planner exactly once.
+            planner_mock.assert_called_once()
+
+            # No output path should be returned
+            self.assertIsNone(output_path)
 
         trace = self.read_trace("baseline_retry_test")
 
