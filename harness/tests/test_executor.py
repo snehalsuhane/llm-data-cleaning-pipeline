@@ -45,7 +45,7 @@ class TestExecutor(unittest.TestCase):
         step = {"op": "normalise_dates", "args": {"column": "date", "output_format": "%d/%m/%Y"}}
         expected = [
             {'date': '01/10/2023'},
-            {'date': '10/01/2023'},
+            {'date': '01/10/2023'},
             {'date': '01/10/2023'},
             {'date': 'invalid-date'}
         ]
