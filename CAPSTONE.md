@@ -52,7 +52,7 @@ The CSV Cleaning Planner will use a fixed library of eight deterministic operati
 | Item                                                                 | Done when                                                                                                             | Status                          |
 |----------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|-----------------------------------|
 | 12 messy CSVs from a seeded generator with gold clean versions       | Running data/generate.py twice gives byte-identical files                                                             | not done, 6 of 12 cases written by hand so far |
-| 8 operations                                                         | harness/ops.py exposes exactly 8 with a unit test each                                                                | not done                        |
+| 8 operations                                                         | harness/ops.py exposes exactly 8 with a unit test each                                                                | Done; all 8 implemented and tested                        |
 | Plan validation before execution                                     | A test feeds an invalid plan and shows the executor is never called                                                   | not done                        |
 | One replan when a post-execution check fails                         | A test with a stub planner leaving duplicate keys shows exactly one replan call with the failures and a replan record in the trace | not done                        |
 
@@ -61,6 +61,18 @@ The CSV Cleaning Planner will use a fixed library of eight deterministic operati
 
 ## Architecture
 Harness loop, tools, models used and why.
+
+### Operations and Execution
+
+The system implements eight deterministic CSV cleaning operations in `harness/ops.py`: `trim`, `lowercase`, `normalise_dates`, `map_values`, `fill_missing`, `cast_number`, `drop_empty_rows`, and `dedupe`.
+
+Each operation receives structured arguments and transforms the CSV rows without requiring the language model to modify the data directly. The operations cover common cleaning faults, including whitespace, inconsistent categorical values, missing values, mixed date formats, incorrectly formatted numbers, empty rows, and duplicate records.
+
+The implementation handles edge cases such as whitespace-only missing values and comma-formatted numeric strings. The `normalise_dates` operation also supports an optional `output_format` argument, defaulting to `%Y-%m-%d`.
+
+The runtime executor in `harness/runner.py` dispatches validated plan steps to the corresponding operations. It forwards the supplied arguments, including the optional date format, and executes the operations in the specified order.
+
+Unit tests cover all eight operations and their edge cases. Additional tests verify executor compatibility, deterministic execution, and reference cleaning plans against the expected gold outputs.
 
 ## Harness bounds
 Step limit, timeout, retries, pacing.
@@ -90,16 +102,93 @@ Cases, checks, metrics, how the expected answers were written.
 - It is run with `python3 eval/check_cases.py`.
 - At Checkpoint 1, f02 and f03 pass; f01, f04, f05 and f06 have argument-format or cell-type issues that will be fixed before any results are produced.
 
+### Evaluation Cases and Automated Driver
+
+The evaluation suite contains 12 synthetic CSV cleaning cases with different combinations of data-quality issues. Each case includes an input dataset, expected faults, a reference cleaning plan, expected gold output, and post-execution checks.
+
+Some cases combine multiple faults to test whether the planner can generate an appropriate sequence of operations. For example:
+
+- **f04 (Product Inventory):** Missing stock values, inconsistent categories, whitespace, and incorrectly formatted numbers.
+- **f05 (Library Book Records):** Inconsistent genres, missing author names, duplicate ISBNs, and completely empty rows.
+- **f06 (Event Registration):** Mixed date formats, inconsistent registration statuses, missing values, whitespace, and duplicates that become identical after normalization.
+
+The automated evaluation driver in `eval/run_eval.py` runs each case in baseline and improved modes. For every run, it invokes the harness, obtains the cleaned output and execution trace, and calculates evaluation metrics using `eval/score.py`.
+
+The driver supports configurable repetitions through the `REPETITIONS` environment variable. Each execution receives a unique run ID containing the case, mode, and repetition number. Results are saved incrementally to `eval/results/scores/results.json`.
+
+The evaluation records cell-level accuracy, missing and extra rows, invalid operations, final plan length, planning and replanning calls, post-check status, and output SHA-256 hashes.
+
+Trace-metric extraction identifies the final executed plan and handles both successful and rejected replanning attempts.
+
 ## Results
-Baseline vs improved, case-by-case table, regressions.
+The system was evaluated on 12 synthetic CSV cleaning cases in baseline and improved modes, with three repetitions per case and mode (72 runs total).
+
+The baseline achieved an average cell accuracy of 99.82%, while the improved mode achieved 99.72%. However, improved mode passed all 36 post-checks, compared with 27/36 for baseline.
+
+Improved mode also produced perfectly matching outputs in 30/36 runs, compared with 27/36 for baseline. Both modes recorded zero invalid operations. The average final plan length was 7.83 steps for baseline and 7.25 for improved mode.
+
+The largest improvements occurred in f06, where replanning removed an extra duplicate row and achieved 100% accuracy. In f08, replanning resolved the post-check failure, although four cells still differed from the gold output.
+
+A regression was observed in f12: cell accuracy decreased from 99.50% to 98.00%, despite improved mode passing its post-check. This indicates that post-check success does not necessarily imply complete agreement with the expected gold output.
+
+All three repetitions produced identical output hashes for each case and mode, indicating consistent results under the evaluated configuration.
+
+Overall, feedback-driven replanning improved post-check reliability but did not consistently improve cell-level accuracy.
+
+Detailed results are available in `eval/results/compare-baseline-vs-improved.md`.
 
 ## One failure diagnosed from a trace
-Run ID, step, cause, fix.
+An earlier evaluation of case f01 revealed a failure in duplicate handling.
+
+The planner generated an eight-step cleaning plan containing `drop_empty_rows`, `trim`, `map_values`, `normalise_dates`, and four unnecessary `fill_missing` operations. Because the plan had reached the eight-step limit, it omitted the required `dedupe` operation.
+
+The post-execution check reported:
+
+`Duplicate key at row 34: ('S003',)`
+
+Improved mode attempted replanning using this feedback, but the revised plan repeated the unnecessary missing-value operations and again failed the duplicate-key check.
+
+To address this, the planner instructions were refined to prioritize deduplication when duplicate identifiers are detected, avoid unnecessary missing-value replacements, and explicitly address failures reported through feedback.
+
+In the final three-repetition evaluation, f01 achieved 100% cell accuracy, zero extra rows, and passing post-checks in both modes.
+
+This example demonstrates how the operation limit and poor operation prioritization can cause cleaning failures, even when all proposed operations are individually valid.
 
 ## Limitations
 
 ## Contributions
 Per member: what they built, with commit hashes.
+
+
+### Snehal Suhane (`snehals`)
+
+**Contributions:**
+
+- Designed and refined evaluation cases `f04`, `f05`, and `f06`, including synthetic faulty datasets, reference cleaning plans, expected gold outputs, and post-check definitions.
+- Implemented all eight deterministic CSV cleaning operations in `harness/ops.py`.
+- Improved handling of missing values, numeric formatting, empty rows, and duplicate records.
+- Extended `normalise_dates` with optional output-format support and fixed executor dispatch to forward the argument.
+- Implemented operation unit tests, executor compatibility tests, deterministic-execution tests, and reference-plan tests.
+- Built `eval/run_eval.py` for automated baseline/improved evaluation across all 12 cases.
+- Added configurable evaluation repetitions, unique run IDs, and incremental result saving.
+- Fixed evaluation integration issues and improved trace-metric extraction for planning calls, replanning, rejected operations, and final plan lengths.
+- Enhanced CSV profiling with missing-value statistics, empty-row counts, duplicate-ID detection, and problematic-row reporting.
+- Refined the planner prompt to improve operation selection, argument validity, deduplication, and feedback handling.
+- Contributed to evaluation analysis and baseline/improved comparison documentation.
+
+**Key files:**
+
+`eval/cases/f04.json`, `eval/cases/f05.json`, `eval/cases/f06.json`, `harness/ops.py`, `harness/tests/test_ops.py`, `harness/tests/test_executor.py`, `eval/test_reference_plans.py`, `harness/runner.py`, `eval/run_eval.py`, `eval/score.py`, `harness/profile.py`, `harness/planner.py`.
+
+**Representative commits:**
+
+- **Evaluation cases:** `56cae42`, `d1597c4`, `a80ae63`, `3cc7d07`, `0e27f91`
+- **Operations:** `7dd6b08`, `e215a65`, `50271b4`, `02fd383`
+- **Executor and tests:** `ee7caea`, `4493802`, `7968c13`, `8a39dd5`, `2c1d1d4`
+- **Evaluation driver:** `abc03d0`, `294f747`, `3324e9b`
+- **Trace metrics:** `3d32f25`, `76edc01`, `0d400da`
+- **Profiling:** `34a307a`, `6a64946`, `7de845f`
+- **Planner:** `e68875f`, `0305580`, `29e6e9c`, `d6156ef`
 
 ## Use of AI assistants
 What aider or the gateway models wrote, and how it was checked.
