@@ -123,7 +123,11 @@ def _execute_step(step, rows):
     elif op == "lowercase":
         return lowercase(args["columns"], rows)
     elif op == "normalise_dates":
-        return normalise_dates(args["column"], rows)
+        return normalise_dates(
+            args["column"],
+            rows,
+            args.get("output_format", "%Y-%m-%d")
+        )
     elif op == "map_values":
         return map_values(args["column"], args["mapping"], rows)
     elif op == "fill_missing":
