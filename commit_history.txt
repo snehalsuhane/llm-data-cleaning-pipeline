@@ -1,0 +1,181 @@
+d6156ef | snehals | 2026-11-11 | updated planner
+29e6e9c | snehals | 2026-11-11 | docs: Add priority guidelines to planner.py prompt
+fd49379 | snehals | 2026-11-11 | updated planner
+bc4872d | snehals | 2026-11-11 | docs: update planning instructions in comments
+b358b64 | snehals | 2026-11-11 | update date format
+0305580 | snehals | 2026-11-11 | refactor: consolidate and update planner prompt rules
+e68875f | snehals | 2026-11-11 | refactor: Incorporate additional profile information and instructions in planner prompt
+c218124 | snehals | 2026-11-11 | updated profiling
+7de845f | snehals | 2026-11-11 | fix: detect duplicate IDs correctly in profile.py
+6a64946 | snehals | 2026-11-11 | fix: enhance duplicate ID detection and problematic row reporting
+34a307a | snehals | 2026-11-11 | feat: add missing-value, empty-row, and duplicate-ID statistics with problematic rows in CSV profile
+3324e9b | snehals | 2026-11-11 | feat: make repetitions configurable and save results.json after each evaluation
+420a930 | snehals | 2026-11-11 | fix tests
+294f747 | snehals | 2026-11-11 | feat: add support for multiple repetitions per case and mode with unique run_ids
+0d400da | snehals | 2026-11-11 | fix: Identify final response_id before counting execution events
+76edc01 | snehals | 2026-11-11 | fix: update trace_metrics to count final plan length correctly and add tests for successful and rejected replans
+3d32f25 | snehals | 2026-11-11 | fix: update trace_metrics to count planning, replan, rejected steps, and post-check status
+d0cc76c | snehals | 2026-11-11 | fix: update trace_metrics and add tests
+a7c0900 | snehals | 2026-11-11 | fix: use output path from run_harness and handle None
+08be548 | snehals | 2026-11-11 | fix: update run_eval.py to match project structure and API usage
+abc03d0 | snehals | 2026-11-11 | feat: add eval/run_eval.py to run cases and score outputs
+2c1d1d4 | snehals | 2026-11-11 | fix: forward output_format to normalise_dates in _execute_step
+4905aa2 | sannidhir | 2026-11-11 | feat: implement planner feedback and improved execution retries
+80d91ab | sannidhir | 2026-11-11 | test: add assertions for duplicate-key replanning test
+f2b4b9d | sannidhir | 2026-11-11 | refactor: update test_improved_mode_post_check_replanning to use actual post_check implementation
+17430ce | sannidhir | 2026-11-11 | refactor: update initial_plan to single trim operation
+75dd3d5 | sannidhir | 2026-11-11 | test: add duplicate_input.csv for test_improved_mode_post_check_replanning
+7e00a6d | sannidhir | 2026-11-11 | docs: Update normalise_dates operation description in planner.py
+a6a7a51 | sannidhir | 2026-11-11 | Fix planner feedback response ID instruction
+bdf3854 | sannidhir | 2026-11-11 | feat: add test for improved mode post-check replanning fails validation
+bbc2df6 | harshitap | 2026-11-11 | fix: update execution assertions in test_improved_mode_post_check_replanning
+72ea521 | harshitap | 2026-11-11 | fix: update post-check assertions to access result field
+4ff392f | harshitap | 2026-11-11 | fix: correct mocked `lowercase` function in `test_improved_mode_post_check_replanning`
+f635af8 | harshitap | 2026-11-11 | fix: update tests to handle None return value in improved and baseline modes
+cbdb67a | harshitap | 2026-11-11 | fixed the lint erros
+4628909 | harshitap | 2026-11-11 | fix: preserve all row fields when trimming specific columns in tests
+b85b0ef | harshitap | 2026-11-11 | fix: update expected output in test_invalid_step_is_dropped_and_valid_step_executes
+ed803d2 | harshitap | 2026-11-11 | fixed the lint errors
+c0d30d4 | harshitap | 2026-11-11 | fix: handle None values in mock functions and improve error handling
+5c7d776 | harshitap | 2026-11-11 | fix: fixed the lint errors
+704ebc4 | harshitap | 2026-11-11 | test: add improved mode post-check replanning tests
+eedb806 | harshitap | 2026-11-11 | feat: add tests for improved validation retry functionality
+1448955 | snehals | 2026-11-11 | fix tests
+8a39dd5 | snehals | 2026-11-11 | test: add test for _execute_step() with normalise_dates and custom output_format
+7968c13 | snehals | 2026-11-11 | test: add unit tests for normalise_dates() with custom output_format
+02fd383 | snehals | 2026-11-11 | feat: add output_format parameter to normalise_dates
+1ecedd6 | harshitap | 2026-11-11 | fixes done to runner and test_runner
+c5f9741 | harshitap | 2026-11-11 | fix: Implement post-check replanning in improved mode
+45e4659 | harshitap | 2026-11-11 | fix: separate baseline and improved mode handling in run_harness
+70af5ed | harshitap | 2026-11-11 | fix: check validation_result.get("ok") instead of valid_steps
+b3f7ecc | harshitap | 2026-11-11 | fix: Use validation_result.get("errors", []) for feedback
+bf7dac1 | harshitap | 2026-11-11 | feat: add validation retries in improved mode
+d7988e3 | harshitap | 2026-11-11 | fix: enforce 8-step limit in response validation
+9c6f20f | harshitap | 2026-11-11 | fix: remove the leftover code from prev version
+be84bed | harshitap | 2026-11-11 | remove duplicate instruction
+c1a1d26 | harshitap | 2026-11-11 | feat: add feedback handling in plan function
+5db97c4 | harshitap | 2026-11-10 | Complete CP2 baseline runtime integration
+8a9f638 | harshitap | 2026-11-10 | fix: correct indentation in test_runner.py
+f626bc9 | harshitap | 2026-11-10 | fix: handle non-string date and required values in postcheck.py
+9eabcb4 | harshitap | 2026-11-10 | fix: handle missing key columns safely in postcheck.py
+3c86a3d | harshitap | 2026-11-10 | fix: adjust row numbering to start from 2 in postcheck.py
+f6aff9b | harshitap | 2026-11-10 | feat: add postcheck.py with post_check function for data validation
+c0d10fe | harshitap | 2026-11-10 | update the test
+bcbda77 | harshitap | 2026-11-10 | fix:replace rejection and execution section
+072e10a | harshitap | 2026-11-10 | Add one instruction inside the existing prompt
+74dbfef | snehan | 2026-11-10 | chore: remove stray file created by aider
+2476e44 | snehan | 2026-11-10 | fix: update test assertions for cell matching and trace metrics
+59ce9e2 | snehan | 2026-11-10 | fix: import csv module in test_score.py
+21c4e55 | snehan | 2026-11-10 | test: add unittests for eval/score.py
+1702037 | snehan | 2026-11-10 | feat: add score test file
+5919430 | snehan | 2026-11-10 | fix: update trace_metrics to correctly count plan_length and invalid_ops
+9ee7491 | snehan | 2026-11-10 | feat: add trace_metrics and score_case functions to eval/score.py
+35429ce | snehan | 2026-11-10 | fix: update parse_value to use regex for number validation
+b3494a1 | snehan | 2026-11-10 | fix: refine number matching in score_cells
+57e11d7 | snehan | 2026-11-10 | fix: prevent stripping spaces in score_cells
+e2d032b | snehan | 2026-11-10 | fix: update score_cells to handle multiple output rows and missing gold columns
+e05b80b | snehan | 2026-11-10 | feat: add score_cells and sha256_file functions to eval/score.py
+713b62b | snehan | 2026-11-10 | feat: add eval/score.py
+536defb | snehan | 2026-11-10 | fix: update test_eval_cases to handle new case format and remove duplicated assertTrue line
+4149f18 | snehan | 2026-11-10 | fix: update test_eval_cases to read headers and build rows correctly
+3b90384 | snehan | 2026-11-10 | test: add plan guard tests (written with aider)
+7bda1f3 | snehan | 2026-11-10 | fix: Ensure ROWS-1 dry run runs with valid steps even if other steps were rejected
+3d8b4c9 | snehan | 2026-11-10 | fix: Import missing functions from harness/ops.py
+5eff7e1 | snehan | 2026-11-10 | feat: add ROWS-1 rule to validate_plan for dry run validation
+ffff10b | snehan | 2026-11-10 | refactor: Extract step validation logic into helper function
+ac2528e | snehan | 2026-11-10 | fix: ensure all steps are validated and add ARG-1 rejection for invalid steps
+4fc351b | snehan | 2026-11-10 | feat: add plan validation function in plan_guard.py
+42826a9 | snehan | 2026-11-10 | feat: add safety/plan_guard.py
+0bf6280 | snehals | 2026-11-10 | refactor: Normalize rows to CSV-style strings before comparison
+f764777 | sannidhir | 2026-11-09 | Update deterministic dataset generator
+18e588f | sannidhir | 2026-11-09 | Update messy datasets f01-f12
+9db283a | sannidhir | 2026-11-09 | Update gold datasets f01-f12
+7cb1025 | sannidhir | 2026-11-09 | Add corrected evaluation cases f01-f12
+1737388 | snehals | 2026-11-09 | fix: update keys for reference plan and expected output
+01e91ae | snehals | 2026-11-09 | fix: Convert rows to dicts and steps to op+args without mutation
+4493802 | snehals | 2026-11-09 | feat: add eval/test_reference_plans.py for testing reference plans
+b45a1de | snehals | 2026-11-09 | test: add test_deterministic_execution to verify consistent output
+ee7caea | snehals | 2026-11-09 | feat: add harness/tests/test_executor.py for _execute_step testing
+47ee316 | snehals | 2026-11-09 | fix: correct test expectations and add new tests in test_ops.py
+f61c71c | snehals | 2026-11-09 | test: add edge-case tests for all operations in test_ops.py
+11600d8 | snehals | 2026-11-09 | feat: add unit tests for harness/ops.py functions
+d745ac5 | snehals | 2026-11-09 | fixed cast_number function
+e7f2f17 | snehals | 2026-11-09 | fix: update drop_empty_rows to remove fully empty rows
+50271b4 | snehals | 2026-11-09 | fix: handle comma-formatted numbers in cast_number()
+a556119 | snehals | 2026-11-09 | fix: handle None, empty strings, and whitespace-only strings in fill_missing
+e215a65 | snehals | 2026-11-09 | feat: add dedupe function to remove duplicate rows based on keys
+232e402 | snehals | 2026-11-09 | feat: add drop_empty_rows function to remove fully empty rows
+ecac12a | snehals | 2026-11-09 | feat: add cast_number function to convert numeric strings to numbers
+62c8503 | snehals | 2026-11-09 | feat: add fill_missing function to handle missing values in rows
+d6aef85 | snehals | 2026-11-09 | feat: add map_values function to harness/ops.py
+4b50542 | snehals | 2026-11-09 | feat: add normalise_dates function to convert dates to YYYY-MM-DD
+80b073d | snehals | 2026-11-09 | feat: add lowercase function to convert specified columns to lowercase
+4a040ba | snehals | 2026-11-09 | feat: add trim function to strip whitespace from specified columns
+7dd6b08 | snehals | 2026-11-09 | feat: add harness/ops.py
+287f444 | sannidhir | 2026-11-09 | gold csv files
+45b7e4e | sannidhir | 2026-11-09 | messy csv files
+c63dec3 | sannidhir | 2026-11-07 | Generate file
+d0df847 | sannidhir | 2026-11-07 | Add generated messy datasets for f01-f12
+d477832 | sannidhir | 2026-11-07 | Add clean gold datasets for f01-f12
+c0c4b1a | sannidhir | 2026-11-07 | Add evaluation cases for all 12 datasets
+10ba87d | sannidhir | 2026-11-07 | feat: add f12.json for sensor batches dataset edge case
+8805474 | sannidhir | 2026-11-07 | feat: add f11.json for incidents dataset edge case evaluation
+59b2f14 | sannidhir | 2026-11-07 | feat: add evaluation cases f09 and f10 for vehicle and attendance datasets
+fcbab50 | sannidhir | 2026-11-07 | feat: add evaluation cases for visitors and payments datasets
+b60160b | sannidhir | 2026-11-07 | fix: update data generation to use fixed dates and deep copies
+24ed9e4 | sannidhir | 2026-11-07 | feat: add deterministic CSV dataset generator
+59b8042 | sannidhir | 2026-11-07 | Corrrection is formattion in f01,f04,f05,f06 eval/cases
+d71184e | harshitap | 2026-11-07 | fix: test_runner.py
+677b0c0 | harshitap | 2026-11-07 | fix: runner.py
+00ad055 | harshitap | 2026-11-07 | runner and its test
+2f88e95 | harshitap | 2026-11-07 | fix: Adapt runner to use correct operations and validation logic
+4316d77 | harshitap | 2026-11-07 | feat: add baseline runtime harness integration with tests
+ecd6142 | harshitap | 2026-11-07 | fix: planner.py, and delete eg files
+c0ce745 | harshitap | 2026-11-07 | fix: Use TypedDict for correct return type annotation
+5337fad | harshitap | 2026-11-07 | feat: implement harness/planner.py for CSV cleaning planner
+33cbd0b | harshitap | 2026-11-07 | fixed profile.py
+cab5e22 | harshitap | 2026-11-07 | feat: add harness/profile.py to build CSV profile
+df39736 | snehan | 2026-11-05 | docs: add Case format check subsection to Evaluation design
+1ae923a | snehan | 2026-11-05 | docs: Add Metrics subsection under Baseline vs improved
+180fb07 | snehan | 2026-11-05 | docs: add Baseline vs improved subsection under Evaluation design
+eaa0c02 | snehan | 2026-11-05 | docs: update harness/ops.py path and add stretch goals section
+fbf0a39 | snehan | 2026-11-05 | docs: Add minimum scope table under Scope heading
+e5cca5a | snehan | 2026-11-05 | refactor: update plan-step argument checks to match operation signatures
+6500fca | snehan | 2026-11-05 | fix: update dedupe step validation and check expected_gold_output row lengths
+405970a | snehan | 2026-11-05 | feat: add eval/check_cases.py to validate JSON files in eval/cases/
+446c1bb | snehan | 2026-11-05 | feat: add eval/check_cases.py
+fde40ad | harshitap | 2026-11-05 | fix: remove invalid JSON comments from f01.json
+0e27f91 | snehals | 2026-11-05 | fixed f05
+c19b59d | snehals | 2026-11-05 | fixed f06
+b6a2bb8 | snehals | 2026-11-05 | fix: correct expected_faults and status capitalization in f06.json
+f7791f9 | snehals | 2026-11-05 | fix: correct Liam's date and status faults in f06.json
+7182199 | snehals | 2026-11-05 | fix: Correct f06.json by removing comments, adjusting expected_faults, and reordering operations
+700f1d0 | snehals | 2026-11-05 | fix: Add missing value and update expected_faults and reference_cleaning_plan
+a80ae63 | snehals | 2026-11-05 | feat: add eval/cases/f06.json with challenging event registration dataset
+2dfb9d5 | snehals | 2026-11-05 | fix: correct missing author row index and verify map_values handling
+3cc7d07 | snehals | 2026-11-05 | fix: Correct Harper Lee record order and remove dedupe strategy
+2732020 | snehals | 2026-11-05 | fix: Adjust cleaning plan to retain correct record and normalize genres
+d1597c4 | snehals | 2026-11-05 | feat: add eval/cases/f05.json with library book records dataset faults
+978ded9 | snehals | 2026-11-05 | fix: update f04.json to match f02.json structure
+00f6d6c | snehals | 2026-11-05 | refactor: Update f04.json to use new structure and operations
+56cae42 | snehals | 2026-11-05 | feat: add eval/cases/f04.json with product inventory dataset faults
+37be33b | sannidhir | 2026-11-05 | Add project overview, problem statement, motivation and planned operations
+c956ae8 | sannidhir | 2026-11-05 | Filled the details of ID, title, group, members by roll number and Gitea user
+1beb06d | harshitap | 2026-11-05 | case 1 to 3 added
+6eaf556 | harshitap | 2026-11-05 | feat: add evaluation case f03 for CSV Cleaning Planner
+c8618ea | harshitap | 2026-11-05 | feat: add evaluation case f02 for CSV Cleaning Planner
+c899fe9 | harshitap | 2026-11-05 | fix: update f01.json to use valid operations and mappings
+08c5dc0 | harshitap | 2026-11-05 | feat: add evaluation case f01 for CSV Cleaning Planner
+6d4d340 | labadmin | 2026-11-03 | README: link to the capstone page on the lab homepage
+2f044c4 | labadmin | 2026-11-03 | Capstone starter: traces/.gitkeep
+607fcec | labadmin | 2026-11-03 | Capstone starter: safety/.gitkeep
+198d1db | labadmin | 2026-11-03 | Capstone starter: live/run_live.sh
+2bd15c3 | labadmin | 2026-11-03 | Capstone starter: live/cases.json
+de6cd77 | labadmin | 2026-11-03 | Capstone starter: harness/.gitkeep
+0c12315 | labadmin | 2026-11-03 | Capstone starter: eval/results/.gitkeep
+8ca8d64 | labadmin | 2026-11-03 | Capstone starter: eval/cases/.gitkeep
+1a7054a | labadmin | 2026-11-03 | Capstone starter: data/.gitkeep
+79cd21b | labadmin | 2026-11-03 | Capstone starter: EVIDENCE.md
+44a9b5f | labadmin | 2026-11-03 | Capstone starter: CAPSTONE.md
+be4630e | labadmin | 2026-11-03 | Capstone starter: .gitignore
+16eed44 | labadmin | 2026-11-03 | Capstone starter: README
