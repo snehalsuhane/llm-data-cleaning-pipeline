@@ -87,6 +87,13 @@ IMPORTANT RULES:
 - Avoid lowercasing columns unless the plan can restore their intended canonical values.
 - Do not hardcode case-specific columns or values.
 
+PRIORITY GUIDELINES:
+- Prioritize dedupe when duplicate IDs are reported.
+- Avoid unnecessary fill_missing operations, especially when missing values occur only in completely empty rows.
+- Prioritize unresolved required-column missing values.
+- Ensure map_values mappings contain only string keys/values and fill_missing values are strings.
+- On feedback, explicitly fix the reported failure instead of repeating the previous plan.
+
 AVAILABLE OPERATIONS AND ARGUMENTS:
 
 1. trim
