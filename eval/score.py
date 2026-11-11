@@ -72,9 +72,11 @@ def score_cells(output_csv, gold_csv, key_columns):
 
 def trace_metrics(trace_path):
     """Read the JSONL trace and return metrics."""
-    calls = 0
+    planning_calls = 0
+    replan_calls = 0
     invalid_ops = 0
-    plan_length = 0
+    final_plan_length = 0
+    post_check_ok = None
 
     with open(trace_path, "r", encoding="utf-8") as trace_file:
         for line in trace_file:
@@ -83,17 +85,26 @@ def trace_metrics(trace_path):
                 continue
             event = json.loads(line)
             if event["event"] == "planning":
-                calls += 1
+                planning_calls += 1
+            elif event["event"] == "replan":
+                replan_calls += 1
             elif event["event"] == "validation":
                 rejected = event.get("result", {}).get("rejected", [])
                 invalid_ops += sum(1 for entry in rejected if entry["index"] is not None)
+            elif event["event"] == "revalidation":
+                rejected = event.get("result", {}).get("rejected", [])
+                invalid_ops += sum(1 for entry in rejected if entry["index"] is not None)
             elif event["event"] == "execution":
-                plan_length += 1
+                final_plan_length += 1
+            elif event["event"] == "post_check":
+                post_check_ok = event.get("result", {}).get("ok")
 
     return {
-        "calls": calls,
+        "planning_calls": planning_calls,
+        "replan_calls": replan_calls,
         "invalid_ops": invalid_ops,
-        "plan_length": plan_length
+        "final_plan_length": final_plan_length,
+        "post_check_ok": post_check_ok
     }
 
 def score_case(case_path, output_csv, trace_path):
