@@ -35,6 +35,22 @@ class TestExecutor(unittest.TestCase):
         ]
         self.assertEqual(_execute_step(step, rows), expected)
 
+    def test_execute_normalise_dates_custom_format(self):
+        rows = [
+            {'date': '2023-10-01'},
+            {'date': '01/10/2023'},
+            {'date': '10-01-2023'},
+            {'date': 'invalid-date'}
+        ]
+        step = {"op": "normalise_dates", "args": {"column": "date", "output_format": "%d/%m/%Y"}}
+        expected = [
+            {'date': '01/10/2023'},
+            {'date': '10/01/2023'},
+            {'date': '01/10/2023'},
+            {'date': 'invalid-date'}
+        ]
+        self.assertEqual(_execute_step(step, rows), expected)
+
     def test_execute_map_values(self):
         mapping = {'Alice': 'A', 'Bob': 'B'}
         rows = [{'name': 'Alice'}, {'name': 'Bob'}, {'name': 'Charlie'}]
