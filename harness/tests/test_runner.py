@@ -559,8 +559,8 @@ class TestRunner(unittest.TestCase):
         )
 
         self.assertEqual(len(post_check_records), 2)
-        self.assertFalse(post_check_records[0]["ok"])
-        self.assertTrue(post_check_records[1]["ok"])
+        self.assertFalse(post_check_records[0]["result"]["ok"])
+        self.assertTrue(post_check_records[1]["result"]["ok"])
 
         self.assertEqual(len(replanning_records), 1)
         self.assertEqual(
@@ -736,7 +736,7 @@ class TestRunner(unittest.TestCase):
         )
 
         self.assertEqual(len(post_check_records), 1)
-        self.assertFalse(post_check_records[0]["ok"])
+        self.assertFalse(post_check_records[0]["result"]["ok"])
 
         self.assertEqual(len(replanning_records), 1)
         self.assertEqual(
