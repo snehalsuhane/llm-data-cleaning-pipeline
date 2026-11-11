@@ -79,14 +79,17 @@ class TestRunner(unittest.TestCase):
         def mock_trim(columns, rows):
             for row in rows:
                 for column in columns:
-                    row[column] = row[column].strip()
+                    if row[column] is not None:
+                        row[column] = row[column].strip()
             return rows
 
         def mock_cast_number(column, rows):
             for row in rows:
-                row[column] = float(
-                    row[column].replace(",", "")
-                )
+                if row[column] is not None:
+                    try:
+                        row[column] = float(row[column].replace(",", ""))
+                    except ValueError:
+                        row[column] = None
             return rows
 
         def mock_validator(steps, headers, rows):
@@ -212,7 +215,7 @@ class TestRunner(unittest.TestCase):
         ), patch(
             "harness.runner.trim",
             side_effect=lambda columns, rows: [
-                {col: row[col].strip() for col in columns}
+                {col: row[col].strip() if row[col] is not None else None for col in columns}
                 for row in rows
             ]
         ):
@@ -342,13 +345,13 @@ class TestRunner(unittest.TestCase):
         ), patch(
             "harness.runner.trim",
             side_effect=lambda columns, rows: [
-                {col: row[col].strip() for col in columns}
+                {col: row[col].strip() if row[col] is not None else None for col in columns}
                 for row in rows
             ]
         ), patch(
             "harness.runner.cast_number",
             side_effect=lambda column, rows: [
-                {**row, column: float(row[column].replace(",", ""))}
+                {**row, column: float(row[column].replace(",", "")) if row[column] is not None else None}
                 for row in rows
             ]
         ):
@@ -587,18 +590,18 @@ class TestRunner(unittest.TestCase):
         ), patch(
             "harness.runner.trim",
             side_effect=lambda columns, rows: [
-                {col: row[col].strip() for col in columns}
+                {col: row[col].strip() if row[col] is not None else None for col in columns}
                 for row in rows
             ]
         ), patch(
             "harness.runner.lowercase",
             side_effect=lambda columns, rows: [
-                {**row, col: row[col].lower()} for col in columns
+                {**row, col: row[col].lower() if row[col] is not None else None for col in columns}
             ]
         ), patch(
             "harness.runner.cast_number",
             side_effect=lambda column, rows: [
-                {**row, column: float(row[column].replace(",", ""))}
+                {**row, column: float(row[column].replace(",", "")) if row[column] is not None else None}
                 for row in rows
             ]
         ):
@@ -757,18 +760,18 @@ class TestRunner(unittest.TestCase):
         ), patch(
             "harness.runner.trim",
             side_effect=lambda columns, rows: [
-                {col: row[col].strip() for col in columns}
+                {col: row[col].strip() if row[col] is not None else None for col in columns}
                 for row in rows
             ]
         ), patch(
             "harness.runner.lowercase",
             side_effect=lambda columns, rows: [
-                {**row, col: row[col].lower()} for col in columns
+                {**row, col: row[col].lower() if row[col] is not None else None for col in columns}
             ]
         ), patch(
             "harness.runner.cast_number",
             side_effect=lambda column, rows: [
-                {**row, column: float(row[column].replace(",", ""))}
+                {**row, column: float(row[column].replace(",", "")) if row[column] is not None else None}
                 for row in rows
             ]
         ):
