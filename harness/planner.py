@@ -135,8 +135,6 @@ Return no more than 8 steps and use only the eight supported operations.
         "max_tokens": 1000
     }
 
-    # Baseline: feedback is not used; exactly one model call.
-    _ = feedback
 
     try:
         response = requests.post(
