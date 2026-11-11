@@ -64,6 +64,7 @@ def build_profile(csv_file_path):
         missing_value_counts = {header: 0 for header in headers}
         empty_row_count = 0
         id_counts = defaultdict(lambda: defaultdict(int))
+        seen_ids = defaultdict(set)
 
         for row_number, row in enumerate(reader, start=1):
             if None in row:
@@ -90,6 +91,8 @@ def build_profile(csv_file_path):
                 if header.endswith('_id'):
                     if value.strip() != "":
                         id_counts[header][value] += 1
+                        if id_counts[header][value] > 1:
+                            seen_ids[header].add(value)
 
             if row_is_empty:
                 empty_row_count += 1
@@ -99,7 +102,7 @@ def build_profile(csv_file_path):
                     header: row.get(header) or ""
                     for header in headers
                 })
-            elif (row_has_missing or row_is_empty or any(count > 1 for count in id_counts.values())) and len(problematic_rows) < MAX_PROBLEMATIC_ROWS:
+            elif (row_has_missing or row_is_empty or any(seen_ids[header] for header in seen_ids)) and len(problematic_rows) < MAX_PROBLEMATIC_ROWS:
                 problematic_rows.append({
                     "row_number": row_number,
                     **{header: row.get(header) or "" for header in headers}
