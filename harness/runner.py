@@ -367,7 +367,7 @@ def run_harness(
                     break
 
                 # 8. If the plan is invalid and we have retries left, prepare feedback.
-                if retries < 2:
+                if retries < 2 and improved_mode:
                     feedback = validation_result.get("errors", [])
                     retries += 1
                     logging.info("Plan is invalid, retrying with feedback.")
