@@ -1,4 +1,6 @@
+
 import csv
+import copy
 import hashlib
 import json
 import logging
@@ -24,6 +26,7 @@ from harness.ops import (
 
 
 MAX_PLAN_STEPS = 8
+MAX_VALIDATION_RETRIES = 2
 DEFAULT_TIMEOUT_SECONDS = 120
 
 logging.basicConfig(
@@ -39,7 +42,7 @@ def _load_validator():
 
 
 def _load_post_checker():
-    """Load M4's post-check implementation when it is available."""
+    """Load M4's post-check implementation when available."""
     from harness.postcheck import post_check
     return post_check
 
@@ -60,12 +63,8 @@ def _write_trace(trace_path, event, **details):
 
 @contextmanager
 def _wall_clock_timeout(seconds):
-    """
-    Enforce a total runtime timeout.
+    """Enforce a total runtime timeout using SIGALRM."""
 
-    This implementation uses SIGALRM and therefore expects the harness
-    to run on the main thread on a Unix-like system.
-    """
     if seconds <= 0:
         raise ValueError("Timeout must be greater than zero.")
 
@@ -89,7 +88,6 @@ def _wall_clock_timeout(seconds):
         signal.setitimer(signal.ITIMER_REAL, 0)
         signal.signal(signal.SIGALRM, previous_handler)
 
-        # Restore any timer that was active before this context.
         if previous_timer[0] > 0:
             signal.setitimer(
                 signal.ITIMER_REAL,
@@ -100,6 +98,7 @@ def _wall_clock_timeout(seconds):
 
 def _execute_step(step, rows):
     """Execute one validated operation on the complete dataset."""
+
     op = step["op"]
     args = step["args"]
 
@@ -110,7 +109,16 @@ def _execute_step(step, rows):
         return lowercase(args["columns"], rows)
 
     if op == "normalise_dates":
-        return normalise_dates(args["column"], rows)
+        output_format = args.get("output_format")
+
+        if output_format is None:
+            return normalise_dates(args["column"], rows)
+
+        return normalise_dates(
+            args["column"],
+            rows,
+            output_format=output_format
+        )
 
     if op == "map_values":
         return map_values(
@@ -138,16 +146,38 @@ def _execute_step(step, rows):
     raise ValueError(f"Unknown operation: {op}")
 
 
+def _execute_steps(steps, rows, response_id, trace_path):
+    """Execute validated steps and record each execution."""
+
+    for index, step in enumerate(steps):
+        operation = step["op"]
+
+        rows = _execute_step(step, rows)
+
+        _write_trace(
+            trace_path,
+            "execution",
+            response_id=response_id,
+            step_index=index,
+            operation=operation,
+            accepted=True,
+            row_count=len(rows)
+        )
+
+    return rows
+
+
 def _read_csv(csv_file_path):
     """Read the complete CSV for validation and execution."""
+
     with open(
         csv_file_path,
         mode="r",
         newline="",
         encoding="utf-8-sig"
     ) as csvfile:
-        reader = csv.DictReader(csvfile)
 
+        reader = csv.DictReader(csvfile)
         headers = reader.fieldnames
 
         if not headers:
@@ -159,10 +189,10 @@ def _read_csv(csv_file_path):
         rows = list(reader)
 
         if any(None in row for row in rows):
-            raise ValueError("Input CSV contains rows wider than its header.")
+            raise ValueError(
+                "Input CSV contains rows wider than its header."
+            )
 
-        # DictReader uses None for missing cells. Convert those to empty
-        # strings so the operation functions receive consistent row data.
         for row in rows:
             for header in headers:
                 if row.get(header) is None:
@@ -173,23 +203,27 @@ def _read_csv(csv_file_path):
 
 def _write_output(output_path, headers, rows):
     """Write the cleaned CSV."""
+
     with open(
         output_path,
         mode="w",
         newline="",
         encoding="utf-8"
     ) as output_file:
+
         writer = csv.DictWriter(
             output_file,
             fieldnames=headers,
             extrasaction="raise"
         )
+
         writer.writeheader()
         writer.writerows(rows)
 
 
 def _sha256_file(file_path):
     """Calculate the SHA-256 hash of a file."""
+
     digest = hashlib.sha256()
 
     with open(file_path, "rb") as file:
@@ -197,6 +231,118 @@ def _sha256_file(file_path):
             digest.update(chunk)
 
     return digest.hexdigest()
+
+
+def _validate_steps(validator, steps, headers, rows):
+    """Validate a plan and normalize the validator's result."""
+
+    result = validator(steps, headers, rows)
+
+    if not isinstance(result, dict):
+        raise ValueError("Validator must return a dictionary.")
+
+    rejected = result.get("rejected", [])
+
+    if not isinstance(rejected, list):
+        rejected = []
+
+    valid_steps = result.get("valid_steps")
+
+    if valid_steps is not None:
+        if not isinstance(valid_steps, list):
+            raise ValueError("valid_steps must be a list.")
+
+    elif result.get("ok", False):
+        valid_steps = steps
+
+    elif rejected:
+        rejected_indices = {
+            item.get("index")
+            for item in rejected
+            if isinstance(item, dict)
+            and item.get("index") is not None
+        }
+
+        # A plan-level rejection blocks the complete plan.
+        has_plan_level_rejection = any(
+            isinstance(item, dict) and item.get("index") is None
+            for item in rejected
+        )
+
+        if has_plan_level_rejection:
+            valid_steps = []
+        else:
+            valid_steps = [
+                step
+                for index, step in enumerate(steps)
+                if index not in rejected_indices
+            ]
+
+    else:
+        valid_steps = []
+
+    return result, valid_steps
+   
+
+def _record_validation_gates(
+    trace_path,
+    response_id,
+    validation_result
+):
+    """Record rejected operations and plan-level validation failures."""
+
+    rejected = validation_result.get("rejected", [])
+
+    for item in rejected:
+        if not isinstance(item, dict):
+            continue
+
+        _write_trace(
+            trace_path,
+            "gate",
+            response_id=response_id,
+            accepted=False,
+            step_index=item.get("index"),
+            rule=item.get("rule"),
+            error=item.get("error")
+        )
+
+    if not validation_result.get("ok", False) and not rejected:
+        _write_trace(
+            trace_path,
+            "gate",
+            response_id=response_id,
+            accepted=False,
+            rule=validation_result.get("rule"),
+            errors=validation_result.get("errors", [])
+        )
+
+
+def _check_plan_size(steps, trace_path=None, response_id=None):
+    """Enforce the maximum number of planning steps."""
+
+    if not isinstance(steps, list):
+        raise ValueError("Planner must return a steps list.")
+
+    if len(steps) > MAX_PLAN_STEPS:
+
+        if trace_path is not None:
+            _write_trace(
+                trace_path,
+                "gate",
+                response_id=response_id,
+                accepted=False,
+                rule="STEP-LIMIT",
+                error=(
+                    f"Plan has {len(steps)} steps; "
+                    f"maximum allowed is {MAX_PLAN_STEPS}."
+                )
+            )
+
+        raise ValueError(
+            f"Plan has {len(steps)} steps; "
+            f"maximum allowed is {MAX_PLAN_STEPS}."
+        )
 
 
 def run_harness(
@@ -211,28 +357,22 @@ def run_harness(
     """
     Run one CSV-cleaning pipeline.
 
-    Baseline behaviour:
-    - Exactly one planner call.
+    Baseline:
+    - One planner call.
     - No validation retries.
     - No post-check replanning.
-    - Validate before execution.
-    - Execute the complete CSV, not just the profile samples.
-    - Save output and trace information.
 
-    Improved mode:
-    - Allows up to 2 validation retries.
-    - Uses feedback to correct the plan.
-    - Executes only the valid steps returned by the validator.
-    - Run post-check.
-    - If it fails, send the failures to plan(profile, feedback).
-    - Record a replan event.
-    - Validate the revised plan.
-    - Execute only if valid.
-    - Run post-check again.
-    - Stop after this one replan.
+    Improved:
+    - Up to two validation retries.
+    - Validation errors are sent to the planner.
+    - Exactly one post-check-triggered replan.
+    - Every revised plan is validated before execution.
 
-    validator and post_checker can be injected by tests or supplied
-    by the respective team modules.
+    Both modes:
+    - Enforce the eight-step limit.
+    - Execute against the complete CSV.
+    - Record JSONL traces and response IDs.
+    - Record the output SHA-256 hash.
     """
 
     if (
@@ -241,7 +381,9 @@ def run_harness(
         or run_id in (".", "..")
         or os.path.basename(run_id) != run_id
     ):
-        raise ValueError("run_id must be a simple, non-empty directory name.")
+        raise ValueError(
+            "run_id must be a simple, non-empty directory name."
+        )
 
     output_dir = os.path.join(
         "eval",
@@ -256,7 +398,6 @@ def run_harness(
     trace_path = os.path.join("traces", f"{run_id}.jsonl")
     output_path = os.path.join(output_dir, "output.csv")
 
-    # Start a fresh trace for this run.
     if os.path.exists(trace_path):
         os.remove(trace_path)
 
@@ -266,7 +407,7 @@ def run_harness(
     try:
         with _wall_clock_timeout(timeout_seconds):
 
-            # 1. Build the compact model profile.
+            # 1. Build the model profile.
             logging.info("Building profile")
 
             profile = build_profile(csv_file_path)
@@ -278,147 +419,146 @@ def run_harness(
                 columns=profile.get("headers", [])
             )
 
-            # 2. Initialize variables for planning attempts.
-            steps = None
-            validation_result = None
-            feedback = None
-            retries = 0
+            # 2. Read the complete original CSV once.
+            headers, original_rows = _read_csv(csv_file_path)
 
-            # 3. Loop for planning and validation.
-            while retries < 3:
-                logging.info("Calling planner")
+            if validator is None:
+                validator = _load_validator()
+
+            # 3. Plan and validate, allowing two retries in improved mode.
+            feedback = None
+            valid_steps = None
+            accepted = False
+            total_attempts = 1 + (
+                MAX_VALIDATION_RETRIES if improved_mode else 0
+            )
+
+            for attempt in range(total_attempts):
+
+                logging.info(
+                    "Planning attempt %d of %d",
+                    attempt + 1,
+                    total_attempts
+                )
 
                 plan_result = plan(profile, feedback)
 
-                response_id = plan_result["response_id"]
-                steps = plan_result["steps"]
+                if not isinstance(plan_result, dict):
+                    raise ValueError("Planner must return a dictionary.")
+
+                response_id = plan_result.get("response_id")
+                steps = plan_result.get("steps")
+
+                if not isinstance(response_id, str) or not response_id:
+                    raise ValueError(
+                        "Planner did not return a valid response_id."
+                    )
+
+                _check_plan_size(steps,trace_path=trace_path, response_id=response_id)
 
                 _write_trace(
                     trace_path,
                     "planning",
                     response_id=response_id,
-                    step_count=len(steps)
+                    attempt=attempt + 1,
+                    step_count=len(steps),
+                    feedback=feedback
                 )
 
-                if len(steps) > MAX_PLAN_STEPS:
-                    message = (
-                        f"Plan has {len(steps)} steps; "
-                        f"maximum allowed is {MAX_PLAN_STEPS}."
-                    )
-
-                    _write_trace(
-                        trace_path,
-                        "gate",
-                        response_id=response_id,
-                        accepted=False,
-                        rule="STEP-LIMIT",
-                        errors=[message]
-                    )
-
-                    raise ValueError(message)
-
-                # 4. Read the complete CSV.
-                headers, rows = _read_csv(csv_file_path)
-
-                # 5. Validate the plan before executing anything.
-                if validator is None:
-                    validator = _load_validator()
-
-                logging.info("Validating plan")
-
-                validation_result = validator(
+                validation_result, valid_steps = _validate_steps(
+                    validator,
                     steps,
                     headers,
-                    rows
+                    copy.deepcopy(original_rows)
                 )
 
                 _write_trace(
                     trace_path,
                     "validation",
                     response_id=response_id,
+                    attempt=attempt + 1,
                     result=validation_result
                 )
 
-                # 6. Check if the plan is valid.
-                rejected_steps = validation_result.get("rejected", [])
-                valid_steps = validation_result.get("valid_steps")
+                _record_validation_gates(
+                    trace_path,
+                    response_id,
+                    validation_result
+                )
 
-                # Support validators that return only {"ok": ...}.
-                if valid_steps is None:
-                    valid_steps = (
-                        steps if validation_result.get("ok", False) else []
+                if validation_result.get("ok", False):
+                    accepted = True
+                    break
+
+                # In baseline mode, execute individually valid steps even if
+                # some other steps were rejected by the validator.
+                rejected = validation_result.get("rejected", [])
+
+                if (
+                    not improved_mode
+                    and isinstance(valid_steps, list)
+                    and rejected
+                    and all(
+                        isinstance(item, dict) and item.get("index") is not None
+                        for item in rejected
                     )
+                ):
+                    accepted = True
+                    logging.warning(
+                        "Some plan steps were rejected. Executing valid steps only."
+                    )
+                    break
 
-                # Record every rejected step in the gate trace.
-                for rejected in rejected_steps:
+                if attempt < total_attempts - 1:
+                    feedback = validation_result.get("errors", [])
+
+                    if not feedback:
+                        feedback = [
+                            "The previous plan was rejected. "
+                            "Please correct the complete plan."
+                        ]
+
                     _write_trace(
                         trace_path,
-                        "gate",
+                        "retry",
                         response_id=response_id,
-                        accepted=False,
-                        step_index=rejected.get("index"),
-                        rule=rejected.get("rule"),
-                        error=rejected.get("error")
+                        retry_number=attempt + 1,
+                        feedback=feedback
                     )
 
-                # A plan-level rejection, such as ROWS-1, blocks all steps.
-                if any(item.get("index") is None for item in rejected_steps):
-                    valid_steps = []
-
-                # 7. If the plan is valid, break out of the loop.
-                if validation_result.get("ok"):
                     logging.info(
-                        "Executing %d accepted steps",
-                        len(valid_steps)
+                        "Validation failed. Retrying with feedback."
                     )
-                    break
 
-                # 8. If the plan is invalid and we have retries left, prepare feedback.
-                if retries < 2 and improved_mode:
-                    feedback = validation_result.get("errors", [])
-                    retries += 1
-                    logging.info("Plan is invalid, retrying with feedback.")
-                else:
-                    logging.info("Plan is invalid after retries, stopping.")
-                    break
-
-            # 9. If no valid steps are available, handle the failure.
-            if not valid_steps:
+            # 4. Stop if no plan passed validation.
+            if not accepted:
                 _write_trace(
                     trace_path,
                     "error",
                     response_id=response_id,
                     error_type="ValidationFailure",
-                    message="Plan is invalid after retries.",
+                    message="No plan passed validation.",
                     elapsed_seconds=time.monotonic() - start_time
                 )
 
-                logging.error("Plan is invalid after retries.")
-                return
+                logging.error("No plan passed validation.")
+                return None
 
-            # 10. Execute only the valid steps.
-            for index, step in enumerate(valid_steps):
-                operation = step["op"]
+            # 5. Execute the accepted plan on a fresh copy of original rows.
+            rows = _execute_steps(
+                valid_steps,
+                copy.deepcopy(original_rows),
+                response_id,
+                trace_path
+            )
 
-                rows = _execute_step(step, rows)
-
-                _write_trace(
-                    trace_path,
-                    "execution",
-                    response_id=response_id,
-                    step_index=index,
-                    operation=operation,
-                    accepted=True,
-                    row_count=len(rows)
-                )
-
-            # 11. Run the post-check if M4's implementation is available
-            #     and a case definition has been supplied.
+            # 6. Run the post-check.
             if post_checker is None and case is not None:
                 post_checker = _load_post_checker()
 
+            post_result = None
+
             if post_checker is not None and case is not None:
-                logging.info("Running post-check")
 
                 post_result = post_checker(rows, case)
 
@@ -429,128 +569,145 @@ def run_harness(
                     result=post_result
                 )
 
-                # 12. If post-check fails and we are in improved mode, replan.
-                if not post_result.get("ok") and improved_mode:
-                    logging.info("Post-check failed, attempting to replan.")
+                # 7. Improved mode permits exactly one post-check replan.
+                if not post_result.get("ok", False) and improved_mode:
 
-                    feedback = post_result.get("errors", [])
-                    plan_result = plan(profile, feedback)
+                    logging.info(
+                        "Post-check failed. Attempting one replan."
+                    )
 
-                    response_id = plan_result["response_id"]
-                    steps = plan_result["steps"]
+                    failures = post_result.get("failures", [])
+
+                    # Also support implementations using "errors".
+                    if not failures:
+                        failures = post_result.get("errors", [])
+
+                    replan_feedback = [
+                        f"Post-execution check failed: {failure}"
+                        for failure in failures
+                    ]
+
+                    if not replan_feedback:
+                        replan_feedback = [
+                            "The previous plan failed post-execution "
+                            "checks. Correct the complete plan."
+                        ]
 
                     _write_trace(
                         trace_path,
                         "replanning",
-                        response_id=response_id,
-                        step_count=len(steps)
+                        previous_response_id=response_id,
+                        feedback=replan_feedback
                     )
 
-                    # 13. Validate the new plan.
-                    validation_result = validator(
-                        steps,
-                        headers,
-                        rows
+                    # Always start the revised plan from original input.
+                    replan_result = plan(profile, replan_feedback)
+
+                    if not isinstance(replan_result, dict):
+                        raise ValueError(
+                            "Planner must return a dictionary."
+                        )
+
+                    new_response_id = replan_result.get("response_id")
+                    new_steps = replan_result.get("steps")
+
+                    if (
+                        not isinstance(new_response_id, str)
+                        or not new_response_id
+                    ):
+                        raise ValueError(
+                            "Replanner did not return a valid response_id."
+                        )
+
+                    _check_plan_size(new_steps, trace_path=trace_path, response_id=new_response_id)
+
+                    _write_trace(
+                        trace_path,
+                        "replan",
+                        response_id=new_response_id,
+                        step_count=len(new_steps),
+                        feedback=replan_feedback
+                    )
+
+                    # 8. Validate the revised plan before execution.
+                    revalidation_result, revised_valid_steps = (
+                        _validate_steps(
+                            validator,
+                            new_steps,
+                            headers,
+                            copy.deepcopy(original_rows)
+                        )
                     )
 
                     _write_trace(
                         trace_path,
                         "revalidation",
-                        response_id=response_id,
-                        result=validation_result
+                        response_id=new_response_id,
+                        result=revalidation_result
                     )
 
-                    rejected_steps = validation_result.get("rejected", [])
-                    valid_steps = validation_result.get("valid_steps")
+                    _record_validation_gates(
+                        trace_path,
+                        new_response_id,
+                        revalidation_result
+                    )
 
-                    if valid_steps is None:
-                        valid_steps = (
-                            steps if validation_result.get("ok", False) else []
+                    if revalidation_result.get("ok", False):
+
+                        # Execute the revised complete plan on original data.
+                        rows = _execute_steps(
+                            revised_valid_steps,
+                            copy.deepcopy(original_rows),
+                            new_response_id,
+                            trace_path
                         )
 
-                    for rejected in rejected_steps:
-                        _write_trace(
-                            trace_path,
-                            "gate",
-                            response_id=response_id,
-                            accepted=False,
-                            step_index=rejected.get("index"),
-                            rule=rejected.get("rule"),
-                            error=rejected.get("error")
-                        )
+                        response_id = new_response_id
 
-                    if any(item.get("index") is None for item in rejected_steps):
-                        valid_steps = []
-
-                    # 14. If the new plan is valid, execute it.
-                    if validation_result.get("ok"):
-                        logging.info(
-                            "Executing %d accepted steps from replan",
-                            len(valid_steps)
-                        )
-
-                        for index, step in enumerate(valid_steps):
-                            operation = step["op"]
-
-                            rows = _execute_step(step, rows)
-
-                            _write_trace(
-                                trace_path,
-                                "execution",
-                                response_id=response_id,
-                                step_index=index,
-                                operation=operation,
-                                accepted=True,
-                                row_count=len(rows)
-                            )
-
-                        # 15. Run post-check again.
+                        # 9. Check the revised output once.
                         post_result = post_checker(rows, case)
 
                         _write_trace(
                             trace_path,
                             "post_check",
                             response_id=response_id,
-                            result=post_result
+                            result=post_result,
+                            after_replan=True
                         )
 
                     else:
+                        # Keep the first executed output if revalidation fails.
                         _write_trace(
                             trace_path,
-                            "error",
-                            response_id=response_id,
+                            "replan_rejected",
+                            response_id=new_response_id,
                             error_type="RevalidationFailure",
-                            message="Replanned plan is invalid.",
-                            elapsed_seconds=time.monotonic() - start_time
+                            message="Replanned plan failed validation."
                         )
 
-                        logging.error("Replanned plan is invalid.")
-                        return
+                        logging.error(
+                            "Replanned plan failed validation."
+                        )
 
-                elif not post_result.get("ok"):
-                    _write_trace(
-                        trace_path,
-                        "error",
-                        response_id=response_id,
-                        error_type="PostCheckFailure",
-                        message="Post-check failed and no replanning attempted.",
-                        elapsed_seconds=time.monotonic() - start_time
+                elif not post_result.get("ok", False):
+                    logging.warning(
+                        "Post-check failed in baseline mode; "
+                        "replanning is disabled."
                     )
-
-                    logging.error("Post-check failed and no replanning attempted.")
-                    return
 
             else:
                 _write_trace(
                     trace_path,
                     "post_check_skipped",
-                    reason="Post-checker or case definition not supplied."
+                    reason=(
+                        "Post-checker or case definition not supplied."
+                    )
                 )
 
-            # 16. Save the output.
+            # 10. Write the final output.
             _write_output(output_path, headers, rows)
 
-            # 17. Calculate and record the output hash.
+            # 11. Calculate and record the SHA-256 hash.
             output_hash = _sha256_file(output_path)
 
             elapsed_seconds = time.monotonic() - start_time
@@ -562,6 +719,11 @@ def run_harness(
                 output_path=output_path,
                 output_row_count=len(rows),
                 sha256=output_hash,
+                post_check_ok=(
+                    post_result.get("ok")
+                    if post_result is not None
+                    else None
+                ),
                 elapsed_seconds=elapsed_seconds
             )
 
@@ -571,6 +733,7 @@ def run_harness(
             return output_path
 
     except Exception as error:
+
         _write_trace(
             trace_path,
             "error",

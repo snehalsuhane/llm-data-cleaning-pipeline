@@ -157,9 +157,10 @@ class TestRunner(unittest.TestCase):
             if record["event"] == "completed"
         )
 
-        expected_hash = hashlib.sha256(
-            open(output_path, "rb").read()
-        ).hexdigest()
+        with open(output_path, "rb") as output_file:
+            expected_hash = hashlib.sha256(
+                output_file.read()
+            ).hexdigest()
 
         self.assertEqual(
             completed_record["sha256"],
