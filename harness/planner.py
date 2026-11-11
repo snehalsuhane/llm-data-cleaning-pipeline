@@ -86,6 +86,7 @@ IMPORTANT RULES:
 - When normalizing categorical values, preserve the existing canonical capitalization where identifiable. Use map_values to fix inconsistent variants without unnecessarily changing already-correct values.
 - Avoid lowercasing columns unless the plan can restore their intended canonical values.
 - Do not hardcode case-specific columns or values.
+- When both fill_missing and cast_number are needed for a numeric column, fill missing values before casting.
 
 PRIORITY GUIDELINES:
 - Prioritize dedupe when duplicate IDs are reported.
