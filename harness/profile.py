@@ -37,8 +37,8 @@ def build_profile(csv_file_path):
     - distinct_values: distinct values for short columns
     - missing_value_counts: count of missing values per column
     - empty_row_count: count of rows where all values are missing
-    - duplicate_id_stats: statistics about duplicate IDs (assuming 'id' column exists)
-    - problematic_rows: up to 5 rows with issues (missing values, duplicates)
+    - duplicate_id_stats: statistics about duplicate IDs (assuming 'id' or '*_id' columns exist)
+    - problematic_rows: up to 5 rows with issues (missing values, empty rows, duplicate IDs)
     """
     with open(
         csv_file_path,
@@ -63,9 +63,9 @@ def build_profile(csv_file_path):
         problematic_rows = []
         missing_value_counts = {header: 0 for header in headers}
         empty_row_count = 0
-        id_counts = defaultdict(int)
+        id_counts = defaultdict(lambda: defaultdict(int))
 
-        for row in reader:
+        for row_number, row in enumerate(reader, start=1):
             if None in row:
                 raise ValueError("CSV row contains more values than the header.")
 
@@ -87,8 +87,9 @@ def build_profile(csv_file_path):
                 else:
                     row_is_empty = False
 
-                if header == 'id':
-                    id_counts[value] += 1
+                if header.endswith('_id'):
+                    if value.strip() != "":
+                        id_counts[header][value] += 1
 
             if row_is_empty:
                 empty_row_count += 1
@@ -98,10 +99,10 @@ def build_profile(csv_file_path):
                     header: row.get(header) or ""
                     for header in headers
                 })
-            elif row_has_missing and len(problematic_rows) < MAX_PROBLEMATIC_ROWS:
+            elif (row_has_missing or row_is_empty or any(count > 1 for count in id_counts.values())) and len(problematic_rows) < MAX_PROBLEMATIC_ROWS:
                 problematic_rows.append({
-                    header: row.get(header) or ""
-                    for header in headers
+                    "row_number": row_number,
+                    **{header: row.get(header) or "" for header in headers}
                 })
 
         column_types = {
@@ -116,9 +117,8 @@ def build_profile(csv_file_path):
         }
 
         duplicate_id_stats = {
-            value: count
-            for value, count in id_counts.items()
-            if count > 1
+            header: {value: count for value, count in counts.items() if count > 1}
+            for header, counts in id_counts.items()
         }
 
         return {
