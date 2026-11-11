@@ -63,6 +63,15 @@ class TestOps(unittest.TestCase):
         ]
         self.assertEqual(normalise_dates('date', rows), expected)
 
+        # Custom output format
+        expected_custom_format = [
+            {'date': '2023/10/01'},
+            {'date': '2023/10/01'},
+            {'date': '2023/10/01'},
+            {'date': 'invalid-date'}
+        ]
+        self.assertEqual(normalise_dates('date', rows, '%Y/%m/%d'), expected_custom_format)
+
         # Edge cases
         rows_with_none = [{'date': None}, {'date': '01/10/2023'}]
         expected_with_none = [{'date': None}, {'date': '2023-10-01'}]
