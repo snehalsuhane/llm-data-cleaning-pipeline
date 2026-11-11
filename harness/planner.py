@@ -166,6 +166,9 @@ Return no more than 8 steps and use only the eight supported operations.
 
         if not isinstance(steps, list):
             raise ValueError("Generated plan must contain a steps list.")
+        
+        if len(steps) > 8:
+            raise ValueError("Generated plan cannot contain more than 8 steps.")
 
         for step in steps:
             if not isinstance(step, dict):
