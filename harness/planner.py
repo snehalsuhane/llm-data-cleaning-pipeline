@@ -68,8 +68,8 @@ AVAILABLE OPERATIONS AND ARGUMENTS:
 
 3. normalise_dates
    Converts dates into a standard format.
-   Arguments: {{"column": "date_column"}}
-   Default output format: %Y-%m-%d
+   Arguments: {{"column": "date_column", "output_format": "%Y-%m-%d"}}
+   The output_format is optional and defaults to %Y-%m-%d if omitted.
 
 4. map_values
    Replaces inconsistent values with standard values.
