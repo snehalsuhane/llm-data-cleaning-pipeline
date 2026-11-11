@@ -401,10 +401,6 @@ class TestRunner(unittest.TestCase):
                 {
                     "op": "trim",
                     "args": {"columns": ["name", "age"]}
-                },
-                {
-                    "op": "cast_number",
-                    "args": {"column": "age"}
                 }
             ],
             "response_id": "initial_response_id"
