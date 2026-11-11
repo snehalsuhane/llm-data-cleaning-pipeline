@@ -11,16 +11,12 @@ TRACE_DIR = "traces"
 def run_case(case_name, mode):
     case_path = os.path.join(CASES_DIR, f"{case_name}.json")
     input_csv = os.path.join(DATA_DIR, f"{case_name}.csv")
-    output_dir = os.path.join(OUTPUT_DIR, "out", case_name)
-    output_csv = os.path.join(output_dir, "output.csv")
     trace_path = os.path.join(TRACE_DIR, f"{case_name}_{mode}.jsonl")
-
-    os.makedirs(output_dir, exist_ok=True)
 
     with open(case_path, "r") as case_file:
         case = json.load(case_file)
 
-    run_harness(
+    output_path = run_harness(
         csv_file_path=input_csv,
         run_id=f"{case_name}_{mode}",
         case=case,
@@ -28,9 +24,12 @@ def run_case(case_name, mode):
         improved_mode=(mode == "improved"),
     )
 
+    if output_path is None:
+        return {"status": "failed"}
+
     score = score_case(
         case_path=case_path,
-        output_csv=output_csv,
+        output_csv=output_path,
         trace_path=trace_path,
     )
 
