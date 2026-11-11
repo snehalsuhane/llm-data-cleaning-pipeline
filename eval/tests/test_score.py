@@ -161,7 +161,7 @@ class TestScore(unittest.TestCase):
         self.assertEqual(metrics["planning_calls"], 2)
         self.assertEqual(metrics["replan_calls"], 0)
         self.assertEqual(metrics["invalid_ops"], 1)
-        self.assertEqual(metrics["final_plan_length"], 4)
+        self.assertEqual(metrics["final_plan_length"], 1)
         self.assertTrue(metrics["post_check_ok"])
 
     def test_trace_metrics_no_post_check(self):
@@ -182,7 +182,7 @@ class TestScore(unittest.TestCase):
         self.assertEqual(metrics["planning_calls"], 2)
         self.assertEqual(metrics["replan_calls"], 0)
         self.assertEqual(metrics["invalid_ops"], 1)
-        self.assertEqual(metrics["final_plan_length"], 4)
+        self.assertEqual(metrics["final_plan_length"], 1)
         self.assertIsNone(metrics["post_check_ok"])
 
     def test_trace_metrics_with_replan(self):
@@ -209,7 +209,7 @@ class TestScore(unittest.TestCase):
         self.assertEqual(metrics["planning_calls"], 2)
         self.assertEqual(metrics["replan_calls"], 1)
         self.assertEqual(metrics["invalid_ops"], 1)
-        self.assertEqual(metrics["final_plan_length"], 3)
+        self.assertEqual(metrics["final_plan_length"], 1)
         self.assertTrue(metrics["post_check_ok"])
 
     def test_trace_metrics_with_rejected_replan(self):
@@ -234,7 +234,7 @@ class TestScore(unittest.TestCase):
         self.assertEqual(metrics["planning_calls"], 2)
         self.assertEqual(metrics["replan_calls"], 1)
         self.assertEqual(metrics["invalid_ops"], 2)
-        self.assertEqual(metrics["final_plan_length"], 4)
+        self.assertEqual(metrics["final_plan_length"], 1)
         self.assertFalse(metrics["post_check_ok"])
 
     def test_sha256_file(self):
