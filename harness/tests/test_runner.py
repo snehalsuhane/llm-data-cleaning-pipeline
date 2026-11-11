@@ -662,7 +662,10 @@ class TestRunner(unittest.TestCase):
         self.assertTrue(post_check_records[1]["ok"])
 
         self.assertEqual(len(replanning_records), 1)
-        self.assertEqual(replanning_records[0]["previous_response_id"], "initial_response_id")
+        self.assertEqual(
+            replanning_records[0]["previous_response_id"],
+            "initial_response_id"
+        )
 
         self.assertEqual(len(revalidation_records), 1)
         self.assertTrue(revalidation_records[0]["result"]["ok"])
@@ -834,10 +837,16 @@ class TestRunner(unittest.TestCase):
         self.assertFalse(post_check_records[0]["ok"])
 
         self.assertEqual(len(replanning_records), 1)
-        self.assertEqual(replanning_records[0]["previous_response_id"], "initial_response_id")
+        self.assertEqual(
+            replanning_records[0]["previous_response_id"],
+            "initial_response_id"
+        )
 
         self.assertEqual(len(revalidation_records), 1)
         self.assertFalse(revalidation_records[0]["result"]["ok"])
 
         self.assertEqual(len(replan_rejected_records), 1)
-        self.assertEqual(replan_rejected_records[0]["response_id"], "revised_response_id")
+        self.assertEqual(
+            replan_rejected_records[0]["response_id"],
+            "revised_response_id"
+        )
