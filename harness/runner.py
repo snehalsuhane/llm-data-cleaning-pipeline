@@ -359,7 +359,7 @@ def run_harness(
                     valid_steps = []
 
                 # 7. If the plan is valid, break out of the loop.
-                if valid_steps:
+                if validation_result.get("ok"):
                     logging.info(
                         "Executing %d accepted steps",
                         len(valid_steps)
