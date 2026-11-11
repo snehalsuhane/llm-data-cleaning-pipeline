@@ -514,6 +514,330 @@ class TestRunner(unittest.TestCase):
 
         self.assertEqual(len(execution_records), 0)
 
+    def test_improved_mode_post_check_replanning(self):
 
-if __name__ == "__main__":
-    unittest.main()
+        def mock_validator(steps, headers, rows):
+            if steps[0]["op"] == "invalid_op":
+                return {
+                    "ok": False,
+                    "errors": ["Unknown operation 'invalid_op'."],
+                    "rule": "OP-1",
+                    "valid_steps": [],
+                    "rejected": [
+                        {
+                            "index": 0,
+                            "rule": "OP-1",
+                            "error": "Unknown operation 'invalid_op'."
+                        }
+                    ]
+                }
+            else:
+                return {
+                    "ok": True,
+                    "errors": [],
+                    "rule": None
+                }
+
+        initial_plan = {
+            "steps": [
+                {
+                    "op": "trim",
+                    "args": {"columns": ["name", "age"]}
+                },
+                {
+                    "op": "cast_number",
+                    "args": {"column": "age"}
+                }
+            ],
+            "response_id": "initial_response_id"
+        }
+
+        revised_plan = {
+            "steps": [
+                {
+                    "op": "trim",
+                    "args": {"columns": ["name", "age"]}
+                },
+                {
+                    "op": "lowercase",
+                    "args": {"columns": ["name"]}
+                },
+                {
+                    "op": "cast_number",
+                    "args": {"column": "age"}
+                }
+            ],
+            "response_id": "revised_response_id"
+        }
+
+        def mock_post_checker(rows, case):
+            if rows[0]["name"] == "Alice":
+                return {"ok": False, "failures": ["Name should be lowercase"]}
+            return {"ok": True}
+
+        with patch(
+            "harness.runner.plan",
+            side_effect=[initial_plan, revised_plan]
+        ) as planner_mock, patch(
+            "harness.runner._load_validator",
+            return_value=mock_validator
+        ), patch(
+            "harness.runner._load_post_checker",
+            return_value=mock_post_checker
+        ), patch(
+            "harness.runner.trim",
+            side_effect=lambda columns, rows: [
+                {col: row[col].strip() for col in columns}
+                for row in rows
+            ]
+        ), patch(
+            "harness.runner.lowercase",
+            side_effect=lambda columns, rows: [
+                {**row, col: row[col].lower()} for col in columns
+            ]
+        ), patch(
+            "harness.runner.cast_number",
+            side_effect=lambda column, rows: [
+                {**row, column: float(row[column].replace(",", ""))}
+                for row in rows
+            ]
+        ):
+            output_path = run_harness(
+                self.input_csv,
+                "post_check_replanning_test",
+                improved_mode=True,
+                case={}
+            )
+
+        # Improved mode must call the planner twice.
+        self.assertEqual(planner_mock.call_count, 2)
+
+        self.assertTrue(os.path.exists(output_path))
+
+        self.assertEqual(
+            self.read_output(output_path),
+            [
+                {"name": "alice", "age": "30.0"},
+                {"name": "bob", "age": "40.0"}
+            ]
+        )
+
+        trace = self.read_trace("post_check_replanning_test")
+
+        gate_records = [
+            record for record in trace
+            if record["event"] == "gate"
+        ]
+
+        execution_records = [
+            record for record in trace
+            if record["event"] == "execution"
+        ]
+
+        post_check_records = [
+            record for record in trace
+            if record["event"] == "post_check"
+        ]
+
+        replanning_records = [
+            record for record in trace
+            if record["event"] == "replanning"
+        ]
+
+        revalidation_records = [
+            record for record in trace
+            if record["event"] == "revalidation"
+        ]
+
+        self.assertEqual(len(gate_records), 0)
+
+        self.assertEqual(len(execution_records), 3)
+        self.assertEqual(
+            [record["operation"] for record in execution_records],
+            ["trim", "cast_number", "lowercase"]
+        )
+
+        self.assertEqual(len(post_check_records), 2)
+        self.assertFalse(post_check_records[0]["ok"])
+        self.assertTrue(post_check_records[1]["ok"])
+
+        self.assertEqual(len(replanning_records), 1)
+        self.assertEqual(replanning_records[0]["previous_response_id"], "initial_response_id")
+
+        self.assertEqual(len(revalidation_records), 1)
+        self.assertTrue(revalidation_records[0]["result"]["ok"])
+
+    def test_improved_mode_post_check_replanning_fails_validation(self):
+
+        def mock_validator(steps, headers, rows):
+            if steps[0]["op"] == "invalid_op":
+                return {
+                    "ok": False,
+                    "errors": ["Unknown operation 'invalid_op'."],
+                    "rule": "OP-1",
+                    "valid_steps": [],
+                    "rejected": [
+                        {
+                            "index": 0,
+                            "rule": "OP-1",
+                            "error": "Unknown operation 'invalid_op'."
+                        }
+                    ]
+                }
+            elif steps[0]["op"] == "lowercase":
+                return {
+                    "ok": False,
+                    "errors": ["Invalid operation 'lowercase'."],
+                    "rule": "OP-2",
+                    "valid_steps": [],
+                    "rejected": [
+                        {
+                            "index": 0,
+                            "rule": "OP-2",
+                            "error": "Invalid operation 'lowercase'."
+                        }
+                    ]
+                }
+            else:
+                return {
+                    "ok": True,
+                    "errors": [],
+                    "rule": None
+                }
+
+        initial_plan = {
+            "steps": [
+                {
+                    "op": "trim",
+                    "args": {"columns": ["name", "age"]}
+                },
+                {
+                    "op": "cast_number",
+                    "args": {"column": "age"}
+                }
+            ],
+            "response_id": "initial_response_id"
+        }
+
+        revised_plan = {
+            "steps": [
+                {
+                    "op": "trim",
+                    "args": {"columns": ["name", "age"]}
+                },
+                {
+                    "op": "lowercase",
+                    "args": {"columns": ["name"]}
+                },
+                {
+                    "op": "cast_number",
+                    "args": {"column": "age"}
+                }
+            ],
+            "response_id": "revised_response_id"
+        }
+
+        def mock_post_checker(rows, case):
+            if rows[0]["name"] == "Alice":
+                return {"ok": False, "failures": ["Name should be lowercase"]}
+            return {"ok": True}
+
+        with patch(
+            "harness.runner.plan",
+            side_effect=[initial_plan, revised_plan]
+        ) as planner_mock, patch(
+            "harness.runner._load_validator",
+            return_value=mock_validator
+        ), patch(
+            "harness.runner._load_post_checker",
+            return_value=mock_post_checker
+        ), patch(
+            "harness.runner.trim",
+            side_effect=lambda columns, rows: [
+                {col: row[col].strip() for col in columns}
+                for row in rows
+            ]
+        ), patch(
+            "harness.runner.lowercase",
+            side_effect=lambda columns, rows: [
+                {**row, col: row[col].lower()} for col in columns
+            ]
+        ), patch(
+            "harness.runner.cast_number",
+            side_effect=lambda column, rows: [
+                {**row, column: float(row[column].replace(",", ""))}
+                for row in rows
+            ]
+        ):
+            output_path = run_harness(
+                self.input_csv,
+                "post_check_replanning_fail_validation_test",
+                improved_mode=True,
+                case={}
+            )
+
+        # Improved mode must call the planner twice.
+        self.assertEqual(planner_mock.call_count, 2)
+
+        self.assertTrue(os.path.exists(output_path))
+
+        self.assertEqual(
+            self.read_output(output_path),
+            [
+                {"name": "Alice", "age": "30.0"},
+                {"name": "Bob", "age": "40.0"}
+            ]
+        )
+
+        trace = self.read_trace("post_check_replanning_fail_validation_test")
+
+        gate_records = [
+            record for record in trace
+            if record["event"] == "gate"
+        ]
+
+        execution_records = [
+            record for record in trace
+            if record["event"] == "execution"
+        ]
+
+        post_check_records = [
+            record for record in trace
+            if record["event"] == "post_check"
+        ]
+
+        replanning_records = [
+            record for record in trace
+            if record["event"] == "replanning"
+        ]
+
+        revalidation_records = [
+            record for record in trace
+            if record["event"] == "revalidation"
+        ]
+
+        replan_rejected_records = [
+            record for record in trace
+            if record["event"] == "replan_rejected"
+        ]
+
+        self.assertEqual(len(gate_records), 1)
+        self.assertEqual(gate_records[0]["rule"], "OP-2")
+
+        self.assertEqual(len(execution_records), 2)
+        self.assertEqual(
+            [record["operation"] for record in execution_records],
+            ["trim", "cast_number"]
+        )
+
+        self.assertEqual(len(post_check_records), 1)
+        self.assertFalse(post_check_records[0]["ok"])
+
+        self.assertEqual(len(replanning_records), 1)
+        self.assertEqual(replanning_records[0]["previous_response_id"], "initial_response_id")
+
+        self.assertEqual(len(revalidation_records), 1)
+        self.assertFalse(revalidation_records[0]["result"]["ok"])
+
+        self.assertEqual(len(replan_rejected_records), 1)
+        self.assertEqual(replan_rejected_records[0]["response_id"], "revised_response_id")
