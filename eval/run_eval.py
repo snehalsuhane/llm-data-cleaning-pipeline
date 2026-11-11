@@ -40,18 +40,21 @@ def main():
 
     scores = {}
 
+    repetitions = int(os.getenv("REPETITIONS", 1))
+
     for case_name in [f"f{i:02}" for i in range(1, 13)]:
         scores[case_name] = {
             "baseline": {},
             "improved": {},
         }
         for mode in ["baseline", "improved"]:
-            for repetition in range(1, 4):  # Default to 3 repetitions
+            for repetition in range(1, repetitions + 1):  # Use the configurable repetitions
                 run_id = f"{case_name}_{mode}_rep{repetition}"
                 scores[case_name][mode][run_id] = run_case(case_name, mode, repetition)
 
-    with open(os.path.join(OUTPUT_DIR, "scores", "results.json"), "w") as scores_file:
-        json.dump(scores, scores_file, indent=4)
+                # Save results.json after every completed evaluation
+                with open(os.path.join(OUTPUT_DIR, "scores", "results.json"), "w") as scores_file:
+                    json.dump(scores, scores_file, indent=4)
 
 if __name__ == "__main__":
     main()
