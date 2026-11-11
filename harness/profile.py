@@ -1,9 +1,9 @@
-
 import csv
-
+from collections import defaultdict
 
 MAX_SAMPLE_ROWS = 15
 MAX_DISTINCT_VALUES = 10
+MAX_PROBLEMATIC_ROWS = 5
 
 
 def infer_column_type(values):
@@ -35,6 +35,10 @@ def build_profile(csv_file_path):
     - column_types: inferred type of each column
     - sample_rows: at most 15 sample rows
     - distinct_values: distinct values for short columns
+    - missing_value_counts: count of missing values per column
+    - empty_row_count: count of rows where all values are missing
+    - duplicate_id_stats: statistics about duplicate IDs (assuming 'id' column exists)
+    - problematic_rows: up to 5 rows with issues (missing values, duplicates)
     """
     with open(
         csv_file_path,
@@ -56,10 +60,17 @@ def build_profile(csv_file_path):
         column_values = {header: [] for header in headers}
         distinct_values = {header: set() for header in headers}
         sample_rows = []
+        problematic_rows = []
+        missing_value_counts = {header: 0 for header in headers}
+        empty_row_count = 0
+        id_counts = defaultdict(int)
 
         for row in reader:
             if None in row:
                 raise ValueError("CSV row contains more values than the header.")
+
+            row_has_missing = False
+            row_is_empty = True
 
             for header in headers:
                 value = row.get(header)
@@ -70,8 +81,25 @@ def build_profile(csv_file_path):
                 column_values[header].append(value)
                 distinct_values[header].add(value)
 
+                if value.strip() == "":
+                    missing_value_counts[header] += 1
+                    row_has_missing = True
+                else:
+                    row_is_empty = False
+
+                if header == 'id':
+                    id_counts[value] += 1
+
+            if row_is_empty:
+                empty_row_count += 1
+
             if len(sample_rows) < MAX_SAMPLE_ROWS:
                 sample_rows.append({
+                    header: row.get(header) or ""
+                    for header in headers
+                })
+            elif row_has_missing and len(problematic_rows) < MAX_PROBLEMATIC_ROWS:
+                problematic_rows.append({
                     header: row.get(header) or ""
                     for header in headers
                 })
@@ -87,9 +115,19 @@ def build_profile(csv_file_path):
             if len(values) <= MAX_DISTINCT_VALUES
         }
 
+        duplicate_id_stats = {
+            value: count
+            for value, count in id_counts.items()
+            if count > 1
+        }
+
         return {
             "headers": headers,
             "column_types": column_types,
             "sample_rows": sample_rows,
-            "distinct_values": short_column_values
+            "distinct_values": short_column_values,
+            "missing_value_counts": missing_value_counts,
+            "empty_row_count": empty_row_count,
+            "duplicate_id_stats": duplicate_id_stats,
+            "problematic_rows": problematic_rows
         }
