@@ -426,6 +426,16 @@ class TestRunner(unittest.TestCase):
             "response_id": "revised_response_id"
         }
 
+        def mock_post_check(rows, case):
+            errors = []
+            seen_keys = set()
+            for row in rows:
+                key = tuple(row[key_col] for key_col in case["key_columns"])
+                if key in seen_keys:
+                    errors.append(f"Duplicate key found: {key}")
+                seen_keys.add(key)
+            return errors
+
         with patch(
             "harness.runner.plan",
             side_effect=[initial_plan, revised_plan]
@@ -461,6 +471,9 @@ class TestRunner(unittest.TestCase):
                     for previous in rows[:i]
                 }
             ]
+        ), patch(
+            "harness.runner.post_check",
+            side_effect=mock_post_check
         ):
             output_path = run_harness(
                 duplicate_input_csv,
@@ -732,6 +745,50 @@ class TestRunner(unittest.TestCase):
             "revised_response_id"
         )
 
+
+        # Assertions for the new test
+        self.assertEqual(len(planning_records), 2, "Planner should be called exactly twice.")
+
+        post_check_record = next(
+            record for record in trace
+            if record["event"] == "post_check"
+        )
+
+        self.assertIn("Duplicate key found", post_check_record["details"]["errors"][0], "Post-check should detect duplicate-key failure.")
+
+        replan_records = [
+            record for record in trace
+            if record["event"] == "replan"
+        ]
+
+        self.assertEqual(len(replan_records), 1, "Trace should contain exactly one replan event.")
+
+        second_planner_call_feedback = planner_mock.call_args_list[1][0][1]
+
+        self.assertIsNotNone(second_planner_call_feedback, "Second planner call should receive feedback.")
+        self.assertIn("Duplicate key found", second_planner_call_feedback[0], "Feedback should include duplicate-key failure.")
+
+        validation_after_replan_records = [
+            record for record in trace
+            if record["event"] == "validation" and record["details"]["after_replan"]
+        ]
+
+        self.assertEqual(len(validation_after_replan_records), 1, "Validation should occur after replanning.")
+
+        dedupe_execution_record = next(
+            record for record in trace
+            if record["event"] == "execution" and record["details"]["step"]["op"] == "dedupe"
+        )
+
+        self.assertIsNotNone(dedupe_execution_record, "Dedupe operation should execute.")
+
+        final_rows = self.read_output(output_path)
+
+        seen_keys = set()
+        for row in final_rows:
+            key = tuple(row[key_col] for key_col in ["name", "age"])
+            self.assertNotIn(key, seen_keys, "Final CSV should contain no duplicate keys.")
+            seen_keys.add(key)
 
 if __name__ == "__main__":
     unittest.main()
