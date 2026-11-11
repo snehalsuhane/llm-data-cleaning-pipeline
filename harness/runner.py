@@ -223,6 +223,13 @@ def run_harness(
     - Allows up to 2 validation retries.
     - Uses feedback to correct the plan.
     - Executes only the valid steps returned by the validator.
+    - Run post-check.
+    - If it fails, send the failures to plan(profile, feedback).
+    - Record a replan event.
+    - Validate the revised plan.
+    - Execute only if valid.
+    - Run post-check again.
+    - Stop after this one replan.
 
     validator and post_checker can be injected by tests or supplied
     by the respective team modules.
@@ -407,8 +414,6 @@ def run_harness(
 
             # 11. Run the post-check if M4's implementation is available
             #     and a case definition has been supplied.
-            #
-            #     CP2 baseline does not replan after a post-check failure.
             if post_checker is None and case is not None:
                 post_checker = _load_post_checker()
 
@@ -423,6 +428,118 @@ def run_harness(
                     response_id=response_id,
                     result=post_result
                 )
+
+                # 12. If post-check fails and we are in improved mode, replan.
+                if not post_result.get("ok") and improved_mode:
+                    logging.info("Post-check failed, attempting to replan.")
+
+                    feedback = post_result.get("errors", [])
+                    plan_result = plan(profile, feedback)
+
+                    response_id = plan_result["response_id"]
+                    steps = plan_result["steps"]
+
+                    _write_trace(
+                        trace_path,
+                        "replanning",
+                        response_id=response_id,
+                        step_count=len(steps)
+                    )
+
+                    # 13. Validate the new plan.
+                    validation_result = validator(
+                        steps,
+                        headers,
+                        rows
+                    )
+
+                    _write_trace(
+                        trace_path,
+                        "revalidation",
+                        response_id=response_id,
+                        result=validation_result
+                    )
+
+                    rejected_steps = validation_result.get("rejected", [])
+                    valid_steps = validation_result.get("valid_steps")
+
+                    if valid_steps is None:
+                        valid_steps = (
+                            steps if validation_result.get("ok", False) else []
+                        )
+
+                    for rejected in rejected_steps:
+                        _write_trace(
+                            trace_path,
+                            "gate",
+                            response_id=response_id,
+                            accepted=False,
+                            step_index=rejected.get("index"),
+                            rule=rejected.get("rule"),
+                            error=rejected.get("error")
+                        )
+
+                    if any(item.get("index") is None for item in rejected_steps):
+                        valid_steps = []
+
+                    # 14. If the new plan is valid, execute it.
+                    if validation_result.get("ok"):
+                        logging.info(
+                            "Executing %d accepted steps from replan",
+                            len(valid_steps)
+                        )
+
+                        for index, step in enumerate(valid_steps):
+                            operation = step["op"]
+
+                            rows = _execute_step(step, rows)
+
+                            _write_trace(
+                                trace_path,
+                                "execution",
+                                response_id=response_id,
+                                step_index=index,
+                                operation=operation,
+                                accepted=True,
+                                row_count=len(rows)
+                            )
+
+                        # 15. Run post-check again.
+                        post_result = post_checker(rows, case)
+
+                        _write_trace(
+                            trace_path,
+                            "post_check",
+                            response_id=response_id,
+                            result=post_result
+                        )
+
+                    else:
+                        _write_trace(
+                            trace_path,
+                            "error",
+                            response_id=response_id,
+                            error_type="RevalidationFailure",
+                            message="Replanned plan is invalid.",
+                            elapsed_seconds=time.monotonic() - start_time
+                        )
+
+                        logging.error("Replanned plan is invalid.")
+                        return
+
+                elif not post_result.get("ok"):
+                    _write_trace(
+                        trace_path,
+                        "error",
+                        response_id=response_id,
+                        error_type="PostCheckFailure",
+                        message="Post-check failed and no replanning attempted.",
+                        elapsed_seconds=time.monotonic() - start_time
+                    )
+
+                    logging.error("Post-check failed and no replanning attempted.")
+                    return
+
             else:
                 _write_trace(
                     trace_path,
@@ -430,10 +547,10 @@ def run_harness(
                     reason="Post-checker or case definition not supplied."
                 )
 
-            # 12. Save the output.
+            # 16. Save the output.
             _write_output(output_path, headers, rows)
 
-            # 13. Calculate and record the output hash.
+            # 17. Calculate and record the output hash.
             output_hash = _sha256_file(output_path)
 
             elapsed_seconds = time.monotonic() - start_time
