@@ -95,13 +95,20 @@ def trace_metrics(trace_path):
             elif event["event"] == "revalidation":
                 rejected = event.get("result", {}).get("rejected", [])
                 invalid_ops += sum(1 for entry in rejected if entry["index"] is not None)
-            elif event["event"] == "execution":
-                if final_response_id is None or event["response_id"] == final_response_id:
-                    final_plan_length += 1
-            elif event["event"] == "post_check":
-                post_check_ok = event.get("result", {}).get("ok")
             elif event["event"] == "completed":
                 final_response_id = event["response_id"]
+
+        trace_file.seek(0)  # Reset file pointer to the beginning of the file
+
+        for line in trace_file:
+            line = line.strip()
+            if not line:
+                continue
+            event = json.loads(line)
+            if event["event"] == "execution" and event["response_id"] == final_response_id:
+                final_plan_length += 1
+            elif event["event"] == "post_check" and event["response_id"] == final_response_id:
+                post_check_ok = event.get("result", {}).get("ok")
 
     return {
         "planning_calls": planning_calls,
