@@ -1,3 +1,4 @@
+
 import csv
 import hashlib
 import json
@@ -117,9 +118,7 @@ class TestRunner(unittest.TestCase):
                 "successful_test"
             )
 
-        # Baseline must call the planner exactly once.
         planner_mock.assert_called_once()
-
         self.assertTrue(os.path.exists(output_path))
 
         self.assertEqual(
@@ -217,8 +216,6 @@ class TestRunner(unittest.TestCase):
 
         planner_mock.assert_called_once()
         self.assertIsNone(output_path)
-
-        # No part of a rejected plan may execute.
         trim_mock.assert_not_called()
 
         trace = self.read_trace("rejected_plan_test")
@@ -310,7 +307,6 @@ class TestRunner(unittest.TestCase):
                 improved_mode=True
             )
 
-            # Initial call + maximum two retries.
             self.assertEqual(planner_mock.call_count, 3)
             self.assertIsNone(output_path)
 
@@ -371,7 +367,6 @@ class TestRunner(unittest.TestCase):
                 improved_mode=False
             )
 
-            # Baseline must call the planner exactly once.
             planner_mock.assert_called_once()
             self.assertIsNone(output_path)
 
@@ -490,9 +485,7 @@ class TestRunner(unittest.TestCase):
                 case={}
             )
 
-        # Initial plan + exactly one replan.
         self.assertEqual(planner_mock.call_count, 2)
-
         self.assertTrue(os.path.exists(output_path))
 
         self.assertEqual(
@@ -531,8 +524,8 @@ class TestRunner(unittest.TestCase):
         ]
 
         self.assertEqual(len(gate_records), 0)
-
         self.assertEqual(len(execution_records), 5)
+
         self.assertEqual(
             [record["operation"] for record in execution_records],
             [
@@ -563,7 +556,6 @@ class TestRunner(unittest.TestCase):
             self.assertEqual(headers, ["name", "age"])
             self.assertEqual(len(rows), 2)
 
-            # Reject the revised plan's lowercase operation at index 1.
             if len(steps) > 1 and steps[1]["op"] == "lowercase":
                 return {
                     "ok": False,
@@ -670,10 +662,7 @@ class TestRunner(unittest.TestCase):
                 case={}
             )
 
-        # The revised plan is rejected; no third planner call is allowed.
         self.assertEqual(planner_mock.call_count, 2)
-
-        # The original valid plan's output remains available.
         self.assertTrue(os.path.exists(output_path))
 
         self.assertEqual(
@@ -721,8 +710,8 @@ class TestRunner(unittest.TestCase):
         self.assertEqual(len(gate_records), 1)
         self.assertEqual(gate_records[0]["rule"], "OP-INDEX-1")
 
-        # Only the original plan was executed.
         self.assertEqual(len(execution_records), 2)
+
         self.assertEqual(
             [record["operation"] for record in execution_records],
             ["trim", "cast_number"]
