@@ -25,7 +25,7 @@ def lowercase(columns, rows):
         lowercased_rows.append(lowercased_row)
     return lowercased_rows
 
-def normalise_dates(column, rows):
+def normalise_dates(column, rows, output_format="%Y-%m-%d"):
     date_formats = ['%Y-%m-%d', '%d/%m/%Y', '%m-%d-%Y']
     normalised_rows = []
     for row in rows:
@@ -36,7 +36,7 @@ def normalise_dates(column, rows):
                 for date_format in date_formats:
                     try:
                         date_obj = datetime.strptime(original_value, date_format)
-                        normalised_row[col] = date_obj.strftime('%Y-%m-%d')
+                        normalised_row[col] = date_obj.strftime(output_format)
                         break
                     except ValueError:
                         continue
