@@ -1,4 +1,3 @@
-
 import os
 import json
 import requests
@@ -27,6 +26,11 @@ def plan(
     - Does not retry invalid plans.
     - Does not execute cleaning operations.
     - Returns the plan and gateway response ID.
+
+    Improved planning mode:
+    - Includes feedback messages in the planner prompt.
+    - Uses feedback to correct the previous plan.
+    - Returns a corrected complete plan.
     """
 
     base_url = os.getenv("OPENAI_BASE_URL")
@@ -100,6 +104,19 @@ REQUIRED OUTPUT FORMAT:
 
 CSV PROFILE:
 {json.dumps(profile, ensure_ascii=False)}
+"""
+
+    if feedback:
+        prompt += f"""
+
+FEEDBACK:
+{json.dumps(feedback, ensure_ascii=False)}
+
+Use the feedback messages to correct your previous plan.
+Produce a corrected complete plan, not just the operations related to the errors.
+Return a valid JSON containing `steps`, with each step having `op` and `args`.
+Ensure the response contains `response_id`.
+Return no more than 8 steps and use only the eight supported operations.
 """
 
     headers = {
