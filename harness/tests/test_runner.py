@@ -472,6 +472,12 @@ class TestRunner(unittest.TestCase):
                 return {"ok": False, "failures": ["Name should be lowercase"]}
             return {"ok": True}
 
+        def mock_lowercase(columns, rows):
+            for row in rows:
+                for column in columns:
+                    row[column] = str(row[column]).lower()
+            return rows
+
         with patch(
             "harness.runner.plan",
             side_effect=[initial_plan, revised_plan]
@@ -489,10 +495,7 @@ class TestRunner(unittest.TestCase):
             ]
         ), patch(
             "harness.runner.lowercase",
-            side_effect=lambda columns, rows: [
-                {**row, **{col: str(row[col]).lower() for col in columns}}
-                for row in rows
-            ]
+            side_effect=mock_lowercase
         ), patch(
             "harness.runner.cast_number",
             side_effect=lambda column, rows: [
