@@ -77,6 +77,7 @@ def trace_metrics(trace_path):
     invalid_ops = 0
     final_plan_length = 0
     post_check_ok = None
+    final_response_id = None
 
     with open(trace_path, "r", encoding="utf-8") as trace_file:
         for line in trace_file:
@@ -95,9 +96,12 @@ def trace_metrics(trace_path):
                 rejected = event.get("result", {}).get("rejected", [])
                 invalid_ops += sum(1 for entry in rejected if entry["index"] is not None)
             elif event["event"] == "execution":
-                final_plan_length += 1
+                if final_response_id is None or event["response_id"] == final_response_id:
+                    final_plan_length += 1
             elif event["event"] == "post_check":
                 post_check_ok = event.get("result", {}).get("ok")
+            elif event["event"] == "completed":
+                final_response_id = event["response_id"]
 
     return {
         "planning_calls": planning_calls,
