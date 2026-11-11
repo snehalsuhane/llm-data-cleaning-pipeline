@@ -552,10 +552,10 @@ class TestRunner(unittest.TestCase):
 
         self.assertEqual(len(gate_records), 0)
 
-        self.assertEqual(len(execution_records), 3)
+        self.assertEqual(len(execution_records), 5)
         self.assertEqual(
             [record["operation"] for record in execution_records],
-            ["trim", "cast_number", "lowercase"]
+            ["trim", "cast_number", "trim", "lowercase", "cast_number"]
         )
 
         self.assertEqual(len(post_check_records), 2)
