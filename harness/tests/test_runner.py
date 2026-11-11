@@ -63,10 +63,7 @@ class TestRunner(unittest.TestCase):
             return list(csv.DictReader(csvfile))
 
     def read_trace(self, run_id):
-        trace_path = os.path.join(
-            "traces",
-            f"{run_id}.jsonl"
-        )
+        trace_path = os.path.join("traces", f"{run_id}.jsonl")
 
         with open(trace_path, "r", encoding="utf-8") as trace_file:
             return [
@@ -74,6 +71,34 @@ class TestRunner(unittest.TestCase):
                 for line in trace_file
                 if line.strip()
             ]
+
+    def _write_duplicate_input(self):
+        path = "duplicate_input.csv"
+
+        with open(
+            path,
+            "w",
+            newline="",
+            encoding="utf-8"
+        ) as file:
+            writer = csv.DictWriter(
+                file,
+                fieldnames=["name", "age"]
+            )
+            writer.writeheader()
+            writer.writerow({"name": " Alice ", "age": "30"})
+            writer.writerow({"name": "Alice", "age": "30"})
+
+        return path
+
+    def _duplicate_case(self):
+        return {
+            "post_checks": {
+                "key_columns": ["name", "age"],
+                "date_columns": [],
+                "required_columns": []
+            }
+        }
 
     def test_successful_run(self):
 
@@ -133,11 +158,14 @@ class TestRunner(unittest.TestCase):
         trace = self.read_trace("successful_test")
         events = [record["event"] for record in trace]
 
-        self.assertIn("profile", events)
-        self.assertIn("planning", events)
-        self.assertIn("validation", events)
-        self.assertIn("execution", events)
-        self.assertIn("completed", events)
+        for event in (
+            "profile",
+            "planning",
+            "validation",
+            "execution",
+            "completed"
+        ):
+            self.assertIn(event, events)
 
         planning_record = next(
             record for record in trace
@@ -221,19 +249,21 @@ class TestRunner(unittest.TestCase):
 
         trace = self.read_trace("rejected_plan_test")
 
-        gate_records = [
-            record for record in trace
-            if record["event"] == "gate"
-        ]
-
         execution_records = [
             record for record in trace
             if record["event"] == "execution"
         ]
 
+        self.assertEqual(execution_records, [])
+
+        gate_records = [
+            record for record in trace
+            if record["event"] == "gate"
+        ]
+
         self.assertEqual(len(gate_records), 1)
+        self.assertFalse(gate_records[0]["accepted"])
         self.assertEqual(gate_records[0]["rule"], "OP-1")
-        self.assertEqual(len(execution_records), 0)
 
     def test_step_limit(self):
 
@@ -308,8 +338,8 @@ class TestRunner(unittest.TestCase):
                 improved_mode=True
             )
 
-            self.assertEqual(planner_mock.call_count, 3)
-            self.assertIsNone(output_path)
+        self.assertEqual(planner_mock.call_count, 3)
+        self.assertIsNone(output_path)
 
         trace = self.read_trace("max_retries_test")
 
@@ -368,8 +398,8 @@ class TestRunner(unittest.TestCase):
                 improved_mode=False
             )
 
-            planner_mock.assert_called_once()
-            self.assertIsNone(output_path)
+        planner_mock.assert_called_once()
+        self.assertIsNone(output_path)
 
         trace = self.read_trace("baseline_retry_test")
 
@@ -389,22 +419,7 @@ class TestRunner(unittest.TestCase):
         self.assertEqual(len(execution_records), 0)
 
     def test_improved_mode_post_check_replanning(self):
-
-        duplicate_input_csv = "duplicate_input.csv"
-
-        with open(
-            duplicate_input_csv,
-            "w",
-            newline="",
-            encoding="utf-8"
-        ) as csvfile:
-            writer = csv.DictWriter(
-                csvfile,
-                fieldnames=["name", "age"]
-            )
-            writer.writeheader()
-            writer.writerow({"name": "Alice", "age": "30"})
-            writer.writerow({"name": "Alice", "age": "30"})
+        duplicate_input = self._write_duplicate_input()
 
         initial_plan = {
             "steps": [
@@ -419,6 +434,10 @@ class TestRunner(unittest.TestCase):
         revised_plan = {
             "steps": [
                 {
+                    "op": "trim",
+                    "args": {"columns": ["name", "age"]}
+                },
+                {
                     "op": "dedupe",
                     "args": {"keys": ["name", "age"]}
                 }
@@ -426,26 +445,19 @@ class TestRunner(unittest.TestCase):
             "response_id": "revised_response_id"
         }
 
-        def mock_post_check(rows, case):
-            errors = []
-            seen_keys = set()
-            for row in rows:
-                key = tuple(row[key_col] for key_col in case["key_columns"])
-                if key in seen_keys:
-                    errors.append(f"Duplicate key found: {key}")
-                seen_keys.add(key)
-            return errors
+        def validator(steps, headers, rows):
+            return {
+                "ok": True,
+                "errors": [],
+                "rule": None
+            }
 
         with patch(
             "harness.runner.plan",
             side_effect=[initial_plan, revised_plan]
         ) as planner_mock, patch(
             "harness.runner._load_validator",
-            return_value=lambda steps, headers, rows: {
-                "ok": True,
-                "errors": [],
-                "rule": None
-            }
+            return_value=validator
         ), patch(
             "harness.runner._load_post_checker",
             return_value=post_check
@@ -471,116 +483,149 @@ class TestRunner(unittest.TestCase):
                     for previous in rows[:i]
                 }
             ]
-        ), patch(
-            "harness.runner.post_check",
-            side_effect=mock_post_check
         ):
-            output_path = run_harness(
-                duplicate_input_csv,
-                "improved_mode_test",
+            output = run_harness(
+                duplicate_input,
+                "post_check_replanning_test",
                 improved_mode=True,
-                case={
-                    "post_checks": {
-                        "key_columns": ["name", "age"],
-                        "date_columns": [],
-                        "required_columns": []
-                    }
-                }
+                case=self._duplicate_case()
             )
 
         self.assertEqual(planner_mock.call_count, 2)
-        self.assertTrue(os.path.exists(output_path))
-
-        rows = self.read_output(output_path)
+        self.assertTrue(os.path.exists(output))
 
         self.assertEqual(
-            rows,
-            [
-                {"name": "Alice", "age": "30"}
-            ]
+            self.read_output(output),
+            [{"name": "Alice", "age": "30"}]
         )
 
-        trace = self.read_trace("improved_mode_test")
+        trace = self.read_trace("post_check_replanning_test")
         events = [record["event"] for record in trace]
 
-        self.assertIn("profile", events)
-        self.assertIn("planning", events)
-        self.assertIn("validation", events)
-        self.assertIn("execution", events)
-        self.assertIn("post_check", events)
-        self.assertIn("replanning", events)
-        self.assertIn("revalidation", events)
-        self.assertIn("completed", events)
+        for event in (
+            "profile",
+            "planning",
+            "validation",
+            "execution",
+            "post_check",
+            "replanning",
+            "revalidation",
+            "completed"
+        ):
+            self.assertIn(event, events)
 
-        planning_records = [
-            record for record in trace
-            if record["event"] == "planning"
-        ]
-
-        self.assertEqual(
-            planning_records[0]["response_id"],
-            "initial_response_id"
-        )
-
-        execution_records = [
-            record for record in trace
-            if record["event"] == "execution"
-        ]
-
-        self.assertEqual(
-            [record["operation"] for record in execution_records],
-            ["trim", "dedupe"]
-        )
-
-        post_check_records = [
+        checks = [
             record for record in trace
             if record["event"] == "post_check"
         ]
 
-        self.assertEqual(len(post_check_records), 2)
-        self.assertFalse(post_check_records[0]["result"]["ok"])
-        self.assertTrue(post_check_records[1]["result"]["ok"])
+        self.assertEqual(len(checks), 2)
+        self.assertFalse(checks[0]["result"]["ok"])
+        self.assertTrue(checks[1]["result"]["ok"])
 
-        replanning_records = [
+        replan = next(
             record for record in trace
             if record["event"] == "replanning"
-        ]
+        )
 
-        self.assertEqual(len(replanning_records), 1)
         self.assertEqual(
-            replanning_records[0]["previous_response_id"],
+            replan["previous_response_id"],
             "initial_response_id"
         )
 
-        revalidation_records = [
+        self.assertTrue(
+            any(
+                "Duplicate key" in item
+                for item in replan["feedback"]
+            )
+        )
+
+        revalidation = next(
             record for record in trace
             if record["event"] == "revalidation"
+        )
+
+        self.assertTrue(revalidation["result"]["ok"])
+
+        executions = [
+            record["operation"]
+            for record in trace
+            if record["event"] == "execution"
         ]
 
-        self.assertEqual(len(revalidation_records), 1)
-        self.assertTrue(revalidation_records[0]["result"]["ok"])
+        self.assertEqual(
+            executions,
+            ["trim", "trim", "dedupe"]
+        )
+
+        completed = next(
+            record for record in trace
+            if record["event"] == "completed"
+        )
+
+        with open(output, "rb") as file:
+            expected_hash = hashlib.sha256(
+                file.read()
+            ).hexdigest()
+
+        self.assertEqual(completed["sha256"], expected_hash)
+        self.assertEqual(
+            completed["response_id"],
+            "revised_response_id"
+        )
 
     def test_improved_mode_post_check_replanning_fails_validation(self):
+        duplicate_input = self._write_duplicate_input()
 
-        def mock_validator(steps, headers, rows):
-            self.assertEqual(headers, ["name", "age"])
-            self.assertEqual(len(rows), 2)
+        initial_plan = {
+            "steps": [
+                {
+                    "op": "trim",
+                    "args": {"columns": ["name", "age"]}
+                }
+            ],
+            "response_id": "initial_response_id"
+        }
 
-            if len(steps) > 1 and steps[1]["op"] == "lowercase":
+        invalid_revised_plan = {
+            "steps": [
+                {
+                    "op": "trim",
+                    "args": {"columns": ["name", "age"]}
+                },
+                {
+                    "op": "lowercase",
+                    "args": {"columns": ["name"]}
+                }
+            ],
+            "response_id": "revised_response_id"
+        }
+
+        def validator(steps, headers, rows):
+            lowercase_index = next(
+                (
+                    index
+                    for index, step in enumerate(steps)
+                    if step.get("op") == "lowercase"
+                ),
+                None
+            )
+
+            if lowercase_index is not None:
                 return {
                     "ok": False,
                     "errors": [
-                        "Lowercase operation not allowed at index 1."
+                        "The lowercase operation is rejected for this test."
                     ],
-                    "rule": "OP-INDEX-1",
+                    "rule": "ARG-1",
                     "valid_steps": [],
                     "rejected": [
                         {
-                            "index": 1,
-                            "rule": "OP-INDEX-1",
+                            "index": lowercase_index,
+                            "rule": "ARG-1",
                             "error": (
-                                "Lowercase operation not allowed "
-                                "at index 1."
+                                "The lowercase operation is rejected "
+                                "for this test."
                             )
                         }
                     ]
@@ -592,55 +637,15 @@ class TestRunner(unittest.TestCase):
                 "rule": None
             }
 
-        initial_plan = {
-            "steps": [
-                {
-                    "op": "trim",
-                    "args": {"columns": ["name", "age"]}
-                },
-                {
-                    "op": "cast_number",
-                    "args": {"column": "age"}
-                }
-            ],
-            "response_id": "initial_response_id"
-        }
-
-        revised_plan = {
-            "steps": [
-                {
-                    "op": "trim",
-                    "args": {"columns": ["name", "age"]}
-                },
-                {
-                    "op": "lowercase",
-                    "args": {"columns": ["name"]}
-                },
-                {
-                    "op": "cast_number",
-                    "args": {"column": "age"}
-                }
-            ],
-            "response_id": "revised_response_id"
-        }
-
-        def mock_post_checker(rows, case):
-            if rows[0]["name"] == "Alice":
-                return {
-                    "ok": False,
-                    "failures": ["Name should be lowercase"]
-                }
-            return {"ok": True}
-
         with patch(
             "harness.runner.plan",
-            side_effect=[initial_plan, revised_plan]
+            side_effect=[initial_plan, invalid_revised_plan]
         ) as planner_mock, patch(
             "harness.runner._load_validator",
-            return_value=mock_validator
+            return_value=validator
         ), patch(
             "harness.runner._load_post_checker",
-            return_value=mock_post_checker
+            return_value=post_check
         ), patch(
             "harness.runner.trim",
             side_effect=lambda columns, rows: [
@@ -653,33 +658,22 @@ class TestRunner(unittest.TestCase):
                 }
                 for row in rows
             ]
-        ), patch(
-            "harness.runner.cast_number",
-            side_effect=lambda column, rows: [
-                {
-                    **row,
-                    column: float(
-                        str(row[column]).replace(",", "")
-                    )
-                }
-                for row in rows
-            ]
         ):
-            output_path = run_harness(
-                self.input_csv,
+            output = run_harness(
+                duplicate_input,
                 "post_check_replanning_fail_validation_test",
                 improved_mode=True,
-                case={}
+                case=self._duplicate_case()
             )
 
         self.assertEqual(planner_mock.call_count, 2)
-        self.assertTrue(os.path.exists(output_path))
+        self.assertTrue(os.path.exists(output))
 
         self.assertEqual(
-            self.read_output(output_path),
+            self.read_output(output),
             [
-                {"name": "Alice", "age": "30.0"},
-                {"name": "Bob", "age": "40.0"}
+                {"name": "Alice", "age": "30"},
+                {"name": "Alice", "age": "30"}
             ]
         )
 
@@ -687,108 +681,62 @@ class TestRunner(unittest.TestCase):
             "post_check_replanning_fail_validation_test"
         )
 
-        gate_records = [
-            record for record in trace
-            if record["event"] == "gate"
-        ]
+        events = [record["event"] for record in trace]
 
-        execution_records = [
-            record for record in trace
-            if record["event"] == "execution"
-        ]
+        for event in (
+            "post_check",
+            "replanning",
+            "revalidation",
+            "replan_rejected",
+            "completed"
+        ):
+            self.assertIn(event, events)
 
-        post_check_records = [
+        checks = [
             record for record in trace
             if record["event"] == "post_check"
         ]
 
-        replanning_records = [
-            record for record in trace
-            if record["event"] == "replanning"
-        ]
+        self.assertEqual(len(checks), 1)
+        self.assertFalse(checks[0]["result"]["ok"])
 
-        revalidation_records = [
+        revalidation = next(
             record for record in trace
             if record["event"] == "revalidation"
-        ]
+        )
 
-        replan_rejected_records = [
+        self.assertFalse(revalidation["result"]["ok"])
+
+        rejected = next(
             record for record in trace
             if record["event"] == "replan_rejected"
-        ]
-
-        self.assertEqual(len(gate_records), 1)
-        self.assertEqual(gate_records[0]["rule"], "OP-INDEX-1")
-
-        self.assertEqual(len(execution_records), 2)
-
-        self.assertEqual(
-            [record["operation"] for record in execution_records],
-            ["trim", "cast_number"]
         )
 
-        self.assertEqual(len(post_check_records), 1)
-        self.assertFalse(post_check_records[0]["result"]["ok"])
-
-        self.assertEqual(len(replanning_records), 1)
         self.assertEqual(
-            replanning_records[0]["previous_response_id"],
-            "initial_response_id"
-        )
-
-        self.assertEqual(len(revalidation_records), 1)
-        self.assertFalse(revalidation_records[0]["result"]["ok"])
-
-        self.assertEqual(len(replan_rejected_records), 1)
-        self.assertEqual(
-            replan_rejected_records[0]["response_id"],
+            rejected["response_id"],
             "revised_response_id"
         )
 
-
-        # Assertions for the new test
-        self.assertEqual(len(planning_records), 2, "Planner should be called exactly twice.")
-
-        post_check_record = next(
-            record for record in trace
-            if record["event"] == "post_check"
-        )
-
-        self.assertIn("Duplicate key found", post_check_record["details"]["errors"][0], "Post-check should detect duplicate-key failure.")
-
-        replan_records = [
-            record for record in trace
-            if record["event"] == "replan"
+        executions = [
+            record["operation"]
+            for record in trace
+            if record["event"] == "execution"
         ]
 
-        self.assertEqual(len(replan_records), 1, "Trace should contain exactly one replan event.")
+        self.assertEqual(executions, ["trim"])
 
-        second_planner_call_feedback = planner_mock.call_args_list[1][0][1]
-
-        self.assertIsNotNone(second_planner_call_feedback, "Second planner call should receive feedback.")
-        self.assertIn("Duplicate key found", second_planner_call_feedback[0], "Feedback should include duplicate-key failure.")
-
-        validation_after_replan_records = [
+        completed = next(
             record for record in trace
-            if record["event"] == "validation" and record["details"]["after_replan"]
-        ]
-
-        self.assertEqual(len(validation_after_replan_records), 1, "Validation should occur after replanning.")
-
-        dedupe_execution_record = next(
-            record for record in trace
-            if record["event"] == "execution" and record["details"]["step"]["op"] == "dedupe"
+            if record["event"] == "completed"
         )
 
-        self.assertIsNotNone(dedupe_execution_record, "Dedupe operation should execute.")
+        with open(output, "rb") as file:
+            expected_hash = hashlib.sha256(
+                file.read()
+            ).hexdigest()
 
-        final_rows = self.read_output(output_path)
+        self.assertEqual(completed["sha256"], expected_hash)
 
-        seen_keys = set()
-        for row in final_rows:
-            key = tuple(row[key_col] for key_col in ["name", "age"])
-            self.assertNotIn(key, seen_keys, "Final CSV should contain no duplicate keys.")
-            seen_keys.add(key)
 
 if __name__ == "__main__":
     unittest.main()
