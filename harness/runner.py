@@ -205,10 +205,11 @@ def run_harness(
     validator=None,
     post_checker=None,
     case=None,
-    timeout_seconds=DEFAULT_TIMEOUT_SECONDS
+    timeout_seconds=DEFAULT_TIMEOUT_SECONDS,
+    improved_mode=False
 ):
     """
-    Run one baseline CSV-cleaning pipeline.
+    Run one CSV-cleaning pipeline.
 
     Baseline behaviour:
     - Exactly one planner call.
@@ -217,6 +218,11 @@ def run_harness(
     - Validate before execution.
     - Execute the complete CSV, not just the profile samples.
     - Save output and trace information.
+
+    Improved mode:
+    - Allows up to 2 validation retries.
+    - Uses feedback to correct the plan.
+    - Executes only the valid steps returned by the validator.
 
     validator and post_checker can be injected by tests or supplied
     by the respective team modules.
@@ -265,91 +271,125 @@ def run_harness(
                 columns=profile.get("headers", [])
             )
 
-            # 2. Make exactly one planner call for the baseline.
-            logging.info("Calling planner")
+            # 2. Initialize variables for planning attempts.
+            steps = None
+            validation_result = None
+            feedback = None
+            retries = 0
 
-            plan_result = plan(profile, None)
+            # 3. Loop for planning and validation.
+            while retries < 3:
+                logging.info("Calling planner")
 
-            response_id = plan_result["response_id"]
-            steps = plan_result["steps"]
+                plan_result = plan(profile, feedback)
 
-            _write_trace(
-                trace_path,
-                "planning",
-                response_id=response_id,
-                step_count=len(steps)
-            )
+                response_id = plan_result["response_id"]
+                steps = plan_result["steps"]
 
-            if len(steps) > MAX_PLAN_STEPS:
-                message = (
-                    f"Plan has {len(steps)} steps; "
-                    f"maximum allowed is {MAX_PLAN_STEPS}."
+                _write_trace(
+                    trace_path,
+                    "planning",
+                    response_id=response_id,
+                    step_count=len(steps)
+                )
+
+                if len(steps) > MAX_PLAN_STEPS:
+                    message = (
+                        f"Plan has {len(steps)} steps; "
+                        f"maximum allowed is {MAX_PLAN_STEPS}."
+                    )
+
+                    _write_trace(
+                        trace_path,
+                        "gate",
+                        response_id=response_id,
+                        accepted=False,
+                        rule="STEP-LIMIT",
+                        errors=[message]
+                    )
+
+                    raise ValueError(message)
+
+                # 4. Read the complete CSV.
+                headers, rows = _read_csv(csv_file_path)
+
+                # 5. Validate the plan before executing anything.
+                if validator is None:
+                    validator = _load_validator()
+
+                logging.info("Validating plan")
+
+                validation_result = validator(
+                    steps,
+                    headers,
+                    rows
                 )
 
                 _write_trace(
                     trace_path,
-                    "gate",
+                    "validation",
                     response_id=response_id,
-                    accepted=False,
-                    rule="STEP-LIMIT",
-                    errors=[message]
+                    result=validation_result
                 )
 
-                raise ValueError(message)
+                # 6. Check if the plan is valid.
+                rejected_steps = validation_result.get("rejected", [])
+                valid_steps = validation_result.get("valid_steps")
 
-            # 3. Read the complete CSV.
-            headers, rows = _read_csv(csv_file_path)
+                # Support validators that return only {"ok": ...}.
+                if valid_steps is None:
+                    valid_steps = (
+                        steps if validation_result.get("ok", False) else []
+                    )
 
-            # 4. Validate the plan before executing anything.
-            if validator is None:
-                validator = _load_validator()
+                # Record every rejected step in the gate trace.
+                for rejected in rejected_steps:
+                    _write_trace(
+                        trace_path,
+                        "gate",
+                        response_id=response_id,
+                        accepted=False,
+                        step_index=rejected.get("index"),
+                        rule=rejected.get("rule"),
+                        error=rejected.get("error")
+                    )
 
-            logging.info("Validating plan")
+                # A plan-level rejection, such as ROWS-1, blocks all steps.
+                if any(item.get("index") is None for item in rejected_steps):
+                    valid_steps = []
 
-            validation_result = validator(
-                steps,
-                headers,
-                rows
-            )
+                # 7. If the plan is valid, break out of the loop.
+                if valid_steps:
+                    logging.info(
+                        "Executing %d accepted steps",
+                        len(valid_steps)
+                    )
+                    break
 
-            _write_trace(
-                trace_path,
-                "validation",
-                response_id=response_id,
-                result=validation_result
-            )
+                # 8. If the plan is invalid and we have retries left, prepare feedback.
+                if retries < 2:
+                    feedback = [item.get("error") for item in rejected_steps]
+                    retries += 1
+                    logging.info("Plan is invalid, retrying with feedback.")
+                else:
+                    logging.info("Plan is invalid after retries, stopping.")
+                    break
 
-                        # 5. Execute only the steps accepted by the guard.
-            rejected_steps = validation_result.get("rejected", [])
-            valid_steps = validation_result.get("valid_steps")
-
-            # Support validators that return only {"ok": ...}.
-            if valid_steps is None:
-                valid_steps = (
-                    steps if validation_result.get("ok", False) else []
-                )
-
-            # Record every rejected step in the gate trace.
-            for rejected in rejected_steps:
+            # 9. If no valid steps are available, handle the failure.
+            if not valid_steps:
                 _write_trace(
                     trace_path,
-                    "gate",
+                    "error",
                     response_id=response_id,
-                    accepted=False,
-                    step_index=rejected.get("index"),
-                    rule=rejected.get("rule"),
-                    error=rejected.get("error")
+                    error_type="ValidationFailure",
+                    message="Plan is invalid after retries.",
+                    elapsed_seconds=time.monotonic() - start_time
                 )
 
-            # A plan-level rejection, such as ROWS-1, blocks all steps.
-            if any(item.get("index") is None for item in rejected_steps):
-                valid_steps = []
+                logging.error("Plan is invalid after retries.")
+                return
 
-            logging.info(
-                "Executing %d accepted steps",
-                len(valid_steps)
-            )
-
+            # 10. Execute only the valid steps.
             for index, step in enumerate(valid_steps):
                 operation = step["op"]
 
@@ -364,14 +404,11 @@ def run_harness(
                     accepted=True,
                     row_count=len(rows)
                 )
-              
 
-            
-
-            # 6. Run the post-check if M4's implementation is available
-            #    and a case definition has been supplied.
+            # 11. Run the post-check if M4's implementation is available
+            #     and a case definition has been supplied.
             #
-            #    CP2 baseline does not replan after a post-check failure.
+            #     CP2 baseline does not replan after a post-check failure.
             if post_checker is None and case is not None:
                 post_checker = _load_post_checker()
 
@@ -393,10 +430,10 @@ def run_harness(
                     reason="Post-checker or case definition not supplied."
                 )
 
-            # 7. Save the output.
+            # 12. Save the output.
             _write_output(output_path, headers, rows)
 
-            # 8. Calculate and record the output hash.
+            # 13. Calculate and record the output hash.
             output_hash = _sha256_file(output_path)
 
             elapsed_seconds = time.monotonic() - start_time
