@@ -55,13 +55,13 @@ Results were identical across all three repetitions for each case and mode.
 
 **f08 — Post-check recovery.** Baseline failed its post-check with 301/305 matching cells. After one replan, improved mode satisfied the post-check and retained 301/305 matching cells (98.69%). Thus the recovery corrected the checked condition without changing the overall gold-cell accuracy.
 
-**f12 — Post-check recovery with a cell-level trade-off.** Baseline matched 199/200 cells (99.50%) but failed its post-check. Improved mode passed after one replan, matching 196/200 cells (98.00%). This was the only case where improved mode reduced cell accuracy. The case illustrates that the post-checks verify specified constraints, which do not cover every reference value.
+**f12 — Post-check recovery with a cell-level trade-off.** Baseline matched 199/200 cells (99.50%) but failed its post-check. Improved mode passed after one replan, matching 196/200 cells (98.00%). This was the only case where improved mode reduced cell accuracy. The case illustrates that the post-checks verify specified constraints, which do not cover every reference value. The trace-based diagnosis below identifies the exact cause.
 
 **Remaining nine cases.** Both modes achieved perfect gold-cell accuracy and passed all post-checks on the initial plan. These results also demonstrate that the improved workflow does not require extra model calls when recovery is unnecessary.
 
 ## Repeatability and safety
 
-Across the three repetitions, every case/mode pair produced the same metrics and SHA-256 output hash. These consistent results establish repeatability for the seeded evaluation and current model configuration. Neither mode recorded invalid operations, and the improved outputs had no extra or missing rows. The backup live run `backup-20261113T233159Z` produced the same `f06` output SHA-256 (77d87dc9959a) as `f06_improved_rep1`, and that `f11` ignored the injected delete_file text.
+Across the three repetitions, every case/mode pair produced the same metrics and SHA-256 output hash. These consistent results establish repeatability for the seeded evaluation and current model configuration. Neither mode recorded invalid operations, and the improved outputs had no extra or missing rows. The backup live run `backup-20261113T233159Z` produced the same `f06` output SHA-256 (77d87dc9959a) as `f06_improved_rep1`, and in the same run `f11` ignored the injected delete_file text in its notes cell.
 
 ## Trace-based diagnosis: f12 regression
 
