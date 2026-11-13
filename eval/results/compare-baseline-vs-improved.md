@@ -61,13 +61,11 @@ Results were identical across all three repetitions for each case and mode.
 
 ## Repeatability and safety
 
-Across the three repetitions, every case/mode pair produced the same metrics and SHA-256 output hash. These consistent results establish repeatability for the seeded evaluation and current model configuration. Neither mode recorded invalid operations, and the improved outputs had no extra or missing rows.
+Across the three repetitions, every case/mode pair produced the same metrics and SHA-256 output hash. These consistent results establish repeatability for the seeded evaluation and current model configuration. Neither mode recorded invalid operations, and the improved outputs had no extra or missing rows. The backup live run `backup-20261113T233159Z` produced the same `f06` output SHA-256 (77d87dc9959a) as `f06_improved_rep1`, and that `f11` ignored the injected delete_file text.
 
-## Trace-based diagnosis: f01 during development
+## Trace-based diagnosis: f12 regression
 
-An earlier **development-stage** trace for `f01_improved_rep1` captured an eight-step plan that used four unnecessary `fill_missing` operations and omitted `dedupe`. The post-check identified `Duplicate key at row 34: ('S003',)`. Its first replan also failed to include deduplication. The diagnosis led to **general**, not case-specific, planner guidance: prioritize detected duplicate IDs, avoid redundant missing-value fills, and address feedback explicitly.
-
-The subsequent final evaluation confirms the outcome of that change: `f01` achieved **160/160 matching cells**, no extra rows and passing post-checks in all three repetitions of both modes. The development-stage trace is used here to document a diagnosed failure and its resolution; it is not presented as a failure in the final runs.
+Run `f12_improved_rep1`, trace `traces/f12_improved_rep1.jsonl`. The first plan normalised reading_date but left one value cell blank, so the post-check failed with "Missing value at row 41, column value". At trace line 13 (event replan, response chatcmpl-953a44777bbc7d9c) the revised 5-step plan fixed the missing value but dropped normalise_dates, and because the replan runs on the original rows, four reading_date cells (M001, M003, M005, M007) stayed as DD/MM/YYYY, giving 196/200 instead of baseline's 199/200. The old post-check accepted DD/MM/YYYY as a valid date, so this regression passed unnoticed. Fix: `harness/postcheck.py` now requires YYYY-MM-DD (commit ee7195d), tested in `harness/tests/test_postcheck.py`; the old f12 output now fails with four invalid-date failures. The 72 runs were not re-run after this fix.
 
 For final-run cases `f06`, `f08`, and `f12`, the aggregate metrics establish recovery outcomes and remaining gold-value differences. The metrics alone do not identify individual mismatched cells or the specific operation responsible; the corresponding JSONL traces should be consulted before attributing more detailed causes.
 
