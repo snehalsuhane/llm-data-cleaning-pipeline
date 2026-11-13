@@ -78,6 +78,7 @@ Unit tests cover all eight operations and their edge cases. Additional tests ver
 Step limit, timeout, retries, pacing.
 
 ## Safety control
+- **Where**: `safety/plan_guard.py`, `validate_plan(steps, headers, rows)`, called by `harness/runner.py` after every planner call (first plan, validation retries and the post-check replan) and before any operation is executed.
 - **OP-1**: Any operation outside the 8-op library is blocked.
 - **ARG-1**: Malformed steps, missing, unexpected, or wrongly typed arguments, columns not in the header, or a non-string `output_format` are blocked.
 - **ROWS-1**: A dry run of the valid steps on a copy of the rows that would remove more than 30% of rows blocks the whole plan.
