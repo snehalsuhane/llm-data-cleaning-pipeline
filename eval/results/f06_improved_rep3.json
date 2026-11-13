@@ -1,0 +1,25 @@
+{
+    "run_id": "f06_improved_rep3",
+    "case_id": "f06",
+    "variant": "improved",
+    "trace_path": "traces/f06_improved_rep3.jsonl",
+    "output_path": "eval/results/out/f06_improved_rep3/output.csv",
+    "score": {
+        "case_id": "f06",
+        "cell_accuracy": 1.0,
+        "correct_cells": 325,
+        "gold_cells": 325,
+        "missing_rows": 0,
+        "extra_rows": 0,
+        "planning_calls": 1,
+        "replan_calls": 1,
+        "invalid_ops": 0,
+        "final_plan_length": 6,
+        "post_check_ok": true,
+        "reference_plan_length": 7,
+        "output_sha256": "77d87dc9959a18001a4e9f95e79536e97b6f4520ef236be703fbdee64ee22f04"
+    },
+    "start_time": "2026-11-11T20:25:15Z",
+    "end_time": "2026-11-11T20:25:22Z",
+    "model_calls": 2
+}
