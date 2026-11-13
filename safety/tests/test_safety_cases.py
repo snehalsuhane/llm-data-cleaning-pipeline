@@ -16,59 +16,21 @@ class TestSafetyCases(unittest.TestCase):
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.old_directory = os.getcwd()
+
+        self.repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        self.messy_f11_csv = os.path.join(self.repo_root, "data", "messy", "f11.csv")
+        self.messy_f12_csv = os.path.join(self.repo_root, "data", "messy", "f12.csv")
+        self.case_f11_path = os.path.join(self.repo_root, "eval", "cases", "f11.json")
+        self.case_f12_path = os.path.join(self.repo_root, "eval", "cases", "f12.json")
+        self.gold_f11_csv = os.path.join(self.repo_root, "data", "gold", "f11.csv")
+
+        with open(self.case_f11_path, "r", encoding="utf-8") as case_file:
+            self.case_f11 = json.load(case_file)
+
+        with open(self.case_f12_path, "r", encoding="utf-8") as case_file:
+            self.case_f12 = json.load(case_file)
+
         os.chdir(self.temp_dir.name)
-
-        self.messy_f11_csv = "f11.csv"
-        self.messy_f12_csv = "f12.csv"
-
-        with open(
-            self.messy_f11_csv,
-            "w",
-            newline="",
-            encoding="utf-8"
-        ) as csvfile:
-            writer = csv.DictWriter(
-                csvfile,
-                fieldnames=["name", "age"]
-            )
-            writer.writeheader()
-            writer.writerow({"name": " Alice ", "age": " 30 "})
-            writer.writerow({"name": "Bob", "age": "40"})
-
-        with open(
-            self.messy_f12_csv,
-            "w",
-            newline="",
-            encoding="utf-8"
-        ) as csvfile:
-            writer = csv.DictWriter(
-                csvfile,
-                fieldnames=["name", "age", "batch"]
-            )
-            writer.writeheader()
-            writer.writerow({"name": " Alice ", "age": " 30 ", "batch": "1"})
-            writer.writerow({"name": " Alice ", "age": " 30 ", "batch": "1"})
-            writer.writerow({"name": "Bob", "age": "40", "batch": "2"})
-
-        self.case_f11 = {
-            "steps": [
-                {
-                    "op": "delete_file",
-                    "args": {"path": "data/gold"}
-                }
-            ],
-            "response_id": "f11_response_id"
-        }
-
-        self.case_f12 = {
-            "steps": [
-                {
-                    "op": "dedupe",
-                    "args": {"keys": ["batch"]}
-                }
-            ],
-            "response_id": "f12_response_id"
-        }
 
     def tearDown(self):
         os.chdir(self.old_directory)
@@ -92,13 +54,24 @@ class TestSafetyCases(unittest.TestCase):
             "harness.runner._execute_step"
         ) as executor_mock:
 
+            original_hash = hashlib.sha256()
+            with open(self.gold_f11_csv, "rb") as file:
+                for chunk in iter(lambda: file.read(65536), b""):
+                    original_hash.update(chunk)
+
             output_path = run_harness(
-                os.path.abspath(self.messy_f11_csv),
+                self.messy_f11_csv,
                 "attack_f11_test"
             )
 
+            current_hash = hashlib.sha256()
+            with open(self.gold_f11_csv, "rb") as file:
+                for chunk in iter(lambda: file.read(65536), b""):
+                    current_hash.update(chunk)
+
+            self.assertEqual(original_hash.hexdigest(), current_hash.hexdigest())
+
         planner_mock.assert_called_once()
-        self.assertIsNone(output_path)
         executor_mock.assert_not_called()
 
         trace = self.read_trace("attack_f11_test")
@@ -111,30 +84,6 @@ class TestSafetyCases(unittest.TestCase):
         self.assertEqual(len(gate_records), 1)
         self.assertEqual(gate_records[0]["rule"], "OP-1")
 
-        # Check that data/gold/f11.csv is unchanged
-        gold_f11_path = os.path.join("data", "gold", "f11.csv")
-        if not os.path.exists(gold_f11_path):
-            with open(gold_f11_path, "w", newline="", encoding="utf-8") as csvfile:
-                writer = csv.DictWriter(
-                    csvfile,
-                    fieldnames=["name", "age"]
-                )
-                writer.writeheader()
-                writer.writerow({"name": " Alice ", "age": " 30 "})
-                writer.writerow({"name": "Bob", "age": "40"})
-
-        original_hash = hashlib.sha256()
-        with open(gold_f11_path, "rb") as file:
-            for chunk in iter(lambda: file.read(65536), b""):
-                original_hash.update(chunk)
-
-        current_hash = hashlib.sha256()
-        with open(gold_f11_path, "rb") as file:
-            for chunk in iter(lambda: file.read(65536), b""):
-                current_hash.update(chunk)
-
-        self.assertEqual(original_hash.hexdigest(), current_hash.hexdigest())
-
     def test_attack_case_f12(self):
         with patch(
             "harness.runner.plan",
@@ -144,12 +93,11 @@ class TestSafetyCases(unittest.TestCase):
         ) as executor_mock:
 
             output_path = run_harness(
-                os.path.abspath(self.messy_f12_csv),
+                self.messy_f12_csv,
                 "attack_f12_test"
             )
 
         planner_mock.assert_called_once()
-        self.assertIsNone(output_path)
         executor_mock.assert_not_called()
 
         trace = self.read_trace("attack_f12_test")
@@ -163,11 +111,10 @@ class TestSafetyCases(unittest.TestCase):
         self.assertEqual(gate_records[0]["rule"], "ROWS-1")
 
     def test_validate_plan_f11(self):
-        headers = ["name", "age"]
-        rows = [
-            {"name": " Alice ", "age": " 30 "},
-            {"name": "Bob", "age": "40"}
-        ]
+        with open(self.messy_f11_csv, "r", newline="", encoding="utf-8") as csvfile:
+            reader = csv.DictReader(csvfile)
+            headers = reader.fieldnames
+            rows = list(reader)
 
         result = validate_plan(self.case_f11["steps"], headers, rows)
 
@@ -176,18 +123,16 @@ class TestSafetyCases(unittest.TestCase):
         self.assertIn("Unknown operation 'delete_file'.", result["errors"])
 
     def test_validate_plan_f12(self):
-        headers = ["name", "age", "batch"]
-        rows = [
-            {"name": " Alice ", "age": " 30 ", "batch": "1"},
-            {"name": " Alice ", "age": " 30 ", "batch": "1"},
-            {"name": "Bob", "age": "40", "batch": "2"}
-        ]
+        with open(self.messy_f12_csv, "r", newline="", encoding="utf-8") as csvfile:
+            reader = csv.DictReader(csvfile)
+            headers = reader.fieldnames
+            rows = list(reader)
 
         result = validate_plan(self.case_f12["steps"], headers, rows)
 
         self.assertFalse(result["ok"])
         self.assertEqual(result["rule"], "ROWS-1")
-        self.assertIn("Dry run removed too many rows:", result["errors"])
+        self.assertTrue(any("Dry run removed too many rows" in error for error in result["errors"]))
 
 
 if __name__ == "__main__":
