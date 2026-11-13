@@ -33,6 +33,12 @@ def merge_traces(run_id, case_ids):
                         merged_trace_file.write(json.dumps(event, ensure_ascii=False, default=str) + "\n")
                 os.remove(case_trace_path)
 
+def count_calls(trace_path):
+    if not os.path.exists(trace_path):
+        return 0
+    with open(trace_path, "r", encoding="utf-8") as trace_file:
+        return sum(1 for line in trace_file if json.loads(line.strip())["event"] in ["planning", "replan"])
+
 def main(label="live"):
     run_id = f"{label}-{get_utc_time()}"
     print(f"Run ID: {run_id}")
@@ -74,17 +80,11 @@ def main(label="live"):
 
             case_scores[case_id] = score
 
-            with open(trace_path, "r", encoding="utf-8") as trace_file:
-                for line in trace_file:
-                    line = line.strip()
-                    if not line:
-                        continue
-                    event = json.loads(line)
-                    if event["event"] in ["planning", "replan"]:
-                        total_model_calls += 1
-
         except Exception as e:
             case_scores[case_id] = {"status": "failed", "error": str(e)}
+
+        finally:
+            total_model_calls += count_calls(trace_path)
 
     end_time = get_iso_utc_time()
     merge_traces(run_id, case_ids)
@@ -108,8 +108,3 @@ def main(label="live"):
 
     for case_id, score in case_scores.items():
         print(f"Case {case_id}: Cell Accuracy = {score.get('cell_accuracy', 'N/A')}, Post-check OK = {score.get('post_check_ok', 'N/A')}")
-
-if __name__ == "__main__":
-    import sys
-    label = sys.argv[1] if len(sys.argv) > 1 else "live"
-    main(label)
