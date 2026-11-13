@@ -1,6 +1,6 @@
 import os
 import json
-from datetime import datetime
+from datetime import datetime, timezone
 
 def read_json(file_path):
     with open(file_path, 'r') as file:
@@ -17,11 +17,11 @@ def extract_start_end_times(trace_events):
     start_time = min(event['timestamp'] for event in trace_events)
     end_time = max(event['timestamp'] for event in trace_events)
 
-    return datetime.fromtimestamp(start_time, tz=datetime.timezone.utc).isoformat(), \
-           datetime.fromtimestamp(end_time, tz=datetime.timezone.utc).isoformat()
+    return datetime.fromtimestamp(start_time, tz=timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), \
+           datetime.fromtimestamp(end_time, tz=timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 def extract_model_calls(trace_events):
-    return [event for event in trace_events if event['type'] in ['planning', 'replan']]
+    return sum(1 for event in trace_events if event['event'] in ['planning', 'replan'])
 
 def main():
     scores_file_path = os.path.join('eval', 'results', 'scores', 'results.json')
@@ -42,7 +42,8 @@ def main():
                 trace_events = []
                 with open(trace_path, 'r') as trace_file:
                     for line in trace_file:
-                        trace_events.append(json.loads(line))
+                        if line.strip():  # Skip blank lines
+                            trace_events.append(json.loads(line))
 
                 start_time, end_time = extract_start_end_times(trace_events)
                 model_calls = extract_model_calls(trace_events)
