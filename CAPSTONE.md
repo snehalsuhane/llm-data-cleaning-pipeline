@@ -155,6 +155,13 @@ Detailed results are available in `eval/results/compare-baseline-vs-improved.md`
 
 ## Limitations
 
+- The 72 evaluation runs were made before the YYYY-MM-DD post-check fix and were not re-run, so the f12 improved figures reflect the old post-check.
+- The model never proposed a blocked plan in any real run, so evidence that OP-1 and ROWS-1 work comes from stub-planner tests only.
+- All three repetitions gave identical hashes at temperature 0, so repetitions show determinism, not variance.
+- There are only 12 synthetic cases of 30 to 80 rows each.
+- Post-checks cover only duplicate keys, date format and blank required cells, so wrong value mappings can still pass, as in f08, which passed its post-check with 4 of 305 cells still wrong.
+- The planner sees only a 15-row profile, so faults outside the sample can be missed.
+
 ## Contributions
 Per member: what they built, with commit hashes.
 
