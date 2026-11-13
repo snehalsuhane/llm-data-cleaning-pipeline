@@ -3,5 +3,5 @@
 # live/cases.json in under 2.5 minutes, at most 20 model calls, prints the
 # run ID and writes traces/<run_id>.jsonl. Replace the line below.
 set -euo pipefail
-echo "live/run_live.sh is not written yet" >&2
-exit 1
+cd "$(dirname "$0")/.."
+python3 -m live.run_live "$@"

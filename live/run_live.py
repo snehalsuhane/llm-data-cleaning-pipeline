@@ -108,3 +108,8 @@ def main(label="live"):
 
     for case_id, score in case_scores.items():
         print(f"Case {case_id}: Cell Accuracy = {score.get('cell_accuracy', 'N/A')}, Post-check OK = {score.get('post_check_ok', 'N/A')}")
+
+if __name__ == "__main__":
+    import sys
+    label = sys.argv[1] if len(sys.argv) > 1 else "live"
+    main(label)
