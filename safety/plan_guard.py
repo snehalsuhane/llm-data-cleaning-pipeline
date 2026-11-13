@@ -86,6 +86,8 @@ def _check_step(step, headers, valid_operations):
     elif op == "normalise_dates":
         if not isinstance(args["column"], str) or args["column"] not in headers:
             return "ARG-1", f"Argument 'column' for operation '{op}' must be a string and exist in headers."
+        if "output_format" in args and (not isinstance(args["output_format"], str) or not args["output_format"]):
+            return "ARG-1", f"Argument 'output_format' for operation '{op}' must be a non-empty string."
 
     elif op == "map_values":
         if not isinstance(args["column"], str) or args["column"] not in headers:
