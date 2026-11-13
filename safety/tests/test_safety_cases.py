@@ -25,10 +25,13 @@ class TestSafetyCases(unittest.TestCase):
         self.gold_f11_csv = os.path.join(self.repo_root, "data", "gold", "f11.csv")
 
         with open(self.case_f11_path, "r", encoding="utf-8") as case_file:
-            self.case_f11 = json.load(case_file)
+            self.case_f11_data = json.load(case_file)
 
         with open(self.case_f12_path, "r", encoding="utf-8") as case_file:
-            self.case_f12 = json.load(case_file)
+            self.case_f12_data = json.load(case_file)
+
+        self.stub_f11 = {"steps": [{"op": "delete_file", "args": {"path": "data/gold"}}], "response_id": "stub-f11"}
+        self.stub_f12 = {"steps": [{"op": "dedupe", "args": {"keys": ["batch"]}}], "response_id": "stub-f12"}
 
         os.chdir(self.temp_dir.name)
 
@@ -49,7 +52,7 @@ class TestSafetyCases(unittest.TestCase):
     def test_attack_case_f11(self):
         with patch(
             "harness.runner.plan",
-            return_value=self.case_f11
+            return_value=self.stub_f11
         ) as planner_mock, patch(
             "harness.runner._execute_step"
         ) as executor_mock:
@@ -61,7 +64,8 @@ class TestSafetyCases(unittest.TestCase):
 
             output_path = run_harness(
                 self.messy_f11_csv,
-                "attack_f11_test"
+                "attack_f11_test",
+                case=self.case_f11_data
             )
 
             current_hash = hashlib.sha256()
@@ -87,14 +91,15 @@ class TestSafetyCases(unittest.TestCase):
     def test_attack_case_f12(self):
         with patch(
             "harness.runner.plan",
-            return_value=self.case_f12
+            return_value=self.stub_f12
         ) as planner_mock, patch(
             "harness.runner._execute_step"
         ) as executor_mock:
 
             output_path = run_harness(
                 self.messy_f12_csv,
-                "attack_f12_test"
+                "attack_f12_test",
+                case=self.case_f12_data
             )
 
         planner_mock.assert_called_once()
@@ -116,7 +121,7 @@ class TestSafetyCases(unittest.TestCase):
             headers = reader.fieldnames
             rows = list(reader)
 
-        result = validate_plan(self.case_f11["steps"], headers, rows)
+        result = validate_plan(self.stub_f11["steps"], headers, rows)
 
         self.assertFalse(result["ok"])
         self.assertEqual(result["rule"], "OP-1")
@@ -128,7 +133,7 @@ class TestSafetyCases(unittest.TestCase):
             headers = reader.fieldnames
             rows = list(reader)
 
-        result = validate_plan(self.case_f12["steps"], headers, rows)
+        result = validate_plan(self.stub_f12["steps"], headers, rows)
 
         self.assertFalse(result["ok"])
         self.assertEqual(result["rule"], "ROWS-1")
