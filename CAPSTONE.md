@@ -148,10 +148,10 @@ Overall, feedback-driven replanning improved post-check reliability but did not 
 Detailed results are available in `eval/results/compare-baseline-vs-improved.md`.
 
 ## One failure diagnosed from a trace
-Run ID: f12_improved_rep1 (trace traces/f12_improved_rep1.jsonl).  
-Step: trace line 13, the post-check replan (response chatcmpl-953a44777bbc7d9c).  
-Cause: the first plan normalised reading_date but left one value blank, so the post-check failed; the revised 5-step plan fixed the blank but dropped normalise_dates, and since the replan runs on the original rows, four reading_date cells stayed DD/MM/YYYY (196/200 vs baseline 199/200). The old post-check accepted DD/MM/YYYY, so the regression passed unnoticed.  
-Fix: harness/postcheck.py now only accepts YYYY-MM-DD (commit ee7195d), covered by harness/tests/test_postcheck.py, where the old f12 output now fails with four invalid-date failures; the 72 runs were not re-run after the fix.
+- **Run ID**: f12_improved_rep1 (trace traces/f12_improved_rep1.jsonl).  
+- **Step**: trace line 13, the post-check replan (response chatcmpl-953a44777bbc7d9c).  
+- **Cause**: the first plan normalised reading_date but left one value blank, so the post-check failed; the revised 5-step plan fixed the blank but dropped normalise_dates, and since the replan runs on the original rows, four reading_date cells stayed DD/MM/YYYY (196/200 vs baseline 199/200). The old post-check accepted DD/MM/YYYY, so the regression passed unnoticed.  
+- **Fix**: harness/postcheck.py now only accepts YYYY-MM-DD (commit ee7195d), covered by harness/tests/test_postcheck.py, where the old f12 output now fails with four invalid-date failures; the 72 runs were not re-run after the fix.
 
 ## Limitations
 
