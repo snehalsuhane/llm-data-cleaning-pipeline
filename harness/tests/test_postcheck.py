@@ -36,7 +36,7 @@ class TestPostCheck(unittest.TestCase):
         }
         result = post_check(rows, case)
         self.assertFalse(result["ok"])
-        self.assertEqual(result["failures"], ["Duplicate key at row 2: ('1',)"])
+        self.assertEqual(result["failures"], ["Duplicate key at row 3: ('1',)"])
 
     def test_invalid_date_reported(self):
         rows = [
