@@ -28,20 +28,14 @@ def post_check(rows: list[dict], case: dict) -> dict:
 
     # Validate dates
     date_columns = checks.get("date_columns", [])
-    date_formats = ("%Y-%m-%d", "%d/%m/%Y", "%m-%d-%Y")
+    date_format = "%Y-%m-%d"
     for i, row in enumerate(rows, start=2):
         for col in date_columns:
             date_str = str(row.get(col, "")).strip()
             if date_str:
-                valid_date = False
-                for fmt in date_formats:
-                    try:
-                        datetime.strptime(date_str, fmt)
-                        valid_date = True
-                        break
-                    except ValueError:
-                        continue
-                if not valid_date:
+                try:
+                    datetime.strptime(date_str, date_format)
+                except ValueError:
                     failures.append(f"Invalid date at row {i}, column {col}: {date_str}")
 
     # Check for non-empty required columns
