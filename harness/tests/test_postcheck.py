@@ -2,6 +2,7 @@ import unittest
 from harness.postcheck import post_check
 import csv
 import os
+import json
 
 class TestPostCheck(unittest.TestCase):
 
