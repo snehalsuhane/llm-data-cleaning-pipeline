@@ -1,0 +1,25 @@
+{
+    "run_id": "f08_baseline_rep3",
+    "case_id": "f08",
+    "variant": "baseline",
+    "trace_path": "traces/f08_baseline_rep3.jsonl",
+    "output_path": "eval/results/out/f08_baseline_rep3/output.csv",
+    "score": {
+        "case_id": "f08",
+        "cell_accuracy": 0.9868852459016394,
+        "correct_cells": 301,
+        "gold_cells": 305,
+        "missing_rows": 0,
+        "extra_rows": 0,
+        "planning_calls": 1,
+        "replan_calls": 0,
+        "invalid_ops": 0,
+        "final_plan_length": 8,
+        "post_check_ok": false,
+        "reference_plan_length": 8,
+        "output_sha256": "d4180b2a02658cb1d0aa1b2e09ed763f0662f735d5deb681e4eab9e021745daa"
+    },
+    "start_time": "2026-11-11T20:25:55Z",
+    "end_time": "2026-11-11T20:25:59Z",
+    "model_calls": 1
+}

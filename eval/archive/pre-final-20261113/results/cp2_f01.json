@@ -1,0 +1,13 @@
+{
+  "case_id": "f01",
+  "cell_accuracy": 0.8,
+  "correct_cells": 128,
+  "gold_cells": 160,
+  "missing_rows": 0,
+  "extra_rows": 1,
+  "calls": 1,
+  "invalid_ops": 0,
+  "plan_length": 8,
+  "reference_plan_length": 6,
+  "output_sha256": "4a9e117eee7bc21c68f1de4e4bba6102874640b7857d799fc7081ad4d362e5b0"
+}

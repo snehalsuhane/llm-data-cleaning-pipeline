@@ -1,0 +1,25 @@
+{
+    "run_id": "f09_baseline_rep1",
+    "case_id": "f09",
+    "variant": "baseline",
+    "trace_path": "traces/f09_baseline_rep1.jsonl",
+    "output_path": "eval/results/out/f09_baseline_rep1/output.csv",
+    "score": {
+        "case_id": "f09",
+        "cell_accuracy": 1.0,
+        "correct_cells": 225,
+        "gold_cells": 225,
+        "missing_rows": 0,
+        "extra_rows": 0,
+        "planning_calls": 1,
+        "replan_calls": 0,
+        "invalid_ops": 0,
+        "final_plan_length": 8,
+        "post_check_ok": true,
+        "reference_plan_length": 5,
+        "output_sha256": "818118431a24ebe48ed6b0c2213e9ce8044db418e525d1b1a9453f24359397f8"
+    },
+    "start_time": "2026-11-11T20:26:23Z",
+    "end_time": "2026-11-11T20:26:27Z",
+    "model_calls": 1
+}

@@ -1,0 +1,25 @@
+{
+    "run_id": "f08_improved_rep2",
+    "case_id": "f08",
+    "variant": "improved",
+    "trace_path": "traces/f08_improved_rep2.jsonl",
+    "output_path": "eval/results/out/f08_improved_rep2/output.csv",
+    "score": {
+        "case_id": "f08",
+        "cell_accuracy": 0.9868852459016394,
+        "correct_cells": 301,
+        "gold_cells": 305,
+        "missing_rows": 0,
+        "extra_rows": 0,
+        "planning_calls": 1,
+        "replan_calls": 1,
+        "invalid_ops": 0,
+        "final_plan_length": 6,
+        "post_check_ok": true,
+        "reference_plan_length": 8,
+        "output_sha256": "8128ddc1a0fd9febf4bf28ac3d2fb4e853dbea0bf19c43119382cfa20b74ab48"
+    },
+    "start_time": "2026-11-11T20:26:07Z",
+    "end_time": "2026-11-11T20:26:15Z",
+    "model_calls": 2
+}
