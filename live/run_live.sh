@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Live-run entry point (capstone page, section 2): runs 2 or 3 cases from
-# live/cases.json in under 2.5 minutes, at most 20 model calls, prints the
-# run ID and writes traces/<run_id>.jsonl. Replace the line below.
+# P17 live-run entry point.
+# Runs two selected CSV cases in improved mode.
+# The P17 handout allows at most eight model calls.
+# Prints the run ID and saves the combined JSONL trace and results.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 python3 -m live.run_live "$@"
