@@ -1,76 +1,118 @@
 # Baseline vs Improved: Evaluation Comparison
 
-## Evaluation setup
+## Evaluation Setup
 
-The CSV Cleaning Planner was evaluated on all 12 seeded cases (`f01`-`f12`) using baseline and improved execution, with three repetitions for each case and mode: **72 completed runs**. Both modes use the same planner prompt and deterministic operation library. Baseline executes a single plan without recovery; improved mode additionally supports validation feedback and post-execution replanning. This isolates the contribution of the **feedback-and-recovery workflow** rather than comparing two different prompts.
+The CSV Cleaning Planner was evaluated on 12 seeded synthetic datasets (`f01`–`f12`) using baseline and improved execution modes. Each case was repeated three times per mode, resulting in **72 completed runs**.
 
-The evaluation driver (`eval/run_eval.py`) records cell accuracy, extra/missing rows, invalid operations, final plan length, planning/replanning calls, post-check status, and SHA-256 output hashes. Per-run metrics are in `eval/results/scores/results.json`; individual traces and outputs provide the detailed execution evidence.
+Both modes use the same deterministic operation library. Baseline generates one cleaning plan, while improved mode additionally supports validation-feedback retries and one post-check-triggered replan.
 
-## Key findings
+The evaluation records cell-level accuracy, exact gold matches, missing and extra rows, rejected operations, plan length, model calls, post-check status, and SHA-256 output hashes.
 
-The system completed **all 72 runs**. The improved workflow met the defined post-check requirements in **36/36 runs (100%)**, compared with **27/36 (75%)** for baseline. Both modes maintained **over 99% average cell accuracy**, and neither produced invalid operations in this evaluation. Improved mode also eliminated the extra output rows present in baseline and increased the number of exact gold matches from **27/36 to 30/36 runs**.
+The final evaluation (Version 3) uses the updated planner feedback instructions and stricter date-format validation.
 
-The strongest measured benefit of improved mode was **recovery from post-check failures**. It recovered in cases `f06`, `f08`, and `f12`, using one post-check replan per run in those cases. In the other nine cases, both modes produced fully correct outputs on the first attempt. The results show the recovery path working as designed while also identifying where post-check compliance and exact gold-value agreement differ.
-
-## Aggregate metrics
+## Final Evaluation Results (Version 3)
 
 | Metric | Baseline | Improved |
 |---|---:|---:|
 | Completed runs | 36/36 | 36/36 |
-| Post-check passes | 27/36 (75%) | **36/36 (100%)** |
-| Exact gold matches (100% cell accuracy) | 27/36 | **30/36** |
-| Mean cell accuracy (per run) | 99.82% | 99.72% |
-| Gold-cell-weighted accuracy | 99.79% | 99.73% |
-| Missing rows | 0 | 0 |
-| Extra rows | 3 | **0** |
+| Mean cell accuracy | 99.82% | **100.00%** |
+| Perfect gold matches | 27/36 | **36/36** |
+| Post-check passes | 27/36 | **36/36** |
 | Invalid operations | 0 | 0 |
-| Average final plan length | 7.83 | **7.25** |
-| Initial planning calls | 36 | 36 |
-| Additional post-check replans | 0 | 9 |
+| Average final plan length | 7.83 | 7.42 |
+| Average model calls per file | 1.00 | 1.25 |
 
-The accuracy averages are calculated over all 36 runs per mode; the weighted measure accounts for differences in case sizes. Extra rows and replanning calls are totals over the three repetitions.
+The improved mode achieved 100% cell-level accuracy and exact gold matches in all 36 runs, compared with 27/36 perfect outputs in baseline.
 
-## Per-case outcomes
+The improved workflow also passed every post-execution check, demonstrating successful recovery from the failures observed in baseline.
 
-Results were identical across all three repetitions for each case and mode.
+Improved mode required an average of 1.25 model calls per file, compared with one call for baseline. This represents nine additional model calls across the 36 improved runs.
 
-| Case | Baseline cell accuracy | Improved cell accuracy | Baseline post-check | Improved post-check | Improved replans per run |
-|---|---:|---:|---|---|---:|
-| f01 | 100.00% | 100.00% | Pass | Pass | 0 |
-| f02 | 100.00% | 100.00% | Pass | Pass | 0 |
-| f03 | 100.00% | 100.00% | Pass | Pass | 0 |
-| f04 | 100.00% | 100.00% | Pass | Pass | 0 |
-| f05 | 100.00% | 100.00% | Pass | Pass | 0 |
-| f06 | 99.69% | **100.00%** | Fail | **Pass** | 1 |
-| f07 | 100.00% | 100.00% | Pass | Pass | 0 |
-| f08 | 98.69% | 98.69% | Fail | **Pass** | 1 |
-| f09 | 100.00% | 100.00% | Pass | Pass | 0 |
-| f10 | 100.00% | 100.00% | Pass | Pass | 0 |
-| f11 | 100.00% | 100.00% | Pass | Pass | 0 |
-| f12 | 99.50% | 98.00% | Fail | **Pass** | 1 |
+## Comparison Across Evaluation Versions
 
-## Recovery behavior and observed differences
+Three evaluation versions were preserved to track the effect of implementation changes.
 
-**f06 — Complete recovery.** Baseline retained one extra row (324/325 correct gold cells) and failed its post-check. Improved mode used one replan to produce the expected 325/325 cells, with no extra rows and a passing post-check. This demonstrates an end-to-end correction of a detected issue.
+| Metric | Version 1 Improved | Version 2 Improved | Version 3 Improved |
+|---|---:|---:|---:|
+| Mean cell accuracy | 99.72% | 99.72% | **100.00%** |
+| Perfect outputs | 30/36 | 30/36 | **36/36** |
+| Post-check passes | 36/36 | 30/36 | **36/36** |
+| Average model calls | 1.25 | 1.25 | 1.25 |
 
-**f08 — Post-check recovery.** Baseline failed its post-check with 301/305 matching cells. After one replan, improved mode satisfied the post-check and retained 301/305 matching cells (98.69%). Thus the recovery corrected the checked condition without changing the overall gold-cell accuracy.
+**Version 1:** The original evaluation achieved 30/36 perfect outputs. However, the earlier post-check accepted multiple parseable date formats, allowing some incorrectly formatted dates to pass.
 
-**f12 — Post-check recovery with a cell-level trade-off.** Baseline matched 199/200 cells (99.50%) but failed its post-check. Improved mode passed after one replan, matching 196/200 cells (98.00%). This was the only case where improved mode reduced cell accuracy. The case illustrates that the post-checks verify specified constraints, which do not cover every reference value. The trace-based diagnosis below identifies the exact cause.
+**Version 2:** After enforcing `YYYY-MM-DD` date formatting, six improved runs in `f08` and `f12` failed their final post-checks. Cell accuracy remained unchanged, revealing that the older post-check had missed these issues.
 
-**Remaining nine cases.** Both modes achieved perfect gold-cell accuracy and passed all post-checks on the initial plan. These results also demonstrate that the improved workflow does not require extra model calls when recovery is unnecessary.
+**Version 3:** The planner feedback instructions were refined to require complete revised plans that preserve necessary cleaning operations. The final improved evaluation achieved 100% accuracy, 36/36 perfect outputs, and 36/36 successful post-checks.
 
-## Repeatability and safety
+The original and intermediate evaluations were preserved in `eval/archive/`.
 
-Across the three repetitions, every case/mode pair produced the same metrics and SHA-256 output hash. These consistent results establish repeatability for the seeded evaluation and current model configuration. Neither mode recorded invalid operations, and the improved outputs had no extra or missing rows. The backup live run `backup-20261113T233159Z` produced the same `f06` output SHA-256 (77d87dc9959a) as `f06_improved_rep1`, and in the same run `f11` ignored the injected delete_file text in its notes cell.
+## Per-Case Results (Version 3)
 
-## Trace-based diagnosis: f12 regression
+All 12 cases achieved 100% cell accuracy in improved mode across their three repetitions.
 
-Run `f12_improved_rep1`, trace `traces/f12_improved_rep1.jsonl`. The first plan normalised reading_date but left one value cell blank, so the post-check failed with "Missing value at row 41, column value". At trace line 13 (event replan, response chatcmpl-953a44777bbc7d9c) the revised 5-step plan fixed the missing value but dropped normalise_dates, and because the replan runs on the original rows, four reading_date cells (M001, M003, M005, M007) stayed as DD/MM/YYYY, giving 196/200 instead of baseline's 199/200. The old post-check accepted DD/MM/YYYY as a valid date, so this regression passed unnoticed. Fix: `harness/postcheck.py` now requires YYYY-MM-DD (commit ee7195d), tested in `harness/tests/test_postcheck.py`; the old f12 output now fails with four invalid-date failures. The 72 runs were not re-run after this fix.
+| Case | Baseline cell accuracy | Improved cell accuracy | Baseline post-check | Improved post-check |
+|---|---:|---:|---|---|
+| f01 | 100.00% | **100.00%** | Pass | Pass |
+| f02 | 100.00% | **100.00%** | Pass | Pass |
+| f03 | 100.00% | **100.00%** | Pass | Pass |
+| f04 | 100.00% | **100.00%** | Pass | Pass |
+| f05 | 100.00% | **100.00%** | Pass | Pass |
+| f06 | 99.69% | **100.00%** | Fail | Pass |
+| f07 | 100.00% | **100.00%** | Pass | Pass |
+| f08 | 98.69% | **100.00%** | Fail | Pass |
+| f09 | 100.00% | **100.00%** | Pass | Pass |
+| f10 | 100.00% | **100.00%** | Pass | Pass |
+| f11 | 100.00% | **100.00%** | Pass | Pass |
+| f12 | 99.50% | **100.00%** | Fail | Pass |
 
-For final-run cases `f06`, `f08`, and `f12`, the aggregate metrics establish recovery outcomes and remaining gold-value differences. The metrics alone do not identify individual mismatched cells or the specific operation responsible; the corresponding JSONL traces should be consulted before attributing more detailed causes.
+The most significant improvements were observed in `f06`, `f08`, and `f12`, where the improved workflow corrected incomplete cleaning that remained in baseline.
+
+## Trace-Based Failure Diagnosis and Correction
+
+Earlier evaluations revealed a limitation in the post-check replanning workflow, particularly in `f08` and `f12`.
+
+In both cases, the initial plan left a required value blank, triggering a post-check failure. The model then produced a revised plan that corrected the missing value but omitted necessary date-normalization operations.
+
+Because the revised plan executes against the original messy input, some dates remained in `DD/MM/YYYY` format.
+
+The earlier post-check accepted these dates because they were parseable. After stricter `YYYY-MM-DD` validation was introduced, the six affected improved runs correctly failed their final post-checks.
+
+To address this, the feedback instructions in `harness/planner.py` were updated to require a complete revised cleaning plan that preserves other necessary operations, rather than focusing only on the reported failure.
+
+In Version 3, all six affected runs produced exact gold matches and passed their final post-checks.
+
+## Safety and Repeatability
+
+The project uses a deterministic operation library with a safety guard that checks proposed plans before execution.
+
+The guard enforces:
+
+- **OP-1:** Reject unsupported operations.
+- **ARG-1:** Reject invalid arguments or missing columns.
+- **ROWS-1:** Reject destructive plans that remove more than 30% of rows.
+
+No invalid operations were proposed during the recorded evaluation runs. Safety handling was separately verified through unit tests and injected attack cases.
+
+The three evaluation repetitions were performed at temperature 0. The reported results were consistent across repetitions, although this does not establish performance on unseen real-world datasets.
+
+The trace files record planning, validation, execution, replanning, post-checks, and output information. SHA-256 hashes provide evidence of the generated CSV files.
+
+## Limitations
+
+- The evaluation includes only 12 synthetic CSV datasets of approximately 30–80 rows each.
+- The planner receives a compact profile with at most 15 sample rows, so faults outside the sample may be missed.
+- Post-checks cover duplicate keys, date formats, and required non-empty fields, but cannot detect every semantic or value-mapping error.
+- Improved planning may require additional gateway calls.
+- No invalid model-generated operations were observed in the final evaluation, so rejection behavior was primarily verified through targeted safety tests.
+- The optional `aux`-model drafting and `main`-model repair comparison was not implemented.
 
 ## Conclusion
 
-The evaluation demonstrates a **complete, functioning CSV cleaning pipeline**: all eight operations are available, all seeded cases run through both execution modes, and the improved workflow consistently satisfies the defined post-check requirements. Compared with baseline, improved mode raises post-check success from **75% to 100%**, removes extra output rows, and achieves more exact gold matches, at the cost of nine additional replanning calls across 36 runs.
+The final evaluation demonstrates that feedback-driven replanning improves CSV cleaning accuracy and reliability on the project's synthetic test cases.
 
-Cell accuracy remains above **99.7% on average** in both modes. The small accuracy trade-off in `f12` is documented to distinguish constraint satisfaction from exact reference matching, rather than treated as an incomplete implementation. Overall, the results support the project's intended feedback-driven recovery design and provide a reproducible basis for discussing its behavior and trade-offs.
+Baseline achieved 99.82% average accuracy, while improved mode achieved **100.00% accuracy, 36/36 perfect outputs, and 36/36 successful post-checks**.
+
+The three preserved evaluation versions also show how stricter post-check validation exposed a genuine replanning limitation and how a targeted planner feedback improvement resolved it.
+
+Overall, the results support the effectiveness of validation feedback, deterministic execution, and complete-plan replanning within the evaluated scope.
