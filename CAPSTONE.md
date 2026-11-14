@@ -196,5 +196,35 @@ Per member: what they built, with commit hashes.
 - **Profiling:** `34a307a`, `6a64946`, `7de845f`
 - **Planner:** `e68875f`, `0305580`, `29e6e9c`, `d6156ef`
 
+### Sneha Nagmoti (`snehan`)
+
+**Contributions:**
+
+- Wrote CAPSTONE Section 3 scope and the evaluation design (baseline vs improved, metrics) and eval/check_cases.py for CP1.
+- Built `safety/plan_guard.py` (OP-1, ARG-1, ROWS-1 dry run, valid_steps) with tests, including all 12 reference plans.
+- Built `eval/score.py` (cell accuracy, missing and extra rows, trace metrics, SHA-256) with tests.
+- Added output_format checking to the guard.
+- Verified `harness/postcheck.py` and, from the f12 trace diagnosis, made it require YYYY-MM-DD, with tests.
+- Wrote end-to-end f11 and f12 safety tests showing the executor is never called.
+- Built `live/run_live.sh`, `live/run_live.py` and `live/cases.json` and made the backup run.
+- Wrote `eval/split_results.py` for per-run result files.
+- Wrote the Safety control, One failure diagnosed and Limitations sections and the f12 diagnosis in the compare report.
+
+**Key files:**
+
+`safety/plan_guard.py`, `safety/tests/`, `eval/score.py`, `eval/tests/test_score.py`, `eval/check_cases.py`, `harness/postcheck.py`, `harness/tests/test_postcheck.py`, `live/`, `eval/split_results.py`.
+
+**Representative commits:**
+
+- **Case checker:** `405970a`, `e5cca5a`
+- **Scope and evaluation design:** `fbf0a39`, `1ae923a`, `df39736`
+- **Plan guard:** `4fc351b`, `ffff10b`, `5eff7e1`, `d50cdff`
+- **Scorer:** `e05b80b`, `35429ce`, `5919430`
+- **Post-check fix and tests:** `ee7195d`, `32682ae`, `bcb90a1`
+- **Safety tests:** `536defb`, `327e806`
+- **Live run and backup:** `13ceabb`, `9609145`, `bb7e4f6`
+- **Per-run results:** `d4499ec`, `66c51a9`
+- **Docs:** `8fe812c`, `eeb85b5`, `09c275c`, `8a99c34`
+
 ## Use of AI assistants
 What aider or the gateway models wrote, and how it was checked.
