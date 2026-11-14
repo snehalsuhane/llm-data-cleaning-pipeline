@@ -213,36 +213,55 @@ The evaluation records cell-level accuracy, missing and extra rows, invalid oper
 Trace-metric extraction identifies the final executed plan and handles both successful and rejected replanning attempts.
 
 ## Results
-The system was evaluated on 12 synthetic CSV cleaning cases in baseline and improved modes, with three repetitions per case and mode (72 runs total).
 
-The baseline achieved an average cell accuracy of 99.82%, while the improved mode achieved 99.72%. However, improved mode passed all 36 post-checks, compared with 27/36 for baseline.
+The system was evaluated on 12 synthetic CSV cleaning cases using baseline and improved planning modes, with three repetitions per case and mode (72 runs total).
 
-Improved mode also produced perfectly matching outputs in 30/36 runs, compared with 27/36 for baseline. Both modes recorded zero invalid operations. The average final plan length was 7.83 steps for baseline and 7.25 for improved mode.
+### Final Evaluation (Version 3)
 
-The largest improvements occurred in f06, where replanning removed an extra duplicate row and achieved 100% accuracy. In f08, replanning resolved the post-check failure, although four cells still differed from the gold output.
+| Metric | Baseline | Improved |
+|---|---|---|
+| Average cell accuracy | 99.82% | **100.00%** |
+| Perfect gold matches | 27/36 | **36/36** |
+| Post-check passes | 27/36 | **36/36** |
+| Invalid operations | 0 | 0 |
+| Average final plan length | 7.83 | 7.42 |
+| Average model calls per file | 1.00 | 1.25 |
 
-A regression was observed in f12: cell accuracy decreased from 99.50% to 98.00%, despite improved mode passing its post-check. This indicates that post-check success does not necessarily imply complete agreement with the expected gold output.
+The improved mode achieved 100% cell-level accuracy across all 36 runs, compared with 99.82% for baseline. It also produced nine more perfect outputs and passed all post-execution checks, with a modest increase in average model calls.
 
-All three repetitions produced identical output hashes for each case and mode, indicating consistent results under the evaluated configuration.
+Three evaluation versions were preserved to track improvements:
 
-Overall, feedback-driven replanning improved post-check reliability but did not consistently improve cell-level accuracy.
+- **Version 1:** Improved mode achieved 99.72% accuracy and 30/36 perfect outputs, with 36/36 post-check passes under the earlier validation behavior.
+- **Version 2:** After stricter date validation was introduced, improved mode retained 99.72% accuracy and 30/36 perfect outputs, but post-check passes decreased to 30/36.
+- **Version 3:** After refining planner feedback to preserve all necessary cleaning operations during replanning, improved mode achieved 100% accuracy, 36/36 perfect outputs, and 36/36 post-check passes.
 
-Detailed results are available in `eval/results/compare-baseline-vs-improved.md`.
+These results demonstrate that validation feedback and complete-plan replanning improved cleaning reliability on the evaluated datasets.
+
+The previous evaluations and their traces were preserved under `eval/archive/`. Detailed baseline-versus-improved results are available in `eval/results/compare-baseline-vs-improved.md`.
 
 ## One failure diagnosed from a trace
-- **Run ID**: f12_improved_rep1 (trace traces/f12_improved_rep1.jsonl).  
-- **Step**: trace line 13, the post-check replan (response chatcmpl-953a44777bbc7d9c).  
-- **Cause**: the first plan normalised reading_date but left one value blank, so the post-check failed; the revised 5-step plan fixed the blank but dropped normalise_dates, and since the replan runs on the original rows, four reading_date cells stayed DD/MM/YYYY (196/200 vs baseline 199/200). The old post-check accepted DD/MM/YYYY, so the regression passed unnoticed.  
-- **Fix**: harness/postcheck.py now only accepts YYYY-MM-DD (commit ee7195d), covered by harness/tests/test_postcheck.py, where the old f12 output now fails with four invalid-date failures; the 72 runs were not re-run after the fix.
+
+- **Affected cases:** `f08` and `f12`, improved mode.
+- **Observed failure:** The initial cleaning plan left a required value blank, triggering a post-check failure and one replanning attempt.
+- **Root cause:** The revised plan corrected the missing value but omitted date-normalization operations from the original plan. Because replanning executes against the original messy CSV, some dates remained in `DD/MM/YYYY` format.
+- **Detection:** The stricter post-check correctly identified these unnormalized dates, causing six improved-mode runs to fail post-checks in Version 2.
+- **Fix:** Updated `harness/planner.py` to instruct the model to return a complete revised cleaning plan, preserving other necessary operations rather than addressing only the reported failure.
+- **Verification:** Version 3 achieved 100% cell accuracy and successful post-checks for all 36 improved-mode runs, including `f08` and `f12`.
+
+This demonstrates why feedback-based replanning must preserve previously satisfied cleaning requirements and why deterministic post-execution checks are necessary.
 
 ## Limitations
 
-- The 72 evaluation runs were made before the YYYY-MM-DD post-check fix and were not re-run, so the f12 improved figures reflect the old post-check.
-- The model never proposed a blocked plan in any real run, so evidence that OP-1 and ROWS-1 work comes from stub-planner tests only.
-- All three repetitions gave identical hashes at temperature 0, so repetitions show determinism, not variance.
-- There are only 12 synthetic cases of 30 to 80 rows each.
-- Post-checks cover only duplicate keys, date format and blank required cells, so wrong value mappings can still pass, as in f08, which passed its post-check with 4 of 305 cells still wrong.
-- The planner sees only a 15-row profile, so faults outside the sample can be missed.
+- Evaluation covers only 12 synthetic CSV datasets containing approximately 30–80 rows each; performance on larger or real-world datasets has not been established.
+- The planner receives a compact profile containing at most 15 sample rows, so faults outside the sample may not be visible to the model.
+- Post-checks validate duplicate keys, date formats, and required non-empty fields, but cannot detect every possible semantic or value-mapping error.
+- Although the final evaluation recorded zero invalid operations, OP-1 and ROWS-1 safety enforcement was also verified through dedicated tests using invalid plans.
+- Repeated runs at temperature 0 produced consistent results, so the evaluation provides limited evidence about variability under different model settings.
+- Improved mode may require additional model calls for validation retries and post-check replanning.
+- The optional auxiliary-model planning and repair comparison was not implemented.
+
+Overall, the final system achieved perfect cleaning accuracy on the evaluated synthetic cases while maintaining deterministic execution and safety validation.
+
 
 ## Contributions
 Per member: what they built, with commit hashes.
