@@ -57,6 +57,9 @@ PREVIOUS PLAN FEEDBACK:
 The previous plan did not pass validation or post-execution checks.
 Revise the plan to address every item below. Do not repeat an operation
 that caused a reported problem unless the revised arguments genuinely fix it.
+Return a complete revised plan for the original CSV, not just a fix for
+the reported failure. Preserve other necessary cleaning operations,
+especially date normalization to YYYY-MM-DD.
 
 {feedback_lines}
 """
