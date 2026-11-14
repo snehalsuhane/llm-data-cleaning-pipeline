@@ -278,6 +278,44 @@ Per member: what they built, with commit hashes.
 - **Profiling:** `34a307a`, `6a64946`, `7de845f`
 - **Planner:** `e68875f`, `0305580`, `29e6e9c`, `d6156ef`
 
+### Harshita Patidar (`harshitap`)
+
+**Contributions:**
+
+- Created the initial evaluation cases `f01`, `f02`, and `f03`, defining their messy/gold CSV paths, fault descriptions, cleaning reference plans, and post-check requirements. Corrected operation mappings and JSON formatting to keep the case definitions valid.
+- Originally implemented `harness/profile.py` to build a compact CSV profile for model-based planning, including column headers, inferred types, sample rows, and distinct values. Refined the initial implementation before integration with the planner.
+- Implemented `harness/planner.py`, connecting the CSV cleaning planner to the course gateway's `main` model. Added structured JSON plan generation, supported-operation instructions, response parsing, gateway response-ID tracking, and typed plan results.
+- Extended the planner to accept validation and post-check feedback, allowing the model to produce corrected plans. Added response validation and enforced the maximum of eight cleaning operations per plan.
+- Developed `harness/runner.py` and its unit-test file, implementing the baseline runtime harness. Integrated CSV loading, profile generation, planner invocation, safety-guard validation, deterministic operation execution, output writing, error handling, timeouts, and JSONL trace recording.
+- Integrated the runtime harness with the team's operation library and safety guard, resolving interface mismatches and ensuring model-generated plans are checked before execution.
+- Implemented `harness/postcheck.py` for deterministic post-execution checks, including duplicate-key detection, date parsing, and non-empty required-field validation. Improved missing-column handling, row-number reporting, and handling of non-string or missing values.
+- Completed the CP2 baseline runtime integration and committed an end-to-end baseline result, cleaned output CSV, and corresponding JSONL trace.
+- Implemented the improved planning workflow with validation-error feedback and up to two retries, while preserving the single-call baseline workflow.
+- Implemented post-check-triggered replanning in improved mode, allowing one revised plan after execution failures, with validation before re-execution.
+- Added and maintained runner tests covering successful execution, rejected operations, step limits, validation retry limits, baseline behavior, post-check replanning, and rejection of invalid revised plans.
+- Debugged and corrected mocked operations, test assertions, trace-field access, `None` return handling, execution counts, and lint/formatting issues.
+- Corrected baseline partial-plan behavior so individually rejected operations are dropped while approved operations can still execute. Added regression tests verifying partial execution for OP-1 and complete execution blocking for ROWS-1.
+- Documented the implemented architecture, baseline/improved workflows, harness timeouts, step limits, retry bounds, and validation-test references in `CAPSTONE.md`. Updated the live-run script comments to match P17 requirements.
+
+**Key files:**
+
+`eval/cases/f01.json`, `eval/cases/f02.json`, `eval/cases/f03.json`, `harness/profile.py`, `harness/planner.py`, `harness/runner.py`, `harness/postcheck.py`, `harness/tests/test_runner.py`, `eval/results/cp2_f01.json`, `eval/results/out/cp2_f01/output.csv`, `traces/cp2_f01.jsonl`, `CAPSTONE.md`, `live/run_live.sh`.
+
+**Representative commits:**
+
+- **Evaluation cases f01–f03:** `08c5dc0`, `c8618ea`, `6eaf556`, `c899fe9`, `1beb06d`, `fde40ad`
+- **Original CSV profiling implementation:** `cab5e22`, `33cbd0b`
+- **Original planner and gateway integration:** `5337fad`, `c0ce745`, `ecd6142`
+- **Planner feedback and plan validation:** `c1a1d26`, `d7988e3`, `be84bed`
+- **Original baseline harness and integration:** `4316d77`, `2f88e95`, `00ad055`, `677b0c0`
+- **Post-check implementation:** `f6aff9b`, `3c86a3d`, `9eabcb4`, `f626bc9`
+- **CP2 baseline execution evidence:** `5db97c4`
+- **Improved validation-feedback retries:** `bf7dac1`, `b3f7ecc`, `45e4659`
+- **Post-check replanning implementation:** `c5f9741`, `1ecedd6`
+- **Improved-mode testing:** `eedb806`, `704ebc4`, `f635af8`, `4ff392f`, `72ea521`, `bbc2df6`
+- **Baseline partial-plan safety correction:** `a29490c`, `6372f25`, `08a63f1`
+- **Architecture, harness bounds, and documentation:** `3e0e950`, `f9e98d0`, `14a042b`, `741c1de`
+
 ### Sneha Nagmoti (`snehan`)
 
 **Contributions:**
