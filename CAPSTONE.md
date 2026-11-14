@@ -228,3 +228,9 @@ Per member: what they built, with commit hashes.
 
 ## Use of AI assistants
 What aider or the gateway models wrote, and how it was checked.
+
+### Sneha Nagmoti (`snehan`)
+- aider with the gateway model main wrote the first drafts of `safety/plan_guard.py`, `eval/score.py`, `eval/check_cases.py`, `harness/postcheck.py` changes, `live/run_live.py`, `eval/split_results.py`, all of my test files, and my CAPSTONE sections, from prompts I wrote describing the behaviour;
+- every change was checked by running the full pytest suite and small hand-made inputs (for example a duplicate-key CSV and a dedupe that would drop 60% of rows) before committing;
+- aider's mistakes were caught and fixed in follow-up commits, for example valid_steps staying empty, the scorer ignoring surrounding spaces, the live run ID printing HHMMSS literally, and a whole-file CAPSTONE rewrite that dropped a heading, which was undone with `/undo`;
+- the f12 trace diagnosis was done by reading the trace and diffing the output against gold, not by the model.
