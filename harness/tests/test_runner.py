@@ -192,41 +192,33 @@ class TestRunner(unittest.TestCase):
             expected_hash
         )
 
-    def test_rejected_plan_never_reaches_executor(self):
-
+    def test_baseline_drops_invalid_step_and_executes_valid_step(self):
         def mock_validator(steps, headers, rows):
             return {
                 "ok": False,
                 "errors": ["Unknown operation 'invalid_op'."],
                 "rule": "OP-1",
-                "valid_steps": [
-                    {
-                        "op": "trim",
-                        "args": {"columns": ["name"]}
-                    }
-                ],
-                "rejected": [
-                    {
-                        "index": 1,
-                        "rule": "OP-1",
-                        "error": "Unknown operation 'invalid_op'."
-                    }
-                ]
+                "valid_steps": [steps[0]],
+                "rejected": [{
+                    "index": 1,
+                    "rule": "OP-1",
+                    "error": "Unknown operation 'invalid_op'."
+                }],
             }
 
         mixed_plan = {
             "steps": [
-                {
-                    "op": "trim",
-                    "args": {"columns": ["name"]}
-                },
-                {
-                    "op": "invalid_op",
-                    "args": {}
-                }
+                {"op": "trim", "args": {"columns": ["name"]}},
+                {"op": "invalid_op", "args": {}},
             ],
-            "response_id": "mixed_response_id"
+            "response_id": "mixed_response_id",
         }
+
+        def mock_trim(columns, rows):
+            for row in rows:
+                for column in columns:
+                    row[column] = row[column].strip()
+            return rows
 
         with patch(
             "harness.runner.plan",
@@ -235,36 +227,92 @@ class TestRunner(unittest.TestCase):
             "harness.runner._load_validator",
             return_value=mock_validator
         ), patch(
-            "harness.runner.trim"
+            "harness.runner.trim",
+            side_effect=mock_trim
         ) as trim_mock:
-
             output_path = run_harness(
                 self.input_csv,
-                "rejected_plan_test"
+                "mixed_plan_test"
             )
 
         planner_mock.assert_called_once()
-        self.assertIsNone(output_path)
-        trim_mock.assert_not_called()
+        trim_mock.assert_called_once()
+        self.assertIsNotNone(output_path)
+        self.assertEqual(
+            self.read_output(output_path)[0]["name"],
+            "Alice"
+        )
 
-        trace = self.read_trace("rejected_plan_test")
-
-        execution_records = [
+        trace = self.read_trace("mixed_plan_test")
+        executions = [
             record for record in trace
             if record["event"] == "execution"
         ]
-
-        self.assertEqual(execution_records, [])
-
-        gate_records = [
+        gates = [
             record for record in trace
             if record["event"] == "gate"
         ]
 
-        self.assertEqual(len(gate_records), 1)
-        self.assertFalse(gate_records[0]["accepted"])
-        self.assertEqual(gate_records[0]["rule"], "OP-1")
+        self.assertEqual(len(executions), 1)
+        self.assertEqual(executions[0]["operation"], "trim")
+        self.assertEqual(len(gates), 1)
+        self.assertEqual(gates[0]["rule"], "OP-1")
 
+    def test_rows1_rejection_blocks_execution(self):
+        def mock_validator(steps, headers, rows):
+            return {
+                "ok": False,
+                "errors": ["Dry run removed too many rows."],
+                "rule": "ROWS-1",
+                "valid_steps": [],
+                "rejected": [{
+                    "index": None,
+                    "rule": "ROWS-1",
+                    "error": "Dry run removed too many rows.",
+                }],
+            }
+
+        candidate_plan = {
+            "steps": [
+                {"op": "dedupe", "args": {"keys": ["name"]}}
+            ],
+            "response_id": "rows1_response_id",
+        }
+
+        with patch(
+            "harness.runner.plan",
+            return_value=candidate_plan
+        ) as planner_mock, patch(
+            "harness.runner._load_validator",
+            return_value=mock_validator
+        ), patch(
+            "harness.runner.dedupe"
+        ) as dedupe_mock:
+            output_path = run_harness(
+                self.input_csv,
+                "rows1_block_test"
+            )
+
+        planner_mock.assert_called_once()
+        dedupe_mock.assert_not_called()
+        self.assertIsNone(output_path)
+
+        trace = self.read_trace("rows1_block_test")
+
+        self.assertEqual(
+            [
+                record for record in trace
+                if record["event"] == "execution"
+            ],
+            []
+        )
+
+        self.assertTrue(any(
+            record["event"] == "gate"
+            and record["rule"] == "ROWS-1"
+            for record in trace
+        ))
+               
     def test_step_limit(self):
 
         too_many_steps_plan = {
