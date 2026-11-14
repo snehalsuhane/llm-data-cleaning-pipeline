@@ -389,7 +389,9 @@ def run_harness(
                     validation_result,
                 )
 
-                if validation_result.get("ok", False):
+                if validation_result.get("ok", False) or (
+                    not improved_mode and bool(valid_steps)
+                ):
                     accepted = True
                     accepted_steps = valid_steps
                     break
@@ -426,7 +428,8 @@ def run_harness(
                 logging.error("No plan passed validation.")
                 return None
 
-            # Execute only after the complete plan passes validation.
+            # Improved mode requires full validation; baseline may run
+            # only the validator-approved subset of a rejected plan.
             rows = _execute_steps(
                 accepted_steps,
                 copy.deepcopy(original_rows),
