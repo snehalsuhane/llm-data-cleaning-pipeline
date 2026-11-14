@@ -51,13 +51,13 @@ The CSV Cleaning Planner will use a fixed library of eight deterministic operati
 ### Minimum scope
 | Item                                                                 | Done when                                                                                                             | Status                          |
 |----------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|-----------------------------------|
-| 12 messy CSVs from a seeded generator with gold clean versions       | Running data/generate.py twice gives byte-identical files                                                             | not done, 6 of 12 cases written by hand so far |
+| 12 messy CSVs from a seeded generator with gold clean versions       | Running data/generate.py twice gives byte-identical files                                                             | Done; data/generate.py writes 12 messy and 12 gold CSVs and two runs are byte-identical |
 | 8 operations                                                         | harness/ops.py exposes exactly 8 with a unit test each                                                                | Done; all 8 implemented and tested                        |
-| Plan validation before execution                                     | A test feeds an invalid plan and shows the executor is never called                                                   | not done                        |
-| One replan when a post-execution check fails                         | A test with a stub planner leaving duplicate keys shows exactly one replan call with the failures and a replan record in the trace | not done                        |
+| Plan validation before execution                                     | A test feeds an invalid plan and shows the executor is never called                                                   | Done; harness/tests/test_runner.py test_rejected_plan_never_reaches_executor and safety/tests/test_safety_cases.py |
+| One replan when a post-execution check fails                         | A test with a stub planner leaving duplicate keys shows exactly one replan call with the failures and a replan record in the trace | Done; harness/tests/test_runner.py test_improved_mode_post_check_replanning: planner called exactly twice, feedback carries the duplicate-key failure, replan record in the trace |
 
 ### Stretch goals attempted
-- aux drafts the first plan and main handles the validation retries and the replan; we compare cost (calls and tokens) and cell accuracy against main alone. Status: planned, not started.
+- aux drafts the first plan and main handles the validation retries and the replan; we compare cost (calls and tokens) and cell accuracy against main alone. Status: not attempted.
 
 ## Architecture
 Harness loop, tools, models used and why.
@@ -110,7 +110,7 @@ Cases, checks, metrics, how the expected answers were written.
 - Every row matches its column count.
 - Input cells are strings.
 - It is run with `python3 eval/check_cases.py`.
-- At Checkpoint 1, f02 and f03 pass; f01, f04, f05 and f06 have argument-format or cell-type issues that will be fixed before any results are produced.
+- All 12 cases pass the check.
 
 ### Evaluation Cases and Automated Driver
 
