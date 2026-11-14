@@ -349,6 +349,14 @@ Per member: what they built, with commit hashes.
 ## Use of AI assistants
 What aider or the gateway models wrote, and how it was checked.
 
+### Harshita Patidar (`harshitap`)
+
+- Used Aider and the course gateway models to assist with developing the CSV profiler, planner, runtime harness, post-check module, and tests.
+- Used the gateway's `main` model to generate structured cleaning plans, while deterministic Python operations handled CSV modifications.
+- Reviewed and refined AI-assisted code to ensure correct validation, error-feedback retries, post-check replanning, and safety integration.
+- Verified functionality through unit tests, mocked planner responses, execution traces, and output checks.
+- Manually fixed baseline partial-plan execution, improved test coverage, and documented changes through Git commits.
+
 ### Sneha Nagmoti (`snehan`)
 - aider with the gateway model main wrote the first drafts of `safety/plan_guard.py`, `eval/score.py`, `eval/check_cases.py`, `harness/postcheck.py` changes, `live/run_live.py`, `eval/split_results.py`, all of my test files, and my CAPSTONE sections, from prompts I wrote describing the behaviour;
 - every change was checked by running the full pytest suite and small hand-made inputs (for example a duplicate-key CSV and a dedupe that would drop 60% of rows) before committing;
