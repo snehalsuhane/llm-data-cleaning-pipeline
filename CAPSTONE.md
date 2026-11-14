@@ -122,7 +122,42 @@ The runtime executor in `harness/runner.py` dispatches validated plan steps to t
 Unit tests cover all eight operations and their edge cases. Additional tests verify executor compatibility, deterministic execution, and reference cleaning plans against the expected gold outputs.
 
 ## Harness bounds
-Step limit, timeout, retries, pacing.
+
+The runtime harness enforces the following limits:
+
+| Parameter | Limit | Implementation |
+|---|---|---|
+| Maximum operations per plan | 8 | `MAX_PLAN_STEPS` in `harness/runner.py` |
+| Default harness timeout | 120 seconds | `DEFAULT_TIMEOUT_SECONDS` |
+| Individual planner HTTP timeout | 60 seconds | `harness/planner.py` |
+| Baseline planning attempts | 1 | No validation retry |
+| Improved validation retries | At most 2 | Maximum 3 validation attempts |
+| Post-check replans | At most 1 | Only in improved mode |
+| Model-call scheduling | Sequential | No parallel planning calls |
+| Fixed pacing delay | None | No explicit sleep between requests |
+
+The harness checks the step limit before execution and uses
+a wall-clock timeout to prevent excessively long runs.
+
+In baseline mode, invalid operations are dropped and the
+remaining validator-approved operations are executed without
+another model call.
+
+In improved mode, a failed validation sends the error list
+back to the planner. Up to two validation retries are allowed.
+The harness does not execute a partially rejected plan in
+improved mode.
+
+After execution, one failed post-check may trigger one
+additional planning call. The revised plan is validated
+before being executed against the original input rows.
+
+The maximum number of planning calls for one improved-mode
+case is therefore four: one initial attempt, two validation
+retries and one post-check-triggered replan.
+
+There is no separate fixed pacing delay between calls.
+The live runner has its own execution constraints.
 
 ## Safety control
 - **Where**: `safety/plan_guard.py`, `validate_plan(steps, headers, rows)`, called by `harness/runner.py` after every planner call (first plan, validation retries and the post-check replan) and before any operation is executed.
