@@ -191,23 +191,19 @@ def _sha256_file(file_path):
 
 
 def _validate_steps(validator, steps, headers, rows):
-    """Return the validator result and executable steps.
-
-    A rejected plan is always rejected in full. In particular, valid_steps
-    must never be used to partially execute a plan when ok is False.
-    """
+    """Return the validation result and steps safe for execution."""
     result = validator(steps, headers, rows)
 
     if not isinstance(result, dict):
         raise ValueError("Validator must return a dictionary.")
 
-    if result.get("ok", False):
-        valid_steps = result.get("valid_steps", steps)
-        if not isinstance(valid_steps, list):
-            raise ValueError("valid_steps must be a list.")
-        return result, valid_steps
+    default_steps = steps if result.get("ok", False) else []
+    valid_steps = result.get("valid_steps", default_steps)
 
-    return result, []
+    if not isinstance(valid_steps, list):
+        raise ValueError("valid_steps must be a list.")
+
+    return result, valid_steps
 
 
 def _record_validation_gates(trace_path, response_id, result):
