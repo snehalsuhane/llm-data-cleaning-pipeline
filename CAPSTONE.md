@@ -60,7 +60,54 @@ The CSV Cleaning Planner will use a fixed library of eight deterministic operati
 - aux drafts the first plan and main handles the validation retries and the replan; we compare cost (calls and tokens) and cell accuracy against main alone. Status: not attempted.
 
 ## Architecture
-Harness loop, tools, models used and why.
+
+The CSV Cleaning Planner separates model-based planning from
+deterministic data execution. The model does not edit CSV records.
+It only selects and orders operations from the fixed library of
+eight supported cleaning tools.
+
+The system follows this workflow:
+
+1. **Dataset generation:** `data/generate.py` creates 12 seeded
+   messy CSV files and their corresponding gold clean files.
+2. **Profiling:** `harness/profile.py` reads the input CSV and
+   prepares a compact profile containing column headers, inferred
+   data types, at most 15 sample rows, distinct values and
+   additional data-quality statistics.
+3. **Planning:** `harness/planner.py` sends the profile to the
+   course gateway's `main` model. The model returns a structured
+   JSON plan containing operation names and arguments.
+4. **Validation:** `safety/plan_guard.py` checks the proposed
+   operations using OP-1, ARG-1 and ROWS-1 safety rules.
+5. **Execution:** `harness/runner.py` executes the approved
+   operations in sequence using the deterministic functions
+   in `harness/ops.py`.
+6. **Post-execution checks:** `harness/postcheck.py` checks
+   duplicate keys, date formatting and required non-empty cells.
+7. **Evaluation:** `eval/score.py` compares the cleaned CSV
+   against the corresponding gold file.
+8. **Evidence:** The harness stores JSONL traces, cleaned CSV
+   output and SHA-256 hashes for reproducibility.
+
+### Baseline and Improved Modes
+
+**Baseline:** The main model generates one plan. The safety
+guard removes invalid operations and the harness executes the
+remaining safe operations. There are no validation retries
+or post-check-triggered replans.
+
+**Improved:** Validation errors are returned to the main model
+for up to two retries. After execution, a failed post-check
+triggers at most one additional revised plan. Every revised
+plan must be validated before execution.
+
+The model only sees the compact profile, not the full dataset.
+All cleaning operations are applied deterministically to the
+complete CSV by the harness.
+
+The project uses the course gateway's `main` model because
+the minimum scope requires a single planning model. The
+optional `aux`-model stretch comparison was not attempted.
 
 ### Operations and Execution
 
