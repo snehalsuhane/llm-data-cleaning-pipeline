@@ -365,6 +365,45 @@ Per member: what they built, with commit hashes.
 - **Per-run results:** `d4499ec`, `66c51a9`
 - **Docs:** `8fe812c`, `eeb85b5`, `09c275c`, `8a99c34`
 
+### Sannidhi Rithika (`sannidhir`)
+
+**Contributions:**
+
+- Defined the initial project overview, problem statement, motivation, and planned cleaning operations in `CAPSTONE.md`.
+- Designed and implemented the deterministic synthetic CSV dataset generator in `data/generate.py`.
+- Generated all 12 messy CSV datasets (f01–f12) and their corresponding gold-clean datasets.
+- Fixed dataset-generation issues involving fixed dates and deep copies to ensure reproducible and independent datasets.
+- Updated and corrected the generated messy and gold datasets for all 12 evaluation cases.
+- Extended planner feedback handling in `harness/planner.py`, allowing validation errors and post-check failures to be passed to the model for plan correction.
+- Corrected the planner prompt by removing the incorrect instruction to generate `response_id`, ensuring it is extracted from the gateway API response.
+- Implemented improved-mode validation retries in `harness/runner.py`, supporting up to two retries after the initial planner call while preserving the single-call baseline workflow.
+- Implemented post-check-triggered replanning, allowing exactly one revised plan when post-execution checks fail.
+- Ensured revised plans are validated before execution and rejected revised plans never reach the executor.
+- Added tests for duplicate-key post-check replanning using the actual post-check implementation.
+- Added regression tests for revised plans that fail validation and assertions for planner call counts and execution behavior.
+- Debugged the post-check integration issue where the runner passed only the nested `post_checks` configuration instead of the complete case definition, preventing replanning from being triggered.
+- Refined test inputs and resolved planner, runner, and test-file integration conflicts during the final Git rebase.
+
+
+**Key files:**
+
+`data/generate.py`, `data/messy/`, `data/gold/`, `CAPSTONE.md`, `harness/planner.py`, `harness/runner.py`, `harness/tests/test_runner.py`, `harness/tests/test_postcheck.py`, `harness/tests/duplicate_input.csv`.
+
+**Representative commits:**
+
+- **Project overview and documentation:** `37be33b`
+- **Dataset generator:** `24ed9e4`, `b60160b`, `c63dec3`, `f764777`
+- **Dataset generation and updates:** `d0df847`, `d477832`, `45b7e4e`, `287f444`, `9db283a`, `18e588f`, `7cb1025`
+- **Planner feedback and response-ID fixes:** `3122b0a`, `b01fe80`, `a6a7a51`
+- **Planner documentation:** `ab099bc`, `7e00a6d`
+- **Post-check testing:** `996109f`
+- **Duplicate-key replanning tests:** `22ff90c`, `75dd3d5`, `95d1059`
+- **Invalid revised-plan validation tests:** `a0187ec`, `bdf3854`
+- **Replanning test refinements:** `edf587d`, `f2b4b9d`
+- **Replanning assertions:** `30578c5`, `80d91ab`
+- **Improved planner feedback and execution retries:** `4905aa2`
+
+
 ## Use of AI assistants
 What aider or the gateway models wrote, and how it was checked.
 
@@ -381,3 +420,9 @@ What aider or the gateway models wrote, and how it was checked.
 - every change was checked by running the full pytest suite and small hand-made inputs (for example a duplicate-key CSV and a dedupe that would drop 60% of rows) before committing;
 - aider's mistakes were caught and fixed in follow-up commits, for example valid_steps staying empty, the scorer ignoring surrounding spaces, the live run ID printing HHMMSS literally, and a whole-file CAPSTONE rewrite that dropped a heading, which was undone with `/undo`;
 - the f12 trace diagnosis was done by reading the trace and diffing the output against gold, not by the model.
+
+**Sannidhi Rithika (`sannidhir`)**
+
+- Used Aider and the course gateway model to assist with the dataset generator, planner feedback, improved runtime workflow, and associated tests.
+- Used the gateway's `main` model to generate structured cleaning plans, while deterministic Python operations handled CSV modifications.
+- Reviewed and refined AI-assisted code, manually fixed integration issues, and verified functionality through unit tests, mocked planner responses, execution traces, and output checks.
