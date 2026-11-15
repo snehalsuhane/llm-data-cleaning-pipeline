@@ -15,7 +15,7 @@ Four tables, in this order. Slide 4 copies these records. Short hashes are the f
 
 | Slot | Roll number (key alias) | Gitea user | Commits | Model calls in traces | First call (UTC) | Last call (UTC) |
 |---|---|---|---:|---:|---|---|
-| M1 | 12341900 (**alias pending verification**) | sannidhir | 28 | Pending | Pending | Pending |
+| M1 | 12341900 (**alias pending verification**) | sannidhir | 32 | - | **N/A** | **N/A** |
 | M2 | 12342100 (**alias pending verification**) | snehals | 65 | Pending | Pending | Pending |
 | M3 | 12340920 (**gateway alias pending verification**) | harshitap | 65 | **166 (M3-executed runs; see note)** | **2026-11-10 11:30:42** | **2026-11-14 21:01:03** |
 | M4 | 12342090 (**alias pending verification**) | snehan | 62 | Pending | Pending | Pending |
