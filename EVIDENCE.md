@@ -15,10 +15,10 @@ Four tables, in this order. Slide 4 copies these records. Short hashes are the f
 
 | Slot | Roll number (key alias) | Gitea user | Commits | Model calls in traces | First call (UTC) | Last call (UTC) |
 |---|---|---|---:|---:|---|---|
-| M1 | 12341900 (sannidhir) | sannidhir | 32 | - | **N/A** | **N/A** |
+| M1 | 12341900 (sannidhir) | sannidhir | 33 | - | **N/A** | **N/A** |
 | M2 | 12342100 (snehals) | snehals | 65 | 81 (V1 run) | 2026-11-11 20:22:49 | 2026-11-11 20:28:15 |
-| M3 | 12340920 (harshitap) | harshitap | 65 | **166 (M3-executed runs; see note)** | **2026-11-10 11:30:42** | **2026-11-14 21:01:03** |
-| M4 | 12342090 (snehan) | snehan | 62 | 3 (backup run) | 2026-11-13 23:32:04 | 2026-11-13 23:32:12 |
+| M3 | 12340920 (harshitap) | harshitap | 68 | **166 (M3-executed runs; see note)** | **2026-11-10 11:30:42** | **2026-11-14 21:01:03** |
+| M4 | 12342090 (snehan) | snehan | 67 | 3 (backup run) | 2026-11-13 23:32:04 | 2026-11-13 23:32:12 |
 
 **M3 trace evidence:** CP2 baseline = 1 unique planner response; Version 2 evaluation = 81 unique planner responses across 72 runs; Version 3 evaluation = 81 across 72 runs; final V3 live run = 3 calls (f06: 2, f11: 1). **Total 166 distinct calls in runs M3 reported executing**. The first and last timestamps are taken from planner trace events and rounded to whole UTC seconds. Version 2 traces are archived at `eval/archive/version2-before-planner-fix/traces/`; Version 3 and final live traces are in `traces/`. The CP2 trace is `traces/cp2_f01.jsonl`.
 
