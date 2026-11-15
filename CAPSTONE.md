@@ -421,7 +421,7 @@ What aider or the gateway models wrote, and how it was checked.
 - aider's mistakes were caught and fixed in follow-up commits, for example valid_steps staying empty, the scorer ignoring surrounding spaces, the live run ID printing HHMMSS literally, and a whole-file CAPSTONE rewrite that dropped a heading, which was undone with `/undo`;
 - the f12 trace diagnosis was done by reading the trace and diffing the output against gold, not by the model.
 
-**### Sannidhi Rithika (**`sannidhir`**)**
+### Sannidhi Rithika (`sannidhir`)
 
 - Used Aider and the course gateway model to draft the dataset generator, planner feedback changes, retry logic, and related tests based on my implementation requirements.
 - Reviewed generated code, corrected dataset-generation and planner/runner integration issues, and refined test cases.
