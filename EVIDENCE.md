@@ -7,6 +7,7 @@ Four tables, in this order. Slide 4 copies these records. Short hashes are the f
 | Item | Value |
 |---|---|
 | Gitea URL | https://git.aisd-lab.iitbhilai.ac.in/csp352-labs/capstone-g09.git |
+|Freeze commit (full hash) |	be163d3d2e9f18cefb4fa3aaaa09973095c04e54 |
 | Freeze commit (full hash) | **PENDING FINAL FREEZE** |
 | Checkpoint 1 commit | `df39736f44a5c4d42c391fbf3b3082e400d83e78` |
 | Checkpoint 2 commit | `5db97c43e1121cdaff9ae9372c4d3e6c262ef5e4` |
