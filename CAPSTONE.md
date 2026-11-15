@@ -423,6 +423,13 @@ What aider or the gateway models wrote, and how it was checked.
 - aider's mistakes were caught and fixed in follow-up commits, for example valid_steps staying empty, the scorer ignoring surrounding spaces, the live run ID printing HHMMSS literally, and a whole-file CAPSTONE rewrite that dropped a heading, which was undone with `/undo`;
 - the f12 trace diagnosis was done by reading the trace and diffing the output against gold, not by the model.
 
+### Snehal Suhane (`snehals`)
+
+- Used aider with the course gateway model `main` to draft the eight cleaning operations in `harness/ops.py`, the executor and operation tests, `eval/run_eval.py`, the trace-metric extraction in `eval/score.py`, the profiling extensions in `harness/profile.py`, and planner prompt refinements, from prompts describing the required behaviour.
+- Reviewed every generated change and corrected edge cases in missing-value handling, numeric formatting, empty rows, duplicates and `normalise_dates` output formats.
+- Verified the operations by running the unit tests, the executor compatibility tests and the reference-plan tests, which check each case's reference plan against its gold CSV.
+- Checked the evaluation driver by running the full Version 1 evaluation (72 runs) and inspecting its traces and scores before committing.
+
 ### Sannidhi Rithika (`sannidhir`)
 
 - Used Aider and the course gateway model to draft the dataset generator, planner feedback changes, retry logic, and related tests based on my implementation requirements.
