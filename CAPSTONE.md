@@ -242,11 +242,13 @@ The previous evaluations and their traces were preserved under `eval/archive/`. 
 ## One failure diagnosed from a trace
 
 - **Affected cases:** `f08` and `f12`, improved mode.
+- **Run ID:** `f12_improved_rep1` (Version 2), trace `eval/archive/version2-before-planner-fix/traces/f12_improved_rep1.jsonl`.
+- **Step:** trace line 14, the post-check replan (response `chatcmpl-94dfef4998d9289e`), returned a 5-step plan without `normalise_dates`; line 21, the final post-check, reported `Invalid date at row 2, column reading_date: 24/03/2023`.
 - **Observed failure:** The initial cleaning plan left a required value blank, triggering a post-check failure and one replanning attempt.
 - **Root cause:** The revised plan corrected the missing value but omitted date-normalization operations from the original plan. Because replanning executes against the original messy CSV, some dates remained in `DD/MM/YYYY` format.
 - **Detection:** The stricter post-check correctly identified these unnormalized dates, causing six improved-mode runs to fail post-checks in Version 2.
-- **Fix:** Updated `harness/planner.py` to instruct the model to return a complete revised cleaning plan, preserving other necessary operations rather than addressing only the reported failure.
-- **Verification:** Version 3 achieved 100% cell accuracy and successful post-checks for all 36 improved-mode runs, including `f08` and `f12`.
+- **Fix:** Updated `harness/planner.py` to instruct the model to return a complete revised cleaning plan, preserving other necessary operations rather than addressing only the reported failure. Commits: strict date post-check `ee7195d`, complete-plan replanning `ba051e7fe48b`.
+- **Verification:** Version 3 achieved 100% cell accuracy and successful post-checks for all 36 improved-mode runs, including `f08` and `f12`. In the Version 3 trace `traces/f12_improved_rep1.jsonl`, the line-14 replan keeps `normalise_dates` (6 steps) and the line-22 post-check passes.
 
 This demonstrates why feedback-based replanning must preserve previously satisfied cleaning requirements and why deterministic post-execution checks are necessary.
 
