@@ -80,7 +80,7 @@ class TestPostCheck(unittest.TestCase):
 
     def test_old_output_fails(self):
         case_path = "eval/cases/f12.json"
-        output_path = "eval/results/out/f12_improved_rep1/output.csv"
+        output_path = "eval/archive/version2-before-planner-fix/results/out/f12_improved_rep1/output.csv"
         gold_path = "data/gold/f12.csv"
 
         with open(case_path, "r") as case_file:
