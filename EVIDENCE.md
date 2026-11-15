@@ -18,15 +18,19 @@ Four tables, in this order. Slide 4 copies these records. Short hashes are the f
 | M1 | 12341900 (**alias pending verification**) | sannidhir | 32 | - | **N/A** | **N/A** |
 | M2 | 12342100 (**alias pending verification**) | snehals | 65 | Pending | Pending | Pending |
 | M3 | 12340920 (**gateway alias pending verification**) | harshitap | 65 | **166 (M3-executed runs; see note)** | **2026-11-10 11:30:42** | **2026-11-14 21:01:03** |
-| M4 | 12342090 (**alias pending verification**) | snehan | 62 | Pending | Pending | Pending |
+| M4 | 12342090 (snehan) | snehan | 62 | 3 (backup run) | 2026-11-13 23:32:04 | 2026-11-13 23:32:12 |
 
 **M3 trace evidence:** CP2 baseline = 1 unique planner response; Version 2 evaluation = 81 unique planner responses across 72 runs; Version 3 evaluation = 81 across 72 runs; final V3 live run = 3 calls (f06: 2, f11: 1). **Total 166 distinct calls in runs M3 reported executing**. The first and last timestamps are taken from planner trace events and rounded to whole UTC seconds. Version 2 traces are archived at `eval/archive/version2-before-planner-fix/traces/`; Version 3 and final live traces are in `traces/`. The CP2 trace is `traces/cp2_f01.jsonl`.
+
+**M4 trace evidence:** backup run `backup-20261113T233159Z` = 3 planner responses (f06: 1 planning + 1 replan, f11: 1 planning). M4's aider coding sessions also used the gateway, but aider calls are not written to harness traces, so they are not counted here.
 
 ## Runs
 
 | Run ID | Variant (baseline / improved / backup) | Start (UTC) | End (UTC) | Model(s) | Calls | Trace file | Result file |
 |---|---|---|---|---|---:|---|---|
 | `cp2_f01` | baseline (CP2) | See trace; first model call 2026-11-10 11:30:42 | See trace | main | 1 | `traces/cp2_f01.jsonl` | `eval/results/cp2_f01.json` |
+| `V1: f01–f12, 3 reps each` | 36 baseline + 36 improved (archived, executed by M2) | First model call 2026-11-11 20:22:49 | Last model call 2026-11-11 20:28:15 | main | 81 | `eval/archive/pre-final-20261113/traces/f*_*.jsonl` | `eval/archive/pre-final-20261113/results/scores/results.json` |
+| `backup-20261113T233159Z` | backup (improved, f06 + f11, executed by M4) | 2026-11-13 23:31:59 | 2026-11-13 23:32:13 | main | 3 | `traces/backup-20261113T233159Z.jsonl` | `eval/results/backup-20261113T233159Z.json` |
 | `V2: f01–f12, 3 reps each` | 36 baseline + 36 improved (archived) | First model call 2026-11-14 20:20:46 | Last model call 2026-11-14 20:26:53 | main | 81 | `eval/archive/version2-before-planner-fix/traces/f*_*.jsonl` | `eval/archive/version2-before-planner-fix/results/scores/results.json` |
 | `V3: f01–f12, 3 reps each` | 36 baseline + 36 improved | First model call 2026-11-14 20:39:09 | Last model call 2026-11-14 20:44:40 | main | 81 | `traces/f*_*.jsonl` | `eval/results/scores/results.json` |
 | `final-v3-20261114T210044Z` | improved (final live) | 2026-11-14 21:00:44 | 2026-11-14 21:01:03 | main | 3 | `traces/final-v3-20261114T210044Z.jsonl` | `eval/results/final-v3-20261114T210044Z.json` |
