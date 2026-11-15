@@ -17,7 +17,7 @@ Four tables, in this order. Slide 4 copies these records. Short hashes are the f
 |---|---|---|---:|---:|---|---|
 | M1 | 12341900 (**alias pending verification**) | sannidhir | 28 | Pending | Pending | Pending |
 | M2 | 12342100 (**alias pending verification**) | snehals | 65 | Pending | Pending | Pending |
-| M3 | 12340920 (**gateway alias pending verification**) | harshitap | 63 | **166 (M3-executed runs; see note)** | **2026-11-10 11:30:42** | **2026-11-14 21:01:03** |
+| M3 | 12340920 (**gateway alias pending verification**) | harshitap | 65 | **166 (M3-executed runs; see note)** | **2026-11-10 11:30:42** | **2026-11-14 21:01:03** |
 | M4 | 12342090 (**alias pending verification**) | snehan | 62 | Pending | Pending | Pending |
 
 **M3 trace evidence:** CP2 baseline = 1 unique planner response; Version 2 evaluation = 81 unique planner responses across 72 runs; Version 3 evaluation = 81 across 72 runs; final V3 live run = 3 calls (f06: 2, f11: 1). **Total 166 distinct calls in runs M3 reported executing**. The first and last timestamps are taken from planner trace events and rounded to whole UTC seconds. Version 2 traces are archived at `eval/archive/version2-before-planner-fix/traces/`; Version 3 and final live traces are in `traces/`. The CP2 trace is `traces/cp2_f01.jsonl`.
