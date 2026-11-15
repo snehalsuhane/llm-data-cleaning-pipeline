@@ -2,15 +2,20 @@
 
 Keep these headings, in this order (capstone page, section 4).
 
-## Project
-ID, title, group, members by roll number and Gitea user.
-G09-P17 CSV cleaning planner
- Sno.  | Name           | Id no.   | Gitea User
-- M1: Sannidhi Rithika  | 12341900 |`sannidhir`
-- M2: Snehal Suhane     | 12342100 |`snehals`
-- M3: Harshita Patidar  | 12340920 |`harshitap`
-- M4: Sneha Nagmoti     | 12342090 | `snehan`
+## Project Details
 
+- **Project ID:** G09-P17
+- **Project Title:** CSV Cleaning Planner
+- **Group:** G09
+
+### Group Members
+
+| Sno. | Member | Name | Roll Number | Gitea User |
+|---|---|---|---|---|
+| M1 | 1 | Sannidhi Rithika | 12341900 | `sannidhir` |
+| M2 | 2 | Snehal Suhane | 12342100 | `snehals` |
+| M3 | 3 | Harshita Patidar | 12340920 | `harshitap` |
+| M4 | 4 | Sneha Nagmoti | 12342090 | `snehan` |
 
 ## Problem
 
