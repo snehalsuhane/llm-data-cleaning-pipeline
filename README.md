@@ -1,36 +1,92 @@
-# capstone-g09 -- P17 CSV cleaning planner
+# LLM-Powered CSV Cleaning Planner
 
-CSP352 AI-Augmented Software Development, capstone. Group **g09**
-(503 Service Unavailable).
+An AI-assisted data quality pipeline that uses an LLM to propose structured cleaning plans while deterministic Python operations validate and execute them. The model never receives unrestricted code execution capability.
 
-Members (Gitea users; each pushes from their own account and uses only their own gateway key):
-- M1: `sannidhir`
-- M2: `snehals`
-- M3: `harshitap`
-- M4: `snehan`
+## Architecture
 
-- Your project's full handout and all rules: the capstone page, https://lab.aisd-lab.iitbhilai.ac.in/capstone/ (the lab homepage, section Capstone Project)
-  (direct link: https://lab.aisd-lab.iitbhilai.ac.in/capstone/#P17).
-- Freeze: **Sunday 15 November 2026, 11:59 PM IST.** The last push before
-  the freeze, read from the Gitea push log, is your submission.
-- Checkpoint 1 (Thu 5 Nov): CAPSTONE.md sections 1-3 and 6+ eval cases in
-  `eval/cases/`. Checkpoint 2 (Sun 8 Nov): harness end to end, one baseline
-  result and its trace.
+```mermaid
+flowchart TD
+    A[Input CSV] --> B[Data profiling]
+    B --> C[LLM JSON planner]
+    C --> D{Plan safety guard}
+    D -->|Accepted| E[Deterministic execution]
+    D -->|Rejected: improved mode| C
+    E --> F{Post-execution checks}
+    F -->|Failure: improved mode| C
+    F -->|Completed| G[Output CSV and trace]
+    G --> H[Benchmark scoring against gold data]
+```
 
-Keep this layout (the evaluators and the evidence script look here):
+The improved workflow bounds retries and permits one post-check-triggered replan. Revised plans execute against the original input. Baseline mode uses a single planner call without feedback retries. A completed output does not necessarily mean all post-checks passed.
 
-    CAPSTONE.md     design report, fixed headings
-    EVIDENCE.md     evidence tables, fixed format
-    slides.pdf      8 slides from the presentation template (add before the freeze)
-    harness/        runtime harness, tools, trace logger
-    safety/         the code-enforced control(s)
-    eval/cases/     cases with expected answers -- push BEFORE any results
-    eval/results/   <run_id>.json per run, compare-<base>-vs-<improved>.md
-    traces/         <run_id>.jsonl, one per run, incl. the backup run
-    data/           synthetic data and the script that made it
-    live/run_live.sh  live-run entry point (run it as: bash live/run_live.sh)
-    live/cases.json   the 2 or 3 cases the live run uses
+## Features
 
-Lab only: your course workspace, this Gitea repo, and the gateway models
-`main` and `aux`. Every model call and every commit is tracked and checked
-against each other.
+- Compact CSV profiles with column statistics, inferred types and up to 15 sample rows.
+- Structured JSON plans with at most eight steps selected from a fixed operation library.
+- Deterministic transformations: `trim`, `lowercase`, `normalise_dates`, `map_values`, `fill_missing`, `cast_number`, `drop_empty_rows`, `dedupe`.
+- Safety checks for unsupported operations, invalid arguments and plans removing more than 30% of input rows.
+- Post-checks for duplicate keys, required fields and date formatting when case metadata is supplied.
+- JSONL execution traces, output SHA-256 hashes, reproducible synthetic data and automated scoring.
+
+## Benchmark results
+
+Recorded academic benchmark: 12 seeded synthetic datasets, three repetitions per mode (72 runs total), using the original institutional gateway model at temperature 0.
+
+| Metric | Baseline | Improved |
+|---|---:|---:|
+| Mean cell accuracy | 99.82% | 100.00% |
+| Exact gold matches | 27/36 | 36/36 |
+| Post-check passes | 27/36 | 36/36 |
+| Average model calls per run | 1.00 | 1.25 |
+
+See [evaluation methodology and results](docs/evaluation.md) and [recorded per-run scores](docs/benchmark-results.json). These are historical results on synthetic data, not a guarantee for other models or unseen datasets.
+
+## Getting started
+
+Requires Python 3.10+ (Linux/macOS recommended; the harness uses POSIX signals).
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest -q
+python -m eval.check_cases
+```
+
+Tests and case validation do not require an API key. To run live inference, configure a provider supporting the OpenAI-compatible chat completions API:
+
+```bash
+cp .env.example .env
+# Edit .env with your provider's base URL, API key and model name.
+set -a
+source .env
+set +a
+bash live/run_live.sh
+```
+
+The example uses the standard OpenAI API base URL; choose a model your provider supports. The default model name `main` is retained for compatibility with the original gateway. The `.env` file is ignored by Git. The program reads shell environment variables, not dotenv files automatically.
+
+To regenerate the benchmark inputs and run the complete evaluation (incurs API calls):
+
+```bash
+python -m data.generate
+REPETITIONS=3 python -m eval.run_eval
+python -m eval.split_results
+```
+
+Generated outputs and scores are saved in `eval/results/`; execution traces are saved in `traces/`. These directories are ignored by Git. Run benchmarks in a fresh working directory or remove previous generated outputs before repeating run IDs.
+
+## Repository structure
+
+```text
+harness/     CSV profiling, planning, execution, checks and tests
+safety/      Plan guard and safety tests
+data/        Seeded generator and synthetic input/gold CSVs
+eval/        Benchmark cases, scoring and evaluation runner
+live/        Small live benchmark demonstration
+docs/        Historical benchmark report and compact per-run results
+```
+
+## Limitations
+
+The benchmark covers small synthetic datasets and cannot establish performance on real-world data. Profiling may miss faults outside the sampled rows. Post-checks cannot detect every semantic error, and the planner sends profile/sample data to the configured provider. Do not send sensitive or regulated data without appropriate authorization and safeguards.
